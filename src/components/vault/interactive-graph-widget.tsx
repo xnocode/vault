@@ -25,14 +25,16 @@ export function InteractiveGraphWidget({
   currentSlug,
   height = 250,
 }: InteractiveGraphWidgetProps) {
+  const [prevSlug, setPrevSlug] = useState(currentSlug);
   const [showGlobal, setShowGlobal] = useState(!currentSlug);
   const [expanded, setExpanded] = useState(false);
   const [modalHeight, setModalHeight] = useState(560);
 
   // Reset to Local Graph when navigating to a note, or Global when on non-note pages
-  useEffect(() => {
+  if (currentSlug !== prevSlug) {
+    setPrevSlug(currentSlug);
     setShowGlobal(!currentSlug);
-  }, [currentSlug]);
+  }
 
   // Close expanded modal on Escape and size it to ~80vh
   useEffect(() => {

@@ -104,8 +104,8 @@ export function InstallButton({ variant = "footer" }: { variant?: "footer" | "bu
   useEffect(() => {
     if (isStandalone()) return; // already installed
     if (isIOS()) {
-      setHidden(false); // iOS: always offer the guided hint
-      return;
+      const raf = requestAnimationFrame(() => setHidden(false)); // iOS: always offer the guided hint
+      return () => cancelAnimationFrame(raf);
     }
     const onPrompt = (e: Event) => {
       e.preventDefault();

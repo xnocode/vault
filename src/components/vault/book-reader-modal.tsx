@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { BookItem } from "@/lib/notes";
 import { parseCloudUrl } from "@/lib/cloud-pdf";
@@ -28,7 +28,12 @@ interface BookReaderModalProps {
 }
 
 export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const [prevBook, setPrevBook] = useState<BookItem | null>(book);
   const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [iframeReady, setIframeReady] = useState(false);
@@ -37,24 +42,23 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
   const [coverError, setCoverError] = useState(false);
   const [activeTab, setActiveTab] = useState<"reader" | "details">("reader");
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  if (book !== prevBook) {
+    setPrevBook(book);
+    setIframeLoaded(false);
+    setCoverError(false);
+    setIframeReady(false);
+    if (book) {
+      setIframeKey((k) => k + 1);
+    }
+  }
 
   // Defer iframe mounting slightly so modal transition opens instantly with 0 lag
   useEffect(() => {
-    if (book) {
-      setIframeLoaded(false);
-      setCoverError(false);
-      setIframeReady(false);
-      setIframeKey((k) => k + 1);
-      const timer = setTimeout(() => {
-        setIframeReady(true);
-      }, 60);
-      return () => clearTimeout(timer);
-    } else {
-      setIframeReady(false);
-    }
+    if (!book) return;
+    const timer = setTimeout(() => {
+      setIframeReady(true);
+    }, 60);
+    return () => clearTimeout(timer);
   }, [book]);
 
   // Close on Escape & Lock body scroll

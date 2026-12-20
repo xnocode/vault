@@ -49,11 +49,13 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
     // Check URL hash first
     const initialHash = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
-    if (initialHash && items.some((item) => item.id === initialHash)) {
-      setActiveId(initialHash);
-    } else if (items.length > 0) {
-      setActiveId(items[0].id);
-    }
+    const initRaf = requestAnimationFrame(() => {
+      if (initialHash && items.some((item) => item.id === initialHash)) {
+        setActiveId(initialHash);
+      } else if (items.length > 0) {
+        setActiveId(items[0].id);
+      }
+    });
 
     const handleScroll = () => {
       if (isClickingRef.current) return;
@@ -93,7 +95,10 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      cancelAnimationFrame(initRaf);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [items]);
 
   // Auto-scroll TOC container to ensure active item is visible in TOC sidebar

@@ -50,21 +50,20 @@ export function NoteLoader({
   slug: string;
   graph?: GraphData;
 }) {
+  const [prevSlug, setPrevSlug] = useState(slug);
   const [note, setNote] = useState<NoteDetail | null>(() => noteCache.get(slug) ?? null);
   const [failed, setFailed] = useState(false);
 
+  if (slug !== prevSlug) {
+    setPrevSlug(slug);
+    setNote(noteCache.get(slug) ?? null);
+    setFailed(false);
+  }
+
   useEffect(() => {
-    const cached = noteCache.get(slug);
-    if (cached) {
-      setNote(cached);
-      setFailed(false);
-      return;
-    }
+    if (noteCache.has(slug)) return;
 
     let cancelled = false;
-    setNote(null);
-    setFailed(false);
-
     fetchNoteDetail(slug).then((loaded) => {
       if (cancelled) return;
       if (loaded) setNote(loaded);
