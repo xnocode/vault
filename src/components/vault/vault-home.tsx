@@ -55,25 +55,24 @@ export function GardenHome({ data }: { data: HomeData }) {
   return (
     <div className="garden-fade-in garden-prose max-w-[72ch]">
       <h1>xnocode</h1>
-      <p>
-        Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words
-        {views > 0 ? `, ${views.toLocaleString()} views` : ""}). Browse folders in the sidebar or explore the interactive graph on the right.
-      </p>
 
-      {/* Money Goal (ultra-compact flowing bar right under xnocode intro) */}
+      {/* Money Goal (tiny flowing bar directly under xnocode heading) */}
       {showGoal && moneyTarget && (
         <div
-          className="not-prose mt-3 mb-5 max-w-sm"
+          className="not-prose mt-2 mb-4 max-w-[210px]"
           title={`${curr}${currentAmt.toLocaleString()} / ${curr}${targetAmt.toLocaleString()} (${goalPct}%)`}
         >
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-muted/60">
             <div
               className="money-flow-bar h-full rounded-full transition-all duration-500"
               style={{ width: `${goalPct}%` }}
             />
           </div>
           <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
-            <span>{curr}0</span>
+            <span>
+              {curr}
+              {currentAmt.toLocaleString()}
+            </span>
             <span>
               {curr}
               {targetAmt.toLocaleString()}
@@ -81,6 +80,11 @@ export function GardenHome({ data }: { data: HomeData }) {
           </div>
         </div>
       )}
+
+      <p>
+        Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words
+        {views > 0 ? `, ${views.toLocaleString()} views` : ""}). Browse folders in the sidebar or explore the interactive graph on the right.
+      </p>
 
       {/* Featured */}
       {featured.length > 0 && (
