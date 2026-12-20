@@ -527,9 +527,15 @@ async function publish() {
   console.log(`  exported JSON data files`);
 
   // Sync DB (only if database is available — local dev only)
+  // Includes both public notes AND private notes (for cloud backup & sync-down.ts recovery;
+  // private notes are never written to notes.json, public/notes/, or GitHub).
   if (db) {
     try {
-      const newSlugs = new Set(rendered.map((r) => r.slug));
+      const privateNotes = parsed.filter((p) => p.visibility !== "public");
+      const newSlugs = new Set([
+        ...rendered.map((r) => r.slug),
+        ...privateNotes.map((p) => p.slug),
+      ]);
       const existing = await db.note.findMany({ select: { slug: true } });
       const toDelete = existing
         .filter((e) => !newSlugs.has(e.slug))
@@ -585,7 +591,57 @@ async function publish() {
         });
         upserted++;
       }
-      console.log(`  synced ${upserted} note(s) to database`);
+
+      let backedUpPrivate = 0;
+      for (const p of privateNotes) {
+        const now = new Date();
+        const created = p.date ?? now;
+        const wordCount = p.content.trim() ? p.content.trim().split(/\s+/).length : 0;
+        const folder = dirname(p.path) === "." ? null : dirname(p.path);
+        await db.note.upsert({
+          where: { slug: p.slug },
+          create: {
+            slug: p.slug,
+            title: p.title,
+            description: p.description ?? null,
+            content: p.content,
+            html: "",
+            raw: p.raw,
+            tags: JSON.stringify(p.tags),
+            aliases: JSON.stringify(p.aliases),
+            links: "[]",
+            wordCount,
+            draft: true,
+            visibility: "private",
+            publishDate: p.date ?? null,
+            createdAt: created,
+            updatedAt: now,
+            path: p.path,
+            folder,
+          },
+          update: {
+            title: p.title,
+            description: p.description ?? null,
+            content: p.content,
+            html: "",
+            raw: p.raw,
+            tags: JSON.stringify(p.tags),
+            aliases: JSON.stringify(p.aliases),
+            links: "[]",
+            wordCount,
+            draft: true,
+            visibility: "private",
+            publishDate: p.date ?? null,
+            updatedAt: now,
+            path: p.path,
+            folder,
+          },
+        });
+        backedUpPrivate++;
+      }
+      console.log(
+        `  synced ${upserted} public + ${backedUpPrivate} private note(s) to database`
+      );
     } catch (e) {
       console.log(`  (db sync skipped: ${(e as Error).message})`);
     }
