@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import { PwaRegister } from "@/components/vault/pwa";
+import { OfflineIndicator } from "@/components/vault/offline-indicator";
 
 const headingFont = Plus_Jakarta_Sans({
   variable: "--font-serif",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "xnocode" }],
   icons: {
-    icon: "/favicon.svg",
+    icon: "/icon.svg",
     apple: "/apple-touch-icon.png",
   },
   appleWebApp: {
@@ -98,6 +99,7 @@ export default function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
         <Toaster />
         <PwaRegister />
+        <OfflineIndicator />
 
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />

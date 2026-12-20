@@ -23,6 +23,7 @@ Notes marked `visibility: private` (or `private: true`) are skipped during publi
 - **Navigation & Discovery** — sticky **On this page** heading outline, **Links to this page** backlinks with hover preview popovers, an interactive force-directed **Knowledge Graph**, and `⌘K` instant search + AI Q&A.
 - **Manuscripts & Code Playground** — 3D standing notebook gallery (`Manuscripts/books`) with cloud PDF preview and an interactive code execution playground.
 - **Read-Only Web Experience** — distraction-free dark/light UI with read-only checkboxes controlled from Obsidian and Google Analytics 4 view tracking.
+- **PWA & Offline Reading** — installable as an app (manifest + native/iOS install flow); a service worker (`public/sw.js`) caches the app shell, note payloads and assets so previously read notes keep working offline, with an in-page offline indicator.
 
 ## Tech Stack
 
@@ -48,6 +49,9 @@ bun run dev
 
 # Publish, sync private exclusions & Hermes index, commit, and push to Vercel
 bun run deploy
+
+# Regenerate PWA icons (icon-192/512, apple-touch, maskable) from public/logo.svg
+bun run scripts/gen-pwa-icons.ts
 ```
 
 ## Project Structure

@@ -6,11 +6,18 @@
  *    Always serves fresh HTML on live network to guarantee chunks match,
  *    falling back to cached app shell when offline.
  *  - /_next/static + /content-assets: cache-first (immutable, content-hashed).
+ *  - /notes/*.json: stale-while-revalidate — note payloads are static; the
+ *    first online visit stores them so notes already seen keep working
+ *    offline, and the background refresh picks up republished content.
  *  - /api/: network-only (auth, private notes, comments — never cached).
  *
- * CACHE_VERSION is updated to invalidate outdated app shells.
+ * CACHE_VERSION is updated to invalidate outdated app shells. Note that
+ * /notes/*.json payloads are versioned by their own content — a republish
+ * that changes a note changes its URL response, so bump CACHE_VERSION
+ * periodically (or rely on the stale-while-revalidate pass below) to
+ * refresh cached note bodies after a deploy.
  */
-const CACHE_VERSION = "garden-v3";
+const CACHE_VERSION = "garden-v4";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const SHELL_URL = "/";
@@ -104,6 +111,26 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/content-assets/")
   ) {
     event.respondWith(cacheFirst(request, ASSET_CACHE));
+    return;
+  }
+
+  // Note payloads — static JSON published from the Obsidian vault.
+  // stale-while-revalidate: serve the cached copy instantly, refresh in
+  // the background so offline readers still get updated notes when online.
+  if (url.pathname.startsWith("/notes/") && url.pathname.endsWith(".json")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(ASSET_CACHE);
+      const cached = await cache.match(request);
+      const network = fetch(request)
+        .then((res) => {
+          if (res && res.ok) cache.put(request, res.clone());
+          return res;
+        })
+        .catch(() => null);
+      if (cached) return cached;
+      const res = await network;
+      return res || new Response(null, { status: 404, statusText: "Not Found" });
+    })());
     return;
   }
 
