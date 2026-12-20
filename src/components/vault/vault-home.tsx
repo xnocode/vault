@@ -7,7 +7,6 @@
 import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
-import { Target } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import type { MoneyTarget } from "./vault-client-router";
 
@@ -61,35 +60,19 @@ export function GardenHome({ data }: { data: HomeData }) {
         {views > 0 ? `, ${views.toLocaleString()} views` : ""}). Browse folders in the sidebar or explore the interactive graph on the right.
       </p>
 
-      {/* Money Goal (sleek inline bar right under xnocode intro) */}
+      {/* Money Goal (ultra-compact flowing bar right under xnocode intro) */}
       {showGoal && moneyTarget && (
-        <div className="not-prose mt-4 mb-6 rounded-md border border-border/60 bg-sidebar/50 px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-heading sm:text-[13px]">
-              <Target className="h-3.5 w-3.5 text-garden" />
-              <span>
-                {curr}
-                {currentAmt.toLocaleString()}
-                <span className="font-normal text-muted-foreground">
-                  {" "}
-                  / {curr}
-                  {targetAmt.toLocaleString()}
-                </span>
-              </span>
-            </div>
-            <span className="font-mono text-[11px] font-medium text-garden">
-              {goalPct}%
-            </span>
-          </div>
-
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
+        <div
+          className="not-prose mt-3 mb-5 max-w-sm"
+          title={`${curr}${currentAmt.toLocaleString()} / ${curr}${targetAmt.toLocaleString()} (${goalPct}%)`}
+        >
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
             <div
               className="money-flow-bar h-full rounded-full transition-all duration-500"
               style={{ width: `${goalPct}%` }}
             />
           </div>
-
-          <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
+          <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
             <span>{curr}0</span>
             <span>
               {curr}
