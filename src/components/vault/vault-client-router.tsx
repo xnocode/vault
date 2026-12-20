@@ -23,23 +23,6 @@ import { extractToc, type TocItem } from "@/components/vault/table-of-contents";
 import { NoteHoverPopover } from "@/components/vault/note-hover-popover";
 import { useUIStore } from "@/lib/ui-store";
 
-export interface MoneyTargetMilestone {
-  label: string;
-  amount: number;
-  done?: boolean;
-}
-
-export interface MoneyTarget {
-  enabled?: boolean;
-  title?: string;
-  subtitle?: string;
-  currency: string;
-  current: number;
-  target: number;
-  deadline?: string;
-  milestones?: MoneyTargetMilestone[];
-}
-
 export interface GardenAppData {
   notes: NoteSummary[];
   noteDetails: Record<string, NoteDetail>;
@@ -55,7 +38,6 @@ export interface GardenAppData {
     totalVisitors: number;
   };
   onThisDay: NoteSummary[];
-  moneyTarget?: MoneyTarget;
 }
 
 interface Props {
@@ -167,7 +149,6 @@ export function GardenClientRouter({ data }: Props) {
           graph: data.graph,
           onThisDay: data.onThisDay,
           stats: data.stats,
-          moneyTarget: data.moneyTarget,
         }}
       />
     );

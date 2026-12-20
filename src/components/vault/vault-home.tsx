@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
-import type { MoneyTarget } from "./vault-client-router";
 
 interface HomeData {
   recent: NoteSummary[];
@@ -16,7 +15,6 @@ interface HomeData {
   tags: TagInfo[];
   graph: GraphData;
   onThisDay: NoteSummary[];
-  moneyTarget?: MoneyTarget;
   stats: {
     totalNotes: number;
     totalWords: number;
@@ -28,14 +26,8 @@ interface HomeData {
 }
 
 export function GardenHome({ data }: { data: HomeData }) {
-  const { recent, featured, stats, moneyTarget } = data;
+  const { recent, featured, stats } = data;
   const [views, setViews] = useState<number>(stats.totalVisitors);
-
-  const showGoal = Boolean(moneyTarget?.enabled && moneyTarget.target > 0);
-  const currentAmt = moneyTarget?.current ?? 0;
-  const targetAmt = moneyTarget?.target ?? 0;
-  const goalPct = targetAmt > 0 ? Math.min(100, Math.round((currentAmt / targetAmt) * 100)) : 0;
-  const curr = moneyTarget?.currency ?? "$";
 
   useEffect(() => {
     let active = true;
@@ -55,31 +47,6 @@ export function GardenHome({ data }: { data: HomeData }) {
   return (
     <div className="garden-fade-in garden-prose max-w-[72ch]">
       <h1>xnocode</h1>
-
-      {/* Money Goal (tiny flowing bar directly under xnocode heading) */}
-      {showGoal && moneyTarget && (
-        <div
-          className="not-prose mt-2 mb-4 max-w-[210px]"
-          title={`${curr}${currentAmt.toLocaleString()} / ${curr}${targetAmt.toLocaleString()} (${goalPct}%)`}
-        >
-          <div className="h-1 w-full overflow-hidden rounded-full bg-muted/60">
-            <div
-              className="money-flow-bar h-full rounded-full transition-all duration-500"
-              style={{ width: `${goalPct}%` }}
-            />
-          </div>
-          <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
-            <span>
-              {curr}
-              {currentAmt.toLocaleString()}
-            </span>
-            <span>
-              {curr}
-              {targetAmt.toLocaleString()}
-            </span>
-          </div>
-        </div>
-      )}
 
       <p>
         Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words

@@ -13,7 +13,6 @@ import { ReadingProgress } from "@/components/vault/reading-progress";
 import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
 import { getTotalVisitors } from "@/lib/analytics";
 import { GardenClientRouter } from "@/components/vault/vault-client-router";
-import moneyTarget from "@/data/money-target.json";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
@@ -66,7 +65,6 @@ export default async function Page() {
     explorer,
     stats: { ...stats, totalVisitors },
     onThisDay,
-    moneyTarget,
   };
 
   return (

@@ -1381,29 +1381,6 @@ select option {
   text-align: right;
 }
 
-@keyframes money-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-.money-flow-bar {
-  background: linear-gradient(
-    90deg,
-    var(--garden),
-    #c084fc,
-    #f0abfc,
-    #c084fc,
-    var(--garden)
-  );
-  background-size: 200% 100%;
-  animation: money-flow 2.8s linear infinite;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--garden) 55%, transparent);
-}
-
 
 
 
