@@ -69,7 +69,7 @@ const IGNORE_DIRS = new Set([
   "node_modules",
   ".git",
 ]);
-const IGNORE_FILES = new Set([".DS_Store"]);
+const IGNORE_FILES = new Set([".DS_Store", "_folder-order.json", "_money-target.json"]);
 
 interface ParsedFile {
   path: string; // relative to content/
@@ -738,6 +738,18 @@ async function exportJsonData(rendered: RenderedNote[]) {
     }
   }
   await writeFile(join(dataDir, "folder-order.json"), folderOrderJson, "utf8");
+
+  // Sync optional money goal config (content/_money-target.json -> src/data/money-target.json)
+  const moneyTargetSrc = join(CONTENT_DIR, "_money-target.json");
+  if (existsSync(moneyTargetSrc)) {
+    try {
+      const rawMoney = await readFile(moneyTargetSrc, "utf8");
+      JSON.parse(rawMoney); // validate JSON before copying
+      await writeFile(join(dataDir, "money-target.json"), rawMoney.trimEnd() + "\n", "utf8");
+    } catch {
+      /* keep existing src/data/money-target.json on invalid JSON */
+    }
+  }
 
   // Export per-note static JSON files (public/notes/<slug>.json) for scalable lazy-loading
   try {

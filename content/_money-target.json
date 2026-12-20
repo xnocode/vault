@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "title": "Money Goal",
+  "subtitle": "Tracking my financial milestone in public.",
+  "currency": "$",
+  "current": 0,
+  "target": 10000,
+  "deadline": "2026-12-31",
+  "milestones": [
+    { "label": "First $100", "amount": 100, "done": false },
+    { "label": "First $1,000", "amount": 1000, "done": false },
+    { "label": "Halfway ($5,000)", "amount": 5000, "done": false },
+    { "label": "Target ($10,000)", "amount": 10000, "done": false }
+  ]
+}

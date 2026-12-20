@@ -5,6 +5,7 @@ import { InteractiveGraphWidget } from "./interactive-graph-widget";
 import { TableOfContents, type TocItem } from "./table-of-contents";
 
 const HOME_OUTLINE: TocItem[] = [
+  { id: "money-goal", text: "Money Goal", level: 2 },
   { id: "featured", text: "Featured", level: 2 },
   { id: "recently-tended", text: "Recently tended", level: 2 },
   { id: "explore", text: "Explore", level: 2 },
