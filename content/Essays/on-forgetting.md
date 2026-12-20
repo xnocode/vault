@@ -14,7 +14,7 @@ We treat forgetting as a failure. If you read a book and can't remember it a yea
 
 The notes you don't remember writing are not lost. They're compost. They broke down into the structure of your thinking — into the way you frame problems, the examples you reach for, the connections you make. ==You don't need to remember a note for it to have changed you.==
 
-This is why a linked vault is better than a notebook for long-term thinking. A notebook demands you remember where you wrote something. A vault lets the links remember for you. The [[Backlinks|backlinks]] panel is a prosthetic memory — it shows you who else thought this note mattered, even if you've forgotten.
+This is why a linked vault is better than a notebook for long-term thinking. A notebook demands you remember where you wrote something. A vault lets the links remember for you. The [[wikilinks-and-backlinks|Backlinks]] panel is a prosthetic memory — it shows you who else thought this note mattered, even if you've forgotten.
 
 > [!abstract] Three kinds of forgetting
 > 1. **Composting** — the note breaks down into your general thinking. Good.

@@ -33,7 +33,7 @@ Notice how each transclusion gets its own framed container with a link back to t
 The [[embeds-and-transclusions|Embeds and Transclusions]] reference covers the full syntax. The key forms:
 - `![[Note]]` — embed the whole note
 - `![[Note#heading]]` — embed just a section (shown above)
-- `![[image.png]]` — embed an image asset
+- `![[vault-illustration.png]]` — embed an image asset
 
 Composition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how [[compounding-knowledge|knowledge compounds]]: the same idea serves many arguments.
 
