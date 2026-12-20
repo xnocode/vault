@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
-import { CheckCircle2, Circle, Target } from "lucide-react";
+import { Target } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import type { MoneyTarget } from "./vault-client-router";
 
@@ -36,7 +36,6 @@ export function GardenHome({ data }: { data: HomeData }) {
   const currentAmt = moneyTarget?.current ?? 0;
   const targetAmt = moneyTarget?.target ?? 0;
   const goalPct = targetAmt > 0 ? Math.min(100, Math.round((currentAmt / targetAmt) * 100)) : 0;
-  const remainingAmt = Math.max(0, targetAmt - currentAmt);
   const curr = moneyTarget?.currency ?? "$";
 
   useEffect(() => {
@@ -74,7 +73,7 @@ export function GardenHome({ data }: { data: HomeData }) {
                 <span>
                   {curr}
                   {currentAmt.toLocaleString()}
-                  <span className="text-muted-foreground font-normal">
+                  <span className="font-normal text-muted-foreground">
                     {" "}
                     / {curr}
                     {targetAmt.toLocaleString()}
@@ -88,46 +87,18 @@ export function GardenHome({ data }: { data: HomeData }) {
 
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted/60">
               <div
-                className="h-full rounded-full bg-garden transition-all duration-500"
+                className="money-flow-bar h-full rounded-full transition-all duration-500"
                 style={{ width: `${goalPct}%` }}
               />
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+            <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <span>{curr}0</span>
               <span>
-                {remainingAmt > 0
-                  ? `${curr}${remainingAmt.toLocaleString()} remaining`
-                  : "Target reached!"}
+                {curr}
+                {targetAmt.toLocaleString()}
               </span>
-              {moneyTarget.deadline ? (
-                <span>Deadline: {moneyTarget.deadline}</span>
-              ) : null}
             </div>
-
-            {moneyTarget.milestones && moneyTarget.milestones.length > 0 && (
-              <div className="mt-3.5 grid grid-cols-1 gap-1.5 border-t border-border/50 pt-3 sm:grid-cols-2">
-                {moneyTarget.milestones.map((m) => {
-                  const reached = Boolean(m.done) || currentAmt >= m.amount;
-                  return (
-                    <div
-                      key={m.label}
-                      className={`flex items-center gap-2 text-xs ${
-                        reached ? "text-foreground" : "text-muted-foreground"
-                      }`}
-                    >
-                      {reached ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 flex-shrink-0 text-garden" />
-                      ) : (
-                        <Circle className="h-3.5 w-3.5 flex-shrink-0 opacity-50" />
-                      )}
-                      <span className={reached ? "line-through opacity-80" : ""}>
-                        {m.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
           </div>
         </section>
       )}
