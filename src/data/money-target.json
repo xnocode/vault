@@ -1,7 +1,5 @@
 {
   "enabled": true,
-  "title": "Money Goal",
-  "subtitle": "Tracking my financial milestone in public.",
   "currency": "$",
   "current": 134,
   "target": 10000

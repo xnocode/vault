@@ -61,46 +61,42 @@ export function GardenHome({ data }: { data: HomeData }) {
         {views > 0 ? `, ${views.toLocaleString()} views` : ""}). Browse folders in the sidebar or explore the interactive graph on the right.
       </p>
 
-      {/* Money Goal */}
+      {/* Money Goal (sleek inline bar right under xnocode intro) */}
       {showGoal && moneyTarget && (
-        <section id="money-goal" className="scroll-mt-10">
-          <h2>{moneyTarget.title || "Money Goal"}</h2>
-          {moneyTarget.subtitle ? <p>{moneyTarget.subtitle}</p> : null}
-          <div className="not-prose mt-3 rounded-lg border border-border/70 bg-card/40 p-4 sm:p-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-medium text-heading">
-                <Target className="h-4 w-4 text-garden" />
-                <span>
-                  {curr}
-                  {currentAmt.toLocaleString()}
-                  <span className="font-normal text-muted-foreground">
-                    {" "}
-                    / {curr}
-                    {targetAmt.toLocaleString()}
-                  </span>
-                </span>
-              </div>
-              <span className="font-mono text-xs font-medium text-garden">
-                {goalPct}%
-              </span>
-            </div>
-
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted/60">
-              <div
-                className="money-flow-bar h-full rounded-full transition-all duration-500"
-                style={{ width: `${goalPct}%` }}
-              />
-            </div>
-
-            <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
-              <span>{curr}0</span>
+        <div className="not-prose mt-4 mb-6 rounded-md border border-border/60 bg-sidebar/50 px-4 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-medium text-heading sm:text-[13px]">
+              <Target className="h-3.5 w-3.5 text-garden" />
               <span>
                 {curr}
-                {targetAmt.toLocaleString()}
+                {currentAmt.toLocaleString()}
+                <span className="font-normal text-muted-foreground">
+                  {" "}
+                  / {curr}
+                  {targetAmt.toLocaleString()}
+                </span>
               </span>
             </div>
+            <span className="font-mono text-[11px] font-medium text-garden">
+              {goalPct}%
+            </span>
           </div>
-        </section>
+
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
+            <div
+              className="money-flow-bar h-full rounded-full transition-all duration-500"
+              style={{ width: `${goalPct}%` }}
+            />
+          </div>
+
+          <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
+            <span>{curr}0</span>
+            <span>
+              {curr}
+              {targetAmt.toLocaleString()}
+            </span>
+          </div>
+        </div>
       )}
 
       {/* Featured */}

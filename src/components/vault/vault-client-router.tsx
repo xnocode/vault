@@ -31,7 +31,7 @@ export interface MoneyTargetMilestone {
 
 export interface MoneyTarget {
   enabled?: boolean;
-  title: string;
+  title?: string;
   subtitle?: string;
   currency: string;
   current: number;
