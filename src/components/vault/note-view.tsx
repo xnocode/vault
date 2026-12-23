@@ -175,7 +175,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       );
       btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
       btn.style.cssText =
-        "background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#d8d8db;padding:4px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;";
+        "background:var(--surface-2);border:1px solid var(--border);color:var(--foreground);padding:4px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;";
       const handler = async () => {
         const code = pre.querySelector("code");
         const text = code?.textContent ?? "";
@@ -185,7 +185,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
           btn.style.color = "#84a59d";
           setTimeout(() => {
             btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-            btn.style.color = "#d8d8db";
+            btn.style.color = "var(--foreground)";
           }, 1500);
         } catch {
           /* ignore */

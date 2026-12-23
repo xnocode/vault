@@ -46,6 +46,7 @@ interface CodeBlockInfo {
   id: number;
   lang: string;
   code: string;
+  preEl: HTMLPreElement;
 }
 
 /**
@@ -76,7 +77,7 @@ export function CodeBlockRunner() {
       if (getComputedStyle(pre).position === "static") {
         pre.style.position = "relative";
       }
-      found.push({ id: id++, lang, code });
+      found.push({ id: id++, lang, code, preEl: pre });
     }
     // One-time DOM scan after mount
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -100,40 +101,19 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [preEl, setPreEl] = useState<HTMLPreElement | null>(null);
   const [outputEl, setOutputEl] = useState<HTMLDivElement | null>(null);
+  const { preEl } = block;
 
-  // Find the matching <pre> element and create an output container after it
+  // Create an output container after the matched <pre> element
   useEffect(() => {
-    const container = document.getElementById("note-content");
-    if (!container) return;
-    const pres = Array.from(
-      container.querySelectorAll("pre")
-    ) as HTMLPreElement[];
-    let createdOut: HTMLDivElement | null = null;
-    for (const pre of pres) {
-      const codeEl = pre.querySelector("code");
-      if (!codeEl) continue;
-      const cls = codeEl.className || "";
-      const langMatch = cls.match(/language-([\w+#-]+)/);
-      const lang = langMatch ? langMatch[1].toLowerCase() : "";
-      if (lang === block.lang && (codeEl.textContent || "") === block.code) {
-        setPreEl(pre);
-        // Create an output container after the pre
-        const out = document.createElement("div");
-        out.className = "code-output-wrapper";
-        pre.parentNode?.insertBefore(out, pre.nextSibling);
-        setOutputEl(out);
-        createdOut = out;
-        break;
-      }
-    }
+    const out = document.createElement("div");
+    out.className = "code-output-wrapper";
+    preEl.parentNode?.insertBefore(out, preEl.nextSibling);
+    setOutputEl(out);
     return () => {
-      if (createdOut) {
-        createdOut.remove();
-      }
+      out.remove();
     };
-  }, [block]);
+  }, [preEl]);
 
   const run = useCallback(async () => {
     setRunning(true);
@@ -169,14 +149,14 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
 
   return (
     <>
-      {/* Run button — portaled into the <pre> element */}
+      {/* Run button — portaled into the <pre> element, offset left of .copy-btn */}
       {preEl &&
         createPortal(
           <div
             style={{
               position: "absolute",
               top: "0.5rem",
-              right: "0.5rem",
+              right: "2.5rem",
               display: "flex",
               gap: "0.375rem",
               zIndex: 10,
@@ -185,7 +165,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
             <button
               onClick={run}
               disabled={running}
-              className="inline-flex items-center gap-1 rounded border border-border bg-surface-2/85 px-2 py-1 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-foreground disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded bg-garden px-2.5 py-1 font-mono text-[11px] font-semibold text-garden-foreground transition-colors hover:bg-garden-hover disabled:opacity-50"
               title="Run code"
             >
               {running ? (
@@ -199,8 +179,8 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
               onClick={() => setShowInput(!showInput)}
               className={`inline-flex items-center justify-center rounded border p-1 transition-colors ${
                 showInput
-                  ? "border-garden/50 bg-garden/10 text-garden"
-                  : "border-border bg-surface-2/85 text-muted-foreground hover:border-garden/50 hover:text-foreground"
+                  ? "border-garden/50 bg-garden/15 text-garden"
+                  : "border-border bg-surface-2 text-foreground/80 hover:border-garden/50 hover:text-foreground"
               }`}
               title="Toggle stdin input"
             >
