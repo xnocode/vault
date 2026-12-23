@@ -66,24 +66,24 @@
 .dark {
   --radius: 0.5rem;
 
-  /* Pure pitch-black OLED dark surfaces */
+  /* Ultra-deep pitch-black OLED dark surfaces */
   --background: #000000;
-  --surface: #111111;
-  --surface-2: #181818;
+  --surface: #080808;
+  --surface-2: #0d0d0d;
   --foreground: #e2e2e2;
   --heading: #ffffff;
 
-  --card: #0a0a0a;
+  --card: #050505;
   --card-foreground: #e2e2e2;
-  --popover: #0e0e0e;
+  --popover: #070707;
   --popover-foreground: #e2e2e2;
 
   /* Obsidian signature purple accent (--accent-h: 258, s: 88%, l: 66%) */
   --primary: #a882ff;
   --primary-foreground: #000000;
-  --secondary: #161616;
+  --secondary: #0c0c0c;
   --secondary-foreground: #e2e2e2;
-  --muted: #141414;
+  --muted: #0a0a0a;
   --muted-foreground: #999999;
   --accent: rgba(168, 130, 255, 0.14);
   --accent-foreground: #c4adff;
@@ -92,8 +92,8 @@
   --garden-hover: #bca2ff;
 
   --destructive: #fb464c;
-  --border: #222222;
-  --input: #222222;
+  --border: #141414;
+  --input: #141414;
   --ring: rgba(168, 130, 255, 0.45);
   --highlight: rgba(168, 130, 255, 0.18);
 
@@ -107,9 +107,9 @@
   --sidebar-foreground: #e2e2e2;
   --sidebar-primary: #a882ff;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #141414;
+  --sidebar-accent: #0d0d0d;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #1e1e1e;
+  --sidebar-border: #121212;
   --sidebar-ring: rgba(168, 130, 255, 0.45);
 
   /* Soft elevation shadows matching Obsidian Publish */
