@@ -1381,6 +1381,19 @@ select option {
   text-align: right;
 }
 
+@keyframes terminal-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1.2s infinite;
+}
+
 
 
 
