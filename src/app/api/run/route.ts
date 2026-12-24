@@ -5,6 +5,7 @@ export const maxDuration = 30;
 
 const JUDGE0_URL = "https://ce.judge0.com";
 const WANDBOX_URL = "https://wandbox.org/api/compile.json";
+const CODAPI_URL = "https://api.codapi.org/v1/exec";
 
 /** Map of language names (as used in code fences) → Judge0 CE language IDs. */
 const LANGUAGE_MAP: Record<string, number> = {
@@ -63,7 +64,31 @@ const LANGUAGE_MAP: Record<string, number> = {
   "vb.net": 101,
 };
 
-/** Fallback Wandbox compiler names when Judge0 CE is unavailable. */
+/** Fast primary sandboxes on Codapi (~0.6–1.4s, used when stdin is not needed). */
+const CODAPI_SANDBOX_MAP: Record<string, string> = {
+  python: "python",
+  python3: "python",
+  py: "python",
+  typescript: "typescript",
+  ts: "typescript",
+  tsx: "typescript",
+  c: "c",
+  c99: "c",
+  cpp: "cpp",
+  "c++": "cpp",
+  cpp17: "cpp",
+  cpp14: "cpp",
+  java: "java",
+  go: "go",
+  golang: "go",
+  rust: "rust",
+  rs: "rust",
+  ruby: "ruby",
+  rb: "ruby",
+  php: "php",
+};
+
+/** Fallback Wandbox compiler names (also handles stdin, JS, Bash, etc.). */
 const WANDBOX_COMPILER_MAP: Record<string, string> = {
   python: "cpython-3.13.18",
   python3: "cpython-3.13.18",
@@ -134,6 +159,51 @@ interface WandboxResponse {
   program_error?: string;
 }
 
+interface CodapiResponse {
+  ok?: boolean;
+  duration?: number;
+  stdout?: string;
+  stderr?: string;
+}
+
+async function runWithCodapi(code: string, lang: string) {
+  const sandbox = CODAPI_SANDBOX_MAP[lang];
+  if (!sandbox) return null;
+
+  try {
+    const res = await fetch(CODAPI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sandbox,
+        command: "run",
+        files: { "": code },
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as CodapiResponse;
+    if (data.stderr?.trim() === "unknown sandbox") return null;
+
+    const ok = Boolean(data.ok);
+    return {
+      stdout: data.stdout || null,
+      stderr: data.stderr || null,
+      compileOutput: null,
+      message: null,
+      time: typeof data.duration === "number" ? (data.duration / 1000).toFixed(2) : null,
+      memory: null,
+      status: {
+        id: ok ? 3 : 11,
+        description: ok ? "Accepted" : "Error",
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function runWithWandbox(
   code: string,
   lang: string,
@@ -142,42 +212,92 @@ async function runWithWandbox(
   const compiler = WANDBOX_COMPILER_MAP[lang];
   if (!compiler) return null;
 
-  const res = await fetch(WANDBOX_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      code,
-      compiler,
-      stdin: input || "",
-    }),
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!res.ok) return null;
+  try {
+    const res = await fetch(WANDBOX_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        code,
+        compiler,
+        stdin: input || "",
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return null;
 
-  const data = (await res.json()) as WandboxResponse;
-  const compileOutput =
-    [data.compiler_error, data.compiler_output].filter(Boolean).join("\n") ||
-    null;
-  const stderr = data.program_error || null;
-  const stdout = data.program_output || null;
-  const exitOk = data.status === "0" && !compileOutput;
+    const data = (await res.json()) as WandboxResponse;
+    const compileOutput =
+      [data.compiler_error, data.compiler_output].filter(Boolean).join("\n") ||
+      null;
+    const stderr = data.program_error || null;
+    const stdout = data.program_output || null;
+    const exitOk = data.status === "0" && !compileOutput;
 
-  return {
-    stdout,
-    stderr,
-    compileOutput,
-    message: null,
-    time: null,
-    memory: null,
-    status: {
-      id: exitOk ? 3 : compileOutput ? 6 : 11,
-      description: exitOk
-        ? "Accepted"
-        : compileOutput
-          ? "Compilation Error"
-          : "Runtime Error",
-    },
-  };
+    return {
+      stdout,
+      stderr,
+      compileOutput,
+      message: null,
+      time: null,
+      memory: null,
+      status: {
+        id: exitOk ? 3 : compileOutput ? 6 : 11,
+        description: exitOk
+          ? "Accepted"
+          : compileOutput
+            ? "Compilation Error"
+            : "Runtime Error",
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function runWithJudge0(
+  code: string,
+  languageId: number,
+  input?: string
+) {
+  try {
+    const encodedCode = Buffer.from(code).toString("base64");
+    const encodedInput = Buffer.from(input || "").toString("base64");
+    const submissionRes = await fetch(
+      `${JUDGE0_URL}/submissions/?base64_encoded=true&wait=true&fields=stdout,stderr,compile_output,message,time,memory,status,token`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source_code: encodedCode,
+          language_id: languageId,
+          stdin: encodedInput,
+        }),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!submissionRes.ok) return null;
+
+    const result = (await submissionRes.json()) as Judge0Response;
+    const decode = (s: string | null): string | null => {
+      if (!s) return null;
+      try {
+        return Buffer.from(s, "base64").toString("utf8");
+      } catch {
+        return s;
+      }
+    };
+    return {
+      stdout: decode(result.stdout),
+      stderr: decode(result.stderr),
+      compileOutput: decode(result.compile_output),
+      message: decode(result.message),
+      time: result.time,
+      memory: result.memory,
+      status: result.status,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -201,61 +321,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Try Judge0 CE first; fall back to Wandbox if Judge0 is down or errors.
-    let judge0Status: number | null = null;
-    try {
-      const encodedCode = Buffer.from(code).toString("base64");
-      const encodedInput = Buffer.from(input || "").toString("base64");
-      const submissionRes = await fetch(
-        `${JUDGE0_URL}/submissions/?base64_encoded=true&wait=true&fields=stdout,stderr,compile_output,message,time,memory,status,token`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            source_code: encodedCode,
-            language_id: languageId,
-            stdin: encodedInput,
-          }),
-          signal: AbortSignal.timeout(7000),
-        }
-      );
+    const hasInput = Boolean(input && input.length > 0);
 
-      if (submissionRes.ok) {
-        const result = (await submissionRes.json()) as Judge0Response;
-        const decode = (s: string | null): string | null => {
-          if (!s) return null;
-          try {
-            return Buffer.from(s, "base64").toString("utf8");
-          } catch {
-            return s;
-          }
-        };
-        return NextResponse.json({
-          stdout: decode(result.stdout),
-          stderr: decode(result.stderr),
-          compileOutput: decode(result.compile_output),
-          message: decode(result.message),
-          time: result.time,
-          memory: result.memory,
-          status: result.status,
-        });
-      }
-      judge0Status = submissionRes.status;
-    } catch {
-      // Fall through to Wandbox
+    // 1. Fast path (~0.6-1.4s): Codapi when no stdin is required
+    if (!hasInput) {
+      const codapi = await runWithCodapi(code, langKey);
+      if (codapi) return NextResponse.json(codapi);
     }
 
-    const fallback = await runWithWandbox(code, langKey, input);
-    if (fallback) {
-      return NextResponse.json(fallback);
-    }
+    // 2. Wandbox (supports stdin, JS, Bash, and fallback for all languages)
+    const wandbox = await runWithWandbox(code, langKey, input);
+    if (wandbox) return NextResponse.json(wandbox);
+
+    // 3. Judge0 CE fallback
+    const judge0 = await runWithJudge0(code, languageId, input);
+    if (judge0) return NextResponse.json(judge0);
 
     return NextResponse.json(
-      {
-        error: judge0Status
-          ? `Code runner service temporarily unavailable (Judge0 HTTP ${judge0Status})`
-          : "Code runner service temporarily unavailable",
-      },
+      { error: "Code runner service temporarily unavailable. Please try again in a moment." },
       { status: 502 }
     );
   } catch (e) {
