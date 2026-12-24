@@ -11,7 +11,6 @@ import { VaultMark } from "./vault-mark";
 
 const NAV_ITEMS = [
   { label: "Vault", href: "/", key: "home" },
-  { label: "Manuscripts", href: "/Manuscripts/books", key: "books" },
   { label: "About", href: "/about", key: "about" },
 ];
 
@@ -20,8 +19,8 @@ function useActiveKey(): string {
   const p = sp.get("p");
   const view = sp.get("view");
   const tag = sp.get("tag");
-  if (p) return p === "books" ? "books" : p === "about" ? "about" : "note";
-  if (view) return view === "books" ? "books" : view;
+  if (p) return p === "about" ? "about" : "note";
+  if (view) return view;
   if (tag) return "tags";
   return "home";
 }

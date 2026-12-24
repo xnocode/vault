@@ -99,20 +99,6 @@ export function GardenHome({ data }: { data: HomeData }) {
         </section>
       )}
 
-      {/* Explore */}
-      <section id="explore" className="scroll-mt-10">
-        <h2>Explore</h2>
-        <p>Browse manuscripts and notebooks.</p>
-        <ul>
-          <li>
-            <GardenLink href="/Manuscripts/books" className="text-garden hover:underline">
-              Manuscripts &amp; Notebooks
-            </GardenLink>{" "}
-            <span className="text-muted-foreground">— Handwritten notebooks and study PDFs</span>
-          </li>
-        </ul>
-      </section>
-
       </div>
   );
 }

@@ -4,21 +4,6 @@ import path from "node:path";
 
 // --- Types ---
 
-export interface BookItem {
-  title: string;
-  link: string; // Google Drive or cloud URL
-  cover?: string; // Image path or URL
-  author?: string;
-  category?: string;
-  description?: string;
-  tags?: string[];
-  pages?: string;
-  color?: string;
-  format?: string;
-  publishYear?: string | number;
-  noteSlug?: string;
-}
-
 interface NoteRecord {
   slug: string;
   title: string;
@@ -35,7 +20,6 @@ interface NoteRecord {
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
-  books?: BookItem[];
   publishDate: string | null;
   createdAt: string;
   updatedAt: string;
@@ -59,7 +43,6 @@ export interface NoteSummary {
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
-  books?: BookItem[];
   publishDate: string | null;
   createdAt: string;
   updatedAt: string;
@@ -148,7 +131,6 @@ function toSummary(n: NoteRecord): NoteSummary {
     type: n.type,
     pdfUrl: n.pdfUrl,
     coverImage: n.coverImage,
-    books: n.books,
     publishDate: n.publishDate,
     createdAt: n.createdAt,
     updatedAt: n.updatedAt,
@@ -515,32 +497,5 @@ export async function getOnThisDay(): Promise<NoteSummary[]> {
     .sort((a, b) =>
       (b.publishDate ?? "").localeCompare(a.publishDate ?? "")
     );
-}
-
-export async function listAllBooks(): Promise<BookItem[]> {
-  const all: BookItem[] = [];
-  for (const n of NOTES) {
-    if (n.books && Array.isArray(n.books) && n.books.length > 0) {
-      for (const b of n.books) {
-        all.push({
-          ...b,
-          noteSlug: b.noteSlug || n.slug,
-          author: b.author || n.author || undefined,
-        });
-      }
-    } else if (n.pdfUrl) {
-      all.push({
-        title: n.title,
-        link: n.pdfUrl,
-        cover: n.coverImage,
-        author: n.author || undefined,
-        description: n.description || undefined,
-        category: n.tags?.[0] || "General",
-        tags: n.tags,
-        noteSlug: n.slug,
-      });
-    }
-  }
-  return all;
 }
 

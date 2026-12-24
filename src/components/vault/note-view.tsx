@@ -18,7 +18,6 @@ import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
-import { BooksGallery } from "./books-gallery";
 import { useUIStore } from "@/lib/ui-store";
 import { pathToNoteHref } from "@/lib/note-href";
 
@@ -535,12 +534,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
 
       {/* Content */}
       <>
-          {note.books && note.books.length > 0 && (
-            <div className="mb-10 not-prose">
-              <BooksGallery books={note.books} description={note.description ?? undefined} />
-            </div>
-          )}
-
           <div className="min-w-0">
             <div
               ref={contentRef}

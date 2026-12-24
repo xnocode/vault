@@ -2,25 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Sparkles, ArrowRight, X, Github } from "lucide-react";
+import { Search, X, Github } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
 import { GardenLink, navigate } from "./vault-link";
 import { VaultMark } from "./vault-mark";
 import { pathToNoteHref } from "@/lib/note-href";
 import { ThemeToggle } from "./theme-toggle";
-import { AISearchModal } from "./ai-search-modal";
 import { HighlightMatch, useNoteSearch } from "./command-palette";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
-const QUICK_LINKS = [
-  { label: "Manuscripts", href: "/Manuscripts/books" },
-  { label: "About", href: "/about" },
-];
-
 /**
  * Obsidian Publish-style full-height left sidebar:
- * Logo -> Pill theme toggle -> Search bar -> File Explorer -> Footer utilities.
+ * Logo -> Pill theme toggle -> Search bar -> File Explorer -> Footer GitHub link.
  */
 export function Sidebar({
   tree,
@@ -30,7 +24,6 @@ export function Sidebar({
 }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
-  const [aiModalOpen, setAiModalOpen] = useState(false);
 
   // Obsidian Publish-style inline search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -171,45 +164,19 @@ export function Sidebar({
           <Explorer tree={tree} />
         </div>
 
-        {/* Bottom quick links & utilities */}
-        <div className="border-t border-sidebar-border px-4 py-2.5 space-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
-            {QUICK_LINKS.map((item) => (
-              <GardenLink
-                key={item.href}
-                href={item.href}
-                className="hover:text-garden transition-colors"
-              >
-                {item.label}
-              </GardenLink>
-            ))}
-            <a
-              href="https://github.com/xnocode"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-garden transition-colors"
-            >
-              <Github className="h-3 w-3" />
-              <span>GitHub</span>
-            </a>
-          </div>
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={() => setAiModalOpen(true)}
-              className="group flex w-full items-center justify-between rounded-md border border-border bg-surface/60 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-foreground"
-            >
-              <span className="flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5 text-garden" />
-                <span className="font-medium">Ask AI</span>
-              </span>
-              <ArrowRight className="h-3 w-3 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:text-garden group-hover:opacity-100" />
-            </button>
-          </div>
+        {/* Bottom GitHub link */}
+        <div className="border-t border-sidebar-border px-4 py-2.5">
+          <a
+            href="https://github.com/xnocode"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-garden transition-colors"
+          >
+            <Github className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
-
-      <AISearchModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
     </>
   );
 }

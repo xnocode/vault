@@ -1,17 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { GardenLink } from "./vault-link";
-import { Search, Menu, Sparkles, Github } from "lucide-react";
+import { Search, Menu, Github } from "lucide-react";
 import { VaultMark } from "./vault-mark";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";
 import { ThemeToggle } from "./theme-toggle";
-import { AISearchModal } from "./ai-search-modal";
 
 const NAV_ITEMS = [
   { label: "Vault", href: "/", key: "home" },
-  { label: "Manuscripts", href: "/Manuscripts/books", key: "books" },
   { label: "About", href: "/about", key: "about" },
 ];
 
@@ -20,8 +17,8 @@ function useActiveKey(): string {
   const p = sp.get("p");
   const view = sp.get("view");
   const tag = sp.get("tag");
-  if (p) return p === "books" ? "books" : p === "about" ? "about" : "note";
-  if (view) return view === "books" ? "books" : view;
+  if (p) return p === "about" ? "about" : "note";
+  if (view) return view;
   if (tag) return "tags";
   return "home";
 }
@@ -29,7 +26,6 @@ function useActiveKey(): string {
 export function SiteHeader() {
   const active = useActiveKey();
   const { setSearchOpen, mobileNavOpen, setMobileNavOpen } = useUIStore();
-  const [aiModalOpen, setAiModalOpen] = useState(false);
   const navItems = NAV_ITEMS;
 
   return (
@@ -78,16 +74,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            {/* Ask AI button */}
-            <button
-              type="button"
-              onClick={() => setAiModalOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-garden/30 bg-garden/10 px-3 text-sm font-medium text-garden hover:bg-garden/20 transition-colors"
-            >
-              <Sparkles className="h-4 w-4 text-garden" />
-              <span className="hidden sm:inline">Ask AI</span>
-            </button>
-
             {/* Search trigger */}
             <button
               type="button"
@@ -114,9 +100,6 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
-
-      {/* Website AI Search Modal */}
-      <AISearchModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
     </>
   );
 }

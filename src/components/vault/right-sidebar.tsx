@@ -7,7 +7,6 @@ import { TableOfContents, type TocItem } from "./table-of-contents";
 const HOME_OUTLINE: TocItem[] = [
   { id: "featured", text: "Featured", level: 2 },
   { id: "recently-tended", text: "Recently tended", level: 2 },
-  { id: "explore", text: "Explore", level: 2 },
 ];
 
 export function RightSidebar({

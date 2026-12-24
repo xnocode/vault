@@ -37,8 +37,6 @@ import {
   type WikiLinkTarget,
 } from "../src/lib/markdown";
 import { fetchUrlPreviews, findUrlsInMarkdown } from "../src/lib/url-preview";
-import type { BookItem } from "../src/lib/notes";
-import { parseCloudUrl } from "../src/lib/cloud-pdf";
 
 // Database sync — only used for private notes (admin-only via API).
 // Public/members notes live in the static JSON; the DB mirror exists so the
@@ -85,7 +83,6 @@ interface ParsedFile {
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
-  books?: BookItem[];
   content: string;
   raw: string;
   order?: number | null;
@@ -135,59 +132,6 @@ function firstH1(md: string): string | undefined {
 }
 
 // ----------------------------------------------------------------------------
-// PDF page count auto-detection
-// ----------------------------------------------------------------------------
-
-const pdfPageCountCache = new Map<string, number>();
-
-async function detectPdfPageCount(rawUrl: string): Promise<number | null> {
-  const url = (rawUrl || "").trim();
-  if (!url) return null;
-  if (pdfPageCountCache.has(url)) return pdfPageCountCache.get(url)!;
-
-  try {
-    const cloud = parseCloudUrl(url);
-    const downloadTarget = cloud.downloadUrl || cloud.directPdfUrl || url;
-    if (!downloadTarget || !downloadTarget.startsWith("http")) return null;
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
-
-    const res = await fetch(downloadTarget, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-    });
-    clearTimeout(timeout);
-    if (!res.ok) return null;
-
-    const arrayBuffer = await res.arrayBuffer();
-    const text = new TextDecoder("latin1").decode(new Uint8Array(arrayBuffer));
-
-    // Search page tree count: /Type /Pages ... /Count N
-    const countMatches = [...text.matchAll(/\/Type\s*\/Pages[^>]*\/Count\s+(\d+)/gi)];
-    if (countMatches.length > 0) {
-      const maxCount = Math.max(...countMatches.map((m) => parseInt(m[1], 10)));
-      if (maxCount > 0 && Number.isFinite(maxCount)) {
-        pdfPageCountCache.set(url, maxCount);
-        return maxCount;
-      }
-    }
-
-    // Fallback: search individual page objects
-    const pageMatches = [...text.matchAll(/\/Type\s*\/Page\b/g)];
-    if (pageMatches.length > 0) {
-      pdfPageCountCache.set(url, pageMatches.length);
-      return pageMatches.length;
-    }
-  } catch {
-    // Graceful fallback if offline or timeout
-  }
-  return null;
-}
-
-// ----------------------------------------------------------------------------
 // Parse pass
 // ----------------------------------------------------------------------------
 
@@ -218,48 +162,6 @@ async function parsePass(files: string[]): Promise<ParsedFile[]> {
       rawVis === "private" || rawVis === "members" || rawVis === "member" || data.private === true
         ? "private"
         : "public";
-
-    // Parse books array or single pdf/link fields
-    let books: BookItem[] | undefined = undefined;
-    if (Array.isArray(data.books)) {
-      const rawBooks = data.books.filter(
-        (b: any) => b && typeof b === "object" && (b.title || b.link || b.url || b.pdf)
-      );
-
-      books = await Promise.all(
-        rawBooks.map(async (b: any) => {
-          const link = String(b.link || b.url || b.pdf || "");
-          let pages = b.pages ? String(b.pages) : undefined;
-
-          // Auto-detect page count if link is a PDF / cloud document
-          if (link) {
-            try {
-              const detected = await detectPdfPageCount(link);
-              if (detected) {
-                pages = `${detected} pages`;
-              }
-            } catch {
-              /* ignore and keep existing pages */
-            }
-          }
-
-          return {
-            title: String(b.title || "Untitled Book"),
-            link,
-            cover: b.cover ? String(b.cover) : b.image ? String(b.image) : undefined,
-            author: b.author ? String(b.author) : undefined,
-            category: b.category ? String(b.category) : undefined,
-            description: b.description ? String(b.description) : undefined,
-            tags: Array.isArray(b.tags) ? b.tags.map(String) : undefined,
-            pages,
-            color: b.color ? String(b.color) : undefined,
-            format: b.format ? String(b.format) : undefined,
-            publishYear: b.publishYear || b.year ? String(b.publishYear || b.year) : undefined,
-            noteSlug: slug,
-          };
-        })
-      );
-    }
 
     const pdfUrl =
       typeof data.pdf === "string" && data.pdf.trim()
@@ -295,7 +197,6 @@ async function parsePass(files: string[]): Promise<ParsedFile[]> {
       type,
       pdfUrl,
       coverImage,
-      books,
       content,
       raw,
       order: (() => {
@@ -696,7 +597,6 @@ async function exportJsonData(rendered: RenderedNote[]) {
       type: r.type ?? null,
       pdfUrl: r.pdfUrl ?? null,
       coverImage: r.coverImage ?? null,
-      books: r.books ?? null,
       publishDate: r.date ? r.date.toISOString() : null,
       createdAt: (r.date ?? new Date()).toISOString(),
       updatedAt: (r.updatedAt ?? new Date()).toISOString(),
