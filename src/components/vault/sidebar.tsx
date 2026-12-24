@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Sparkles, ArrowRight, X } from "lucide-react";
+import { Search, Sparkles, ArrowRight, X, Github } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
 import { GardenLink, navigate } from "./vault-link";
@@ -173,7 +173,7 @@ export function Sidebar({
 
         {/* Bottom quick links & utilities */}
         <div className="border-t border-sidebar-border px-4 py-2.5 space-y-2">
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
             {QUICK_LINKS.map((item) => (
               <GardenLink
                 key={item.href}
@@ -183,6 +183,15 @@ export function Sidebar({
                 {item.label}
               </GardenLink>
             ))}
+            <a
+              href="https://github.com/xnocode"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-garden transition-colors"
+            >
+              <Github className="h-3 w-3" />
+              <span>GitHub</span>
+            </a>
           </div>
           <div className="pt-1">
             <button

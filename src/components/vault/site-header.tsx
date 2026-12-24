@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { GardenLink } from "./vault-link";
-import { Search, Menu, Sparkles } from "lucide-react";
+import { Search, Menu, Sparkles, Github } from "lucide-react";
 import { VaultMark } from "./vault-mark";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";
@@ -101,6 +101,15 @@ export function SiteHeader() {
                 ⌘K
               </kbd>
             </button>
+            <a
+              href="https://github.com/xnocode"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface/60 text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground"
+            >
+              <Github className="h-4 w-4" />
+            </a>
             <ThemeToggle />
           </div>
         </div>
