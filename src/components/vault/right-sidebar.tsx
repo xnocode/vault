@@ -3,7 +3,6 @@
 import type { GraphData } from "@/lib/notes";
 import { InteractiveGraphWidget } from "./interactive-graph-widget";
 import { TableOfContents, type TocItem } from "./table-of-contents";
-import { CuteBot } from "./cute-bot";
 
 const HOME_OUTLINE: TocItem[] = [
   { id: "featured", text: "Featured", level: 2 },
@@ -35,8 +34,6 @@ export function RightSidebar({
         <TableOfContents items={tocItems} />
       )}
       {isHome && <TableOfContents items={HOME_OUTLINE} />}
-
-      <CuteBot />
     </aside>
   );
 }

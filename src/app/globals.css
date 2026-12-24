@@ -1381,19 +1381,6 @@ select option {
   text-align: right;
 }
 
-@keyframes bot-float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.bot-float {
-  animation: bot-float 3.2s ease-in-out infinite;
-}
-
 
 
 
