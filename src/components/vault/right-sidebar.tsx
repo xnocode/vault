@@ -5,10 +5,9 @@ import { InteractiveGraphWidget } from "./interactive-graph-widget";
 import { TableOfContents, type TocItem } from "./table-of-contents";
 
 const HOME_OUTLINE: TocItem[] = [
-  { id: "now", text: "now", level: 2 },
-  { id: "featured", text: "featured", level: 2 },
-  { id: "recently-tended", text: "recently tended", level: 2 },
-  { id: "explore", text: "explore", level: 2 },
+  { id: "featured", text: "Featured", level: 2 },
+  { id: "recently-tended", text: "Recently tended", level: 2 },
+  { id: "explore", text: "Explore", level: 2 },
 ];
 
 export function RightSidebar({
