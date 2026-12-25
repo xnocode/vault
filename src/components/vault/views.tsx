@@ -2,52 +2,240 @@
 
 import { GardenLink } from "./vault-link";
 import {
-  Network,
-  Hash,
   FileX,
   Search as SearchIcon,
   Sprout,
-  Terminal,
-  Code2,
-  BookMarked,
-  BookOpen,
 } from "lucide-react";
-import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
-import { NoteCard } from "./note-card";
+import type { NoteSummary, TagInfo } from "@/lib/notes";
+import { pathToNoteHref } from "@/lib/note-href";
 import { formatDate } from "./note-card";
 
-// ----------------------------------------------------------------------------
-// Tag view — notes with a specific tag
-// ----------------------------------------------------------------------------
-export function TagView({ tag, notes }: { tag: string; notes: NoteSummary[] }) {
+function formatShortDate(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+  });
+}
+
+function getYear(iso: string | null | undefined): string {
+  if (!iso) return "no date";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "no date";
+  return String(d.getFullYear());
+}
+
+function BlackNotesHeader({
+  currentPath,
+  active,
+}: {
+  currentPath: string;
+  active: "notes" | "photos" | "tags";
+}) {
   return (
-    <div className="garden-fade-in mx-auto max-w-5xl">
-      <header className="mb-8 border-b border-border pb-6">
-        <nav className="mb-2 text-sm text-muted-foreground">
-          <GardenLink href="/" className="hover:text-garden">
-            ← home
-          </GardenLink>
-        </nav>
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-          <span className="inline-flex items-center gap-1 font-mono text-garden">
-            <Hash className="h-6 w-6" />
-            {tag}
+    <header className="bn-home-head">
+      <div className="bn-home-top">
+        <GardenLink href="/" className="bn-site-title">
+          xnocode
+          <span className="bn-cursor" aria-hidden="true">
+            ~
           </span>
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          {notes.length} {notes.length === 1 ? "note" : "notes"} tagged{" "}
-          <span className="font-mono text-garden">#{tag}</span>
-        </p>
-      </header>
-      {notes.length === 0 ? (
-        <p className="text-muted-foreground">No notes have this tag yet.</p>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {notes.map((n) => (
-            <NoteCard key={n.slug} note={n} />
+        </GardenLink>
+        <span className="bn-current-path">{currentPath}</span>
+      </div>
+      <nav className="bn-home-nav" aria-label="Site">
+        <GardenLink
+          href="/"
+          aria-current={active === "notes" ? "page" : undefined}
+        >
+          notes
+        </GardenLink>
+        <GardenLink
+          href="/?view=photos"
+          aria-current={active === "photos" ? "page" : undefined}
+        >
+          photos
+        </GardenLink>
+        <GardenLink
+          href="/?view=tags"
+          aria-current={active === "tags" ? "page" : undefined}
+        >
+          tags
+        </GardenLink>
+        <a
+          href="https://github.com/xnocode"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+// ----------------------------------------------------------------------------
+// Tags index view — Black Notes (#/tags)
+// ----------------------------------------------------------------------------
+export function TagsIndexView({ tags }: { tags: TagInfo[] }) {
+  const sorted = [...tags].sort(
+    (a, b) => b.count - a.count || a.tag.localeCompare(b.tag)
+  );
+
+  return (
+    <div className="garden-fade-in section-page">
+      <BlackNotesHeader currentPath="~/tags" active="tags" />
+
+      <div className="bn-section-header">
+        <h1>tags</h1>
+        <span className="bn-section-path">~/tags</span>
+      </div>
+      <p className="section-description">Every topic used in an entry.</p>
+
+      {sorted.length > 0 ? (
+        <div className="bn-tag-cloud">
+          {sorted.map((t) => (
+            <GardenLink
+              key={t.tag}
+              href={`/?tag=${encodeURIComponent(t.tag)}`}
+              title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
+            >
+              {t.tag}
+              <span className="bn-tag-count">{t.count}</span>
+            </GardenLink>
           ))}
         </div>
+      ) : (
+        <p className="empty-note">
+          No tags yet. Write them as #tags inside a note, or in its tags field.
+        </p>
       )}
+
+      <footer className="mt-16 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
+        © 2026 xnocode
+      </footer>
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------------------
+// Tag view — Black Notes (#/tag/<name>)
+// ----------------------------------------------------------------------------
+export function TagView({
+  tag,
+  notes,
+  allTags = [],
+}: {
+  tag: string;
+  notes: NoteSummary[];
+  allTags?: TagInfo[];
+}) {
+  const normalized = tag.trim().toLowerCase().replace(/^#/, "");
+  const sortedNotes = [...notes].sort((a, b) =>
+    (b.publishDate || b.createdAt || b.updatedAt || "").localeCompare(
+      a.publishDate || a.createdAt || a.updatedAt || ""
+    )
+  );
+
+  const groupedByYear = (() => {
+    const map = new Map<string, NoteSummary[]>();
+    for (const note of sortedNotes) {
+      const year = getYear(note.publishDate || note.createdAt || note.updatedAt);
+      const list = map.get(year) ?? [];
+      list.push(note);
+      map.set(year, list);
+    }
+    return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  })();
+
+  const others = [...allTags]
+    .filter((t) => t.tag.toLowerCase() !== normalized)
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+
+  return (
+    <div className="garden-fade-in section-page">
+      <BlackNotesHeader currentPath={`~/tag/${normalized}`} active="tags" />
+
+      <div className="bn-section-header">
+        <h1>tag/{normalized}</h1>
+        <span className="bn-section-path">~/tag/{normalized}</span>
+      </div>
+
+      <div className="section-description">
+        <span>
+          {sortedNotes.length}{" "}
+          {sortedNotes.length === 1 ? "entry tagged" : "entries tagged"} #
+          {normalized}.
+        </span>
+        {others.length > 0 && (
+          <>
+            {" "}
+            <span>Other tags: </span>
+            <div className="bn-tag-cloud mt-2">
+              {others.map((t) => (
+                <GardenLink
+                  key={t.tag}
+                  href={`/?tag=${encodeURIComponent(t.tag)}`}
+                  title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
+                >
+                  {t.tag}
+                  <span className="bn-tag-count">{t.count}</span>
+                </GardenLink>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      {groupedByYear.length === 0 ? (
+        <p className="empty-note">
+          Nothing carries this tag.{" "}
+          <GardenLink
+            href="/?view=tags"
+            className="text-[var(--fg-mid)] underline underline-offset-[3px] hover:text-[var(--fg-strong)]"
+          >
+            All tags
+          </GardenLink>
+        </p>
+      ) : (
+        groupedByYear.map(([year, list]) => (
+          <section key={year} className="bn-year">
+            <h2>{year}</h2>
+            <ul>
+              {list.map((n) => {
+                const secondaryTag = n.tags.find(
+                  (t) => t.toLowerCase() !== normalized
+                );
+                return (
+                  <li key={n.slug}>
+                    <time
+                      dateTime={
+                        n.publishDate || n.createdAt || n.updatedAt || undefined
+                      }
+                    >
+                      {formatShortDate(
+                        n.publishDate || n.createdAt || n.updatedAt
+                      )}
+                    </time>
+                    <div className="min-w-0">
+                      <GardenLink href={pathToNoteHref(n.path)}>
+                        {n.title}
+                      </GardenLink>
+                      {secondaryTag ? <small>#{secondaryTag}</small> : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      )}
+
+      <footer className="mt-16 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
+        © 2026 xnocode
+      </footer>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { GardenHome } from "@/components/vault/vault-home";
 import { PhotosView } from "@/components/vault/photos-view";
 import {
   TagView,
+  TagsIndexView,
   SearchView,
 } from "@/components/vault/views";
 import { Sidebar } from "@/components/vault/sidebar";
@@ -54,10 +55,22 @@ export function GardenClientRouter({ data }: Props) {
   const q = searchParams.get("q") ?? undefined;
   const readerMode = useUIStore((s) => s.readerMode);
 
-  // Resolve active note slug from either clean path (/Essays/on-thinking) or legacy ?p=slug
-  const isPhotosPath = pathname?.replace(/\/+$/, "").toLowerCase() === "/photos";
+  // Resolve active note slug or special routes from clean paths (/photos, /tags, /tag/<name>) or legacy query params
+  const cleanPath = pathname?.replace(/\/+$/, "") ?? "";
+  const isPhotosPath = cleanPath.toLowerCase() === "/photos";
+  const isTagsPath = cleanPath.toLowerCase() === "/tags";
+  const tagFromPath = useMemo(() => {
+    const m = cleanPath.match(/^\/tag\/(.+)$/i);
+    if (!m) return undefined;
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return m[1];
+    }
+  }, [cleanPath]);
+  const activeTag = tag ?? tagFromPath;
   const p = useMemo(() => {
-    if (isPhotosPath) return undefined;
+    if (isPhotosPath || isTagsPath || tagFromPath) return undefined;
     if (querySlug) return querySlug;
     if (!pathname || pathname === "/") return undefined;
     const raw = decodeURIComponent(pathname.replace(/^\/+|\/+$/g, ""));
@@ -68,7 +81,7 @@ export function GardenClientRouter({ data }: Props) {
         n.slug.toLowerCase() === lower
     );
     return matched?.slug ?? raw.split("/").pop() ?? undefined;
-  }, [querySlug, pathname, data.notes]);
+  }, [querySlug, pathname, data.notes, isPhotosPath, isTagsPath, tagFromPath]);
 
   // The #garden-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.
@@ -103,9 +116,12 @@ export function GardenClientRouter({ data }: Props) {
   }, [q, data.notes]);
 
   const tagNotes = useMemo(() => {
-    if (!tag) return [];
-    return data.notes.filter((n) => n.tags.includes(tag));
-  }, [tag, data.notes]);
+    if (!activeTag) return [];
+    const target = activeTag.trim().toLowerCase().replace(/^#/, "");
+    return data.notes.filter((n) =>
+      n.tags.some((t) => t.toLowerCase() === target)
+    );
+  }, [activeTag, data.notes]);
 
   const recentNotes = useMemo(
     () =>
@@ -121,7 +137,8 @@ export function GardenClientRouter({ data }: Props) {
   let content: React.ReactNode;
 
   const isPhotosView = view === "photos" || isPhotosPath;
-  const isHome = !p && !isPhotosView && !tag && !q;
+  const isTagsView = view === "tags" || isTagsPath;
+  const isHome = !p && !isPhotosView && !isTagsView && !activeTag && !q;
 
   if (p) {
     const note = data.noteDetails?.[p];
@@ -136,8 +153,14 @@ export function GardenClientRouter({ data }: Props) {
     content = <PhotosView notes={data.notes} />;
     showExplorer = false;
     mainWidthClass = "max-w-[96rem]";
-  } else if (tag) {
-    content = <TagView tag={tag} notes={tagNotes} />;
+  } else if (activeTag) {
+    content = (
+      <TagView tag={activeTag} notes={tagNotes} allTags={data.tags} />
+    );
+    showExplorer = false;
+    mainWidthClass = "max-w-[56rem]";
+  } else if (isTagsView) {
+    content = <TagsIndexView tags={data.tags} />;
     showExplorer = false;
     mainWidthClass = "max-w-[56rem]";
   } else if (q) {

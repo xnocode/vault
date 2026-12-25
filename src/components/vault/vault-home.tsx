@@ -162,7 +162,7 @@ export function GardenHome({ data }: { data: HomeData }) {
             notes
           </GardenLink>
           <GardenLink href="/?view=photos">photos</GardenLink>
-          <a href="#tags-block">tags</a>
+          <GardenLink href="/?view=tags">tags</GardenLink>
           <a
             href="https://github.com/xnocode"
             target="_blank"

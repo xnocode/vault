@@ -1866,12 +1866,16 @@ select option {
   margin-bottom: 0.75rem;
 }
 
+.bn-section-header h1,
 .bn-section-header h2 {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--fg-strong);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
+.bn-section-header h1::before,
 .bn-section-header h2::before {
   content: "# ";
   opacity: 0.3;
