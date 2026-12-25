@@ -1,102 +1,302 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+interface Line {
+  id: number;
+  text: string;
+  tone?: "dim" | "normal" | "bright" | "err" | "ok";
+}
+
+const BOOT_LINES: Omit<Line, "id">[] = [
+  { text: "xnocodeOS 6.12.0-vault x86_64 (ttys001)", tone: "bright" },
+  { text: "updates underway. site will reopen publicly soon.", tone: "dim" },
+  { text: "type 'unlock' to authenticate, or 'help' for commands.", tone: "dim" },
+  { text: "", tone: "dim" },
+];
 
 /**
- * Pure Black Notes lock screen — zero boxes, zero borders, zero glow.
- * Just pure #000, the site's exact container, a calm update line,
- * and a bare password prompt. Press Enter to unlock.
+ * Full-screen interactive Linux TTY lock screen.
+ * Supports real shell commands (help, status, whoami, uname, date, ls, clear)
+ * and silent-echo password entry via `unlock` / `sudo unlock` / `login`.
  */
 export function LockScreen() {
-  const [password, setPassword] = useState("");
+  const [lines, setLines] = useState<Line[]>([]);
+  const [booted, setBooted] = useState(false);
+  const [mode, setMode] = useState<"cmd" | "pwd">("cmd");
+  const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [history, setHistory] = useState<string[]>([]);
+  const [histIdx, setHistIdx] = useState<number>(-1);
+  const nextId = useRef(1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!password || loading) return;
+  const push = (...entries: Omit<Line, "id">[]) => {
+    setLines((prev) => [
+      ...prev,
+      ...entries.map((e) => ({ ...e, id: nextId.current++ })),
+    ]);
+  };
+
+  // Brief realistic boot sequence
+  useEffect(() => {
+    let i = 0;
+    const timer = setInterval(() => {
+      if (i < BOOT_LINES.length) {
+        const item = BOOT_LINES[i++];
+        push(item);
+      } else {
+        clearInterval(timer);
+        setBooted(true);
+        setTimeout(() => inputRef.current?.focus(), 0);
+      }
+    }, 90);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "auto" });
+  }, [lines, booted, loading]);
+
+  const handlePasswordSubmit = async (pwd: string) => {
+    push({ text: "[sudo] password for xnocode: ", tone: "normal" });
+    setInput("");
+    if (!pwd) {
+      push({ text: "Sorry, try again.", tone: "err" });
+      setMode("cmd");
+      return;
+    }
     setLoading(true);
-    setError(null);
     try {
       const res = await fetch("/api/unlock", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password: pwd }),
       });
       const data = (await res.json().catch(() => null)) as
         | { ok?: boolean; error?: string }
         | null;
       if (!res.ok) {
-        setPassword("");
-        setError(
-          res.status === 401
-            ? "Sorry, try again."
-            : data?.error || "Authentication failed."
-        );
+        push({
+          text:
+            res.status === 401
+              ? "Sorry, try again."
+              : data?.error || "authentication failed.",
+          tone: "err",
+        });
         setLoading(false);
+        setMode("cmd");
         setTimeout(() => inputRef.current?.focus(), 0);
         return;
       }
+      push({ text: "authentication succeeded. mounting /vault...", tone: "ok" });
       window.location.href = "/";
     } catch {
-      setError("Network error. Please try again.");
+      push({ text: "network error: connection reset by peer", tone: "err" });
       setLoading(false);
+      setMode("cmd");
       setTimeout(() => inputRef.current?.focus(), 0);
+    }
+  };
+
+  const runCommand = (raw: string) => {
+    const cmd = raw.trim();
+    push({ text: `guest@xnocode:~$ ${raw}`, tone: "bright" });
+    setInput("");
+    if (!cmd) return;
+
+    setHistory((h) => [raw, ...h].slice(0, 30));
+    setHistIdx(-1);
+
+    const lower = cmd.toLowerCase();
+    if (
+      lower === "unlock" ||
+      lower === "sudo unlock" ||
+      lower === "sudo unlock vault" ||
+      lower === "sudo" ||
+      lower === "su" ||
+      lower === "login"
+    ) {
+      setMode("pwd");
+      return;
+    }
+    if (lower === "clear" || lower === "cls") {
+      setLines([]);
+      return;
+    }
+    if (lower === "help") {
+      push(
+        { text: "available commands:", tone: "dim" },
+        { text: "  unlock     authenticate with admin password", tone: "normal" },
+        { text: "  status     show vault lock status", tone: "normal" },
+        { text: "  whoami     print current session user", tone: "normal" },
+        { text: "  date       print current date and time", tone: "normal" },
+        { text: "  uname -a   print system information", tone: "normal" },
+        { text: "  ls         list vault contents", tone: "normal" },
+        { text: "  clear      clear terminal screen", tone: "normal" }
+      );
+      return;
+    }
+    if (lower === "status") {
+      push(
+        { text: "vault: locked (updates underway)", tone: "normal" },
+        { text: "access: admin only until update completes", tone: "dim" }
+      );
+      return;
+    }
+    if (lower === "whoami") {
+      push({ text: "guest", tone: "normal" });
+      return;
+    }
+    if (lower === "date") {
+      push({ text: new Date().toString(), tone: "normal" });
+      return;
+    }
+    if (lower === "uname" || lower === "uname -a") {
+      push({
+        text: "Linux xnocode 6.12.0-vault #1 SMP x86_64 GNU/Linux",
+        tone: "normal",
+      });
+      return;
+    }
+    if (lower === "ls" || lower === "ls -la" || lower === "ls -l") {
+      push({ text: "ls: cannot open directory '.': Permission denied", tone: "err" });
+      return;
+    }
+    if (lower === "exit" || lower === "logout") {
+      push({ text: "session locked. run 'unlock' to continue.", tone: "dim" });
+      return;
+    }
+    push({ text: `bash: ${cmd.split(/\s+/)[0]}: command not found`, tone: "err" });
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.ctrlKey && (e.key === "l" || e.key === "L")) {
+      e.preventDefault();
+      setLines([]);
+      return;
+    }
+    if (e.ctrlKey && (e.key === "c" || e.key === "C")) {
+      e.preventDefault();
+      if (mode === "pwd") {
+        push({ text: "[sudo] password for xnocode: ^C", tone: "dim" });
+        setMode("cmd");
+      } else {
+        push({ text: `guest@xnocode:~$ ${input}^C`, tone: "dim" });
+      }
+      setInput("");
+      return;
+    }
+    if (mode === "cmd" && e.key === "ArrowUp") {
+      e.preventDefault();
+      if (history.length === 0) return;
+      const next = Math.min(histIdx + 1, history.length - 1);
+      setHistIdx(next);
+      setInput(history[next]);
+      return;
+    }
+    if (mode === "cmd" && e.key === "ArrowDown") {
+      e.preventDefault();
+      if (histIdx <= 0) {
+        setHistIdx(-1);
+        setInput("");
+        return;
+      }
+      const next = histIdx - 1;
+      setHistIdx(next);
+      setInput(history[next]);
+      return;
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (loading) return;
+    if (mode === "pwd") {
+      void handlePasswordSubmit(input);
+    } else {
+      runCommand(input);
+    }
+  };
+
+  const toneClass = (tone?: Line["tone"]) => {
+    switch (tone) {
+      case "bright":
+        return "text-[#f4f4f5]";
+      case "dim":
+        return "text-[#71717a]";
+      case "err":
+        return "text-[#f87171]";
+      case "ok":
+        return "text-[#4ade80]";
+      default:
+        return "text-[#d4d4d8]";
     }
   };
 
   return (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="min-h-screen min-h-[100dvh] w-full cursor-text bg-black font-mono text-[#d4d4d8]"
+      className="min-h-screen min-h-[100dvh] w-full cursor-text bg-black p-4 font-mono text-[13px] leading-[1.6] text-[#d4d4d8] antialiased sm:p-6 sm:text-[14px]"
     >
-      <main className="mx-auto max-w-[56rem] px-6 py-12 sm:px-6 lg:mt-12">
-        <header className="mb-10">
-          <h1 className="text-[clamp(1.5rem,4.5vw,2rem)] font-bold leading-[1.25] tracking-[-0.025em] text-[#fafafa]">
-            xnocode<span className="bn-cursor" aria-hidden="true">~</span>
-          </h1>
-        </header>
+      <div className="whitespace-pre-wrap break-words">
+        {lines.map((line) => (
+          <div key={line.id} className={toneClass(line.tone)}>
+            {line.text || "\u00A0"}
+          </div>
+        ))}
+      </div>
 
-        <p className="max-w-[44ch] text-[0.95rem] leading-[1.7] text-[#a1a1aa]">
-          Updates are underway. This site is locked for now and will reopen to
-          everyone once recent changes are done.
-        </p>
+      {booted && !loading && (
+        <form onSubmit={handleSubmit} className="relative flex items-center">
+          <span className="shrink-0 whitespace-pre select-none">
+            {mode === "pwd" ? (
+              <span className="text-[#d4d4d8]">[sudo] password for xnocode: </span>
+            ) : (
+              <>
+                <span className="text-[#a1a1aa]">guest@xnocode</span>
+                <span className="text-[#52525b]">:</span>
+                <span className="text-[#71717a]">~</span>
+                <span className="text-[#52525b]">$ </span>
+              </>
+            )}
+          </span>
 
-        <form onSubmit={handleSubmit} className="mt-8 flex items-center text-[0.95rem]">
-          <label
-            htmlFor="vault-password"
-            className="shrink-0 whitespace-pre text-[#71717a]"
-          >
-            {"password: "}
-          </label>
+          {/* Visual text + solid blinking block cursor */}
+          <span className="whitespace-pre text-[#f4f4f5]">
+            {mode === "pwd" ? "" : input}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-block h-[1.1em] w-[0.55em] bg-[#e4e4e7] align-middle"
+            style={{ animation: "bn-blink 1.1s steps(1) infinite" }}
+          />
+
+          {/* Invisible real input capturing keyboard/mobile typing */}
           <input
             ref={inputRef}
-            id="vault-password"
-            type="password"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              if (error) setError(null);
-            }}
-            disabled={loading}
+            type={mode === "pwd" ? "password" : "text"}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
             autoFocus
-            autoComplete="current-password"
+            autoCapitalize="off"
+            autoCorrect="off"
+            autoComplete={mode === "pwd" ? "current-password" : "off"}
             spellCheck={false}
-            aria-label="Admin password"
-            className="min-w-0 flex-1 bg-transparent text-[#fafafa] caret-[#fafafa] outline-none"
+            aria-label={mode === "pwd" ? "Admin password" : "Terminal command"}
+            className="absolute inset-0 h-full w-full cursor-text opacity-0"
           />
         </form>
+      )}
 
-        {loading && (
-          <p className="mt-2 text-[0.82rem] text-[#71717a]">checking…</p>
-        )}
-        {error && (
-          <p role="alert" className="mt-2 text-[0.82rem] text-[#fca5a5]">
-            {error}
-          </p>
-        )}
-      </main>
+      {loading && (
+        <div className="text-[#71717a]">verifying credentials…</div>
+      )}
+
+      <div ref={bottomRef} />
     </div>
   );
 }
