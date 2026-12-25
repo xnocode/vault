@@ -26,6 +26,6 @@ This is also why [[tags-and-organization|tags]] are weaker than links. A tag say
 > [!tip]
 > When you write a note, count the links. If there are zero, ask: is this note connected to anything I've already written? If not, is it connected to anything I will write? A note with no links is an island — and islands are hard to reach.
 
-The [[contribution-graph|graph]] is the sum of all these thoughts. Every edge is a claim someone made about how two ideas relate. The graph isn't a map of the notes — it's a map of the thinking.
+The graph is the sum of all these thoughts. Every edge is a claim someone made about how two ideas relate. The graph isn't a map of the notes — it's a map of the thinking.
 
 See [[compounding-knowledge|Compounding Knowledge]], [[the-map-is-not-the-territory|The Map Is Not the Territory]], [[index|The Vault]].
