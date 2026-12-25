@@ -64,6 +64,12 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
                 .map((img) => {
                   const src = img.getAttribute("src")?.trim() ?? "";
                   if (!src || src.startsWith("data:image/svg")) return null;
+                  const rawAlt = img.getAttribute("alt")?.trim() ?? "";
+                  const cleanAlt = rawAlt
+                    .replace(/\s*\|\s*\d+\s*x\s*\d+\s*/gi, "")
+                    .replace(/^\s*\d+\s*x\s*\d+\s*$/i, "")
+                    .replace(/,\s*\d+\s*x\s*\d+\s*$/i, "")
+                    .trim();
                   if (
                     src.includes("cloudinary.com") ||
                     src.startsWith("/content-assets/") ||
@@ -71,7 +77,7 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
                   ) {
                     return {
                       src,
-                      alt: img.getAttribute("alt")?.trim() || note.title,
+                      alt: cleanAlt || note.title,
                       noteTitle: note.title,
                       notePath: note.path,
                       noteSlug: note.slug,
@@ -348,12 +354,6 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
             </span>
             <div className="lightbox-caption">
               <span className="lightbox-text">{activePhoto.alt}</span>
-              <GardenLink
-                href={pathToNoteHref(activePhoto.notePath)}
-                onClick={() => close()}
-              >
-                from {activePhoto.noteTitle}
-              </GardenLink>
             </div>
           </>
         )}

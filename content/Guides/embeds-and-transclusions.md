@@ -35,7 +35,7 @@ Images work the same way. Drop a file into the `assets` folder and embed it:
 ![[vault-illustration.png]]
 ```
 
-![[vault-illustration.png]]
+![[vault-illustration.png|The vault illustration.]]
 
 You can add alt text and dimensions with a pipe:
 

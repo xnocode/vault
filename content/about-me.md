@@ -8,7 +8,7 @@ visibility: public
 updatedAt: 2026-07-23
 ---
 
-![|577x376](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)
+![A quiet moment behind the notes.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)
 
 The more I learn, the more I realize how much I don't know. You've just stumbled into my public second brain a living, evolving collection of everything. I'm learning, building, breaking, and figuring out.
 
