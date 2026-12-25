@@ -208,8 +208,8 @@ export function LockScreen() {
         </h1>
 
         <p className="mt-2.5 max-w-[19.5rem] text-[0.86rem] font-normal leading-[1.62] text-white/70">
-          Updates are underway behind the scenes. New writing, refinements, and
-          quieter corners are being shaped right now. The site will reopen soon.
+          Closed for now while updates are being finished. You can enter early
+          if you have the password, or return when the clock hits zero.
         </p>
 
         {/* Live Apple-style monochrome countdown clock (hours · min · sec) */}
