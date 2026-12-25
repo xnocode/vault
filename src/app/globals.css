@@ -852,7 +852,7 @@
   border-radius: 3px;
 }
 
-/* Inline tag links — Black Notes subtle #tag */
+/* Inline tag labels — non-clickable Black Notes subtle #tag */
 .garden-prose a.tag-link {
   display: inline;
   font-size: inherit;
@@ -864,6 +864,8 @@
   text-decoration: none;
   margin-right: 0.15rem;
   border-radius: 0;
+  pointer-events: none;
+  cursor: default;
 }
 
 .garden-prose a.tag-link::before {
@@ -872,9 +874,8 @@
 }
 
 .garden-prose a.tag-link:hover {
-  color: var(--fg-strong);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--fg-mid);
+  text-decoration: none;
   background: none;
   border: none;
 }

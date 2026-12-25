@@ -14,8 +14,6 @@ import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
 import { GardenHome } from "@/components/vault/vault-home";
 import { PhotosView } from "@/components/vault/photos-view";
 import {
-  TagView,
-  TagsIndexView,
   SearchView,
 } from "@/components/vault/views";
 import { Sidebar } from "@/components/vault/sidebar";
@@ -137,8 +135,6 @@ export function GardenClientRouter({ data }: Props) {
   let content: React.ReactNode;
 
   const isPhotosView = view === "photos" || isPhotosPath;
-  const isTagsView = view === "tags" || isTagsPath;
-  const isHome = !p && !isPhotosView && !isTagsView && !activeTag && !q;
 
   if (p) {
     const note = data.noteDetails?.[p];
@@ -153,16 +149,6 @@ export function GardenClientRouter({ data }: Props) {
     content = <PhotosView notes={data.notes} />;
     showExplorer = false;
     mainWidthClass = "max-w-[96rem]";
-  } else if (activeTag) {
-    content = (
-      <TagView tag={activeTag} notes={tagNotes} allTags={data.tags} />
-    );
-    showExplorer = false;
-    mainWidthClass = "max-w-[56rem]";
-  } else if (isTagsView) {
-    content = <TagsIndexView tags={data.tags} />;
-    showExplorer = false;
-    mainWidthClass = "max-w-[56rem]";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
     showExplorer = false;

@@ -162,7 +162,6 @@ export function GardenHome({ data }: { data: HomeData }) {
             notes
           </GardenLink>
           <GardenLink href="/?view=photos">photos</GardenLink>
-          <GardenLink href="/?view=tags">tags</GardenLink>
           <a
             href="https://github.com/xnocode"
             target="_blank"
@@ -324,7 +323,7 @@ export function GardenHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (portrait + # tags) ---------- */}
+        {/* ---------- Side column (portrait) ---------- */}
         <aside className="bn-side-col">
           <img
             src="/portrait.jpg"
@@ -332,27 +331,6 @@ export function GardenHome({ data }: { data: HomeData }) {
             draggable={false}
             className="pointer-events-none select-none hidden lg:block mb-6 h-auto w-full rounded-[0.25rem]"
           />
-
-          {topTags.length > 0 && (
-            <div id="tags-block" className="bn-side-block scroll-mt-8">
-              <div className="bn-section-header">
-                <h2>tags</h2>
-                <span className="bn-section-path">~/tags</span>
-              </div>
-              <div className="bn-tag-cloud">
-                {topTags.map((t) => (
-                  <GardenLink
-                    key={t.tag}
-                    href={`/?tag=${encodeURIComponent(t.tag)}`}
-                    title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
-                  >
-                    #{t.tag}
-                    <span className="bn-tag-count">{t.count}</span>
-                  </GardenLink>
-                ))}
-              </div>
-            </div>
-          )}
         </aside>
       </div>
 

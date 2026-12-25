@@ -719,12 +719,7 @@ export function NoteView({
                 {note.tags.slice(0, 6).map((t, i) => (
                   <span key={t}>
                     {i > 0 && <span className="text-[var(--fg-faint)]">, </span>}
-                    <GardenLink
-                      href={`/?tag=${encodeURIComponent(t)}`}
-                      className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)] hover:underline underline-offset-2"
-                    >
-                      {t}
-                    </GardenLink>
+                    <span className="text-[var(--fg-dim)]">{t}</span>
                   </span>
                 ))}
                 <span className="text-[var(--fg-faint)]">]</span>
