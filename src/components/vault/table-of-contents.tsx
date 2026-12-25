@@ -171,7 +171,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   depth > 0 ? "border-l border-border/70" : ""
                 } ${
                   activeId === item.id
-                    ? "font-medium text-garden"
+                    ? "font-medium text-vault"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 style={{

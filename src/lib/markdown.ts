@@ -1761,7 +1761,7 @@ function renderContributionGraphYaml(yamlText: string): string {
   }
   const cellColors = (value: number): string => {
     if (value === 0) return "var(--surface-2)";
-    for (const rule of cellStyleRules) { if (value >= rule.min && value < rule.max) return rule.color || "var(--garden)"; }
+    for (const rule of cellStyleRules) { if (value >= rule.min && value < rule.max) return rule.color || "var(--vault)"; }
     return "var(--surface-2)";
   };
   const ts = config.titleStyle || {};

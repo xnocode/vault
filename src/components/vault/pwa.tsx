@@ -6,7 +6,7 @@ import { Download, Share, PlusSquare, X, Smartphone } from "lucide-react";
 /* ------------------------------------------------------------------ */
 /* Service worker registration & Chunk Error Auto-Recovery            */
 /* ------------------------------------------------------------------ */
-export async function clearGardenCachesAndReload() {
+export async function clearVaultCachesAndReload() {
   try {
     if ("caches" in window) {
       const keys = await caches.keys();
@@ -49,14 +49,14 @@ export function PwaRegister() {
 
     const handleChunkError = (err: any) => {
       if (!isChunkError(err)) return;
-      const reloadKey = "garden_chunk_reload";
+      const reloadKey = "vault_chunk_reload";
       const lastReload = sessionStorage.getItem(reloadKey);
       const now = Date.now();
 
       // Only auto-reload once within a 15-second window to prevent infinite reload loops
       if (!lastReload || now - parseInt(lastReload, 10) > 15000) {
         sessionStorage.setItem(reloadKey, String(now));
-        clearGardenCachesAndReload();
+        clearVaultCachesAndReload();
       }
     };
 
@@ -137,8 +137,8 @@ export function InstallButton({ variant = "footer" }: { variant?: "footer" | "bu
       <>
         <button
           onClick={install}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-garden/40 hover:text-foreground"
-          aria-label="Install the garden as an app"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-vault/40 hover:text-foreground"
+          aria-label="Install the vault as an app"
         >
           <Download className="h-3.5 w-3.5" />
           {label}
@@ -152,8 +152,8 @@ export function InstallButton({ variant = "footer" }: { variant?: "footer" | "bu
     <>
       <button
         onClick={install}
-        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-garden"
-        aria-label="Install the garden as an app"
+        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-vault"
+        aria-label="Install the vault as an app"
       >
         <Download className="h-3 w-3" />
         {label}
@@ -166,10 +166,10 @@ export function InstallButton({ variant = "footer" }: { variant?: "footer" | "bu
 function IOSHint({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-4">
-      <div className="garden-fade-in w-full max-w-sm rounded-lg border border-garden/30 bg-surface p-4 shadow-xl">
+      <div className="vault-fade-in w-full max-w-sm rounded-lg border border-vault/30 bg-surface p-4 shadow-xl">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-            <Smartphone className="h-4 w-4 text-garden" />
+            <Smartphone className="h-4 w-4 text-vault" />
             Install on iPhone/iPad
           </div>
           <button
@@ -182,18 +182,18 @@ function IOSHint({ onClose }: { onClose: () => void }) {
         </div>
         <ol className="mt-3 space-y-2 text-xs text-muted-foreground">
           <li className="flex items-center gap-2">
-            <span className="font-mono text-garden">1.</span>
-            Tap the <Share className="inline h-3.5 w-3.5 text-garden" /> <b>Share</b> button in
+            <span className="font-mono text-vault">1.</span>
+            Tap the <Share className="inline h-3.5 w-3.5 text-vault" /> <b>Share</b> button in
             Safari&apos;s toolbar
           </li>
           <li className="flex items-center gap-2">
-            <span className="font-mono text-garden">2.</span>
-            Scroll down and tap <PlusSquare className="inline h-3.5 w-3.5 text-garden" />{" "}
+            <span className="font-mono text-vault">2.</span>
+            Scroll down and tap <PlusSquare className="inline h-3.5 w-3.5 text-vault" />{" "}
             <b>Add to Home Screen</b>
           </li>
           <li className="flex items-center gap-2">
-            <span className="font-mono text-garden">3.</span>
-            Confirm — the Garden app appears on your home screen
+            <span className="font-mono text-vault">3.</span>
+            Confirm — the Vault app appears on your home screen
           </li>
         </ol>
       </div>

@@ -11,11 +11,11 @@ import { CommandPalette } from "@/components/vault/command-palette";
 import { ReadingProgress } from "@/components/vault/reading-progress";
 import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
 import { getTotalVisitors } from "@/lib/analytics";
-import { GardenClientRouter } from "@/components/vault/vault-client-router";
+import { VaultClientRouter } from "@/components/vault/vault-client-router";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
-// The garden is a single fully static page: all views (?p=, ?view=, ?tag=,
+// The vault is a single fully static page: all views (?p=, ?view=, ?tag=,
 // ?q=) are rendered client-side from data embedded at build time. Without
 // this, reading searchParams in metadata opts the route into dynamic
 // rendering — and every client navigation re-renders the whole page on
@@ -68,10 +68,10 @@ export default async function Page() {
 
   return (
     <Suspense fallback={null}>
-      <div className="garden-ambience relative flex min-h-screen flex-col bg-background">
+      <div className="vault-ambience relative flex min-h-screen flex-col bg-background">
         <ReadingProgress />
-        {/* GardenClientRouter owns sidebar + layout + routing — all client-side */}
-        <GardenClientRouter data={appData} />
+        {/* VaultClientRouter owns sidebar + layout + routing — all client-side */}
+        <VaultClientRouter data={appData} />
         <CommandPalette />
         <ShortcutsHelp />
       </div>

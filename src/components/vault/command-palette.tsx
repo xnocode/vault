@@ -310,15 +310,15 @@ export function CommandPalette() {
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Search the garden…"
+            placeholder="Search the vault…"
             className="flex-1 bg-transparent py-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
           />
           {loading && (
-            <span className="h-3 w-3 rounded-full border-2 border-garden border-t-transparent animate-spin" />
+            <span className="h-3 w-3 rounded-full border-2 border-vault border-t-transparent animate-spin" />
           )}
           {indexReady && !loading && (
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-garden/10 px-1.5 py-0.5 text-[9px] font-mono text-garden/70"
+              className="inline-flex items-center gap-1 rounded-full bg-vault/10 px-1.5 py-0.5 text-[9px] font-mono text-vault/70"
               title="Instant search enabled"
             >
               <Zap className="h-2.5 w-2.5" />
@@ -381,7 +381,7 @@ export function CommandPalette() {
                   <div className="flex items-center gap-2">
                     <FileText
                       className={`h-3.5 w-3.5 flex-shrink-0 ${
-                        i === activeIdx ? "text-garden" : "text-muted-foreground/60"
+                        i === activeIdx ? "text-vault" : "text-muted-foreground/60"
                       }`}
                     />
                     <span className="truncate text-[13.5px] font-medium">

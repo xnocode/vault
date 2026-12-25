@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description:
     "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   keywords: [
-    "digital garden",
+    "digital vault",
     "obsidian",
     "second brain",
     "notes",
@@ -79,9 +79,9 @@ export default function RootLayout({
             ?q=), hide the app until the client router renders the right view,
             so home never flashes first. Safety-removed after 4s no matter what. */}
         <script
-          id="garden-boot"
+          id="vault-boot"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(location.pathname!=='/'||/[?&](p|view|tag|q)=[^&]/.test(location.search)){var c=document.documentElement.classList;c.add('garden-boot');setTimeout(function(){c.remove('garden-boot');},800);}}catch(e){}})();`,
+            __html: `(function(){try{if(location.pathname!=='/'||/[?&](p|view|tag|q)=[^&]/.test(location.search)){var c=document.documentElement.classList;c.add('vault-boot');setTimeout(function(){c.remove('vault-boot');},800);}}catch(e){}})();`,
           }}
         />
       </head>

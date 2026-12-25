@@ -49,7 +49,7 @@ async function fetchUrlPreview(url: string): Promise<UrlPreview | null> {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; GardenBot/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; VaultBot/1.0)",
       },
     });
     clearTimeout(timeout);

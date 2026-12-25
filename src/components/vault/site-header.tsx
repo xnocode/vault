@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { Search, Menu, Github } from "lucide-react";
 import { VaultMark } from "./vault-mark";
 import { useSearchParams } from "next/navigation";
@@ -42,7 +42,7 @@ export function SiteHeader() {
           </button>
 
           {/* Logo */}
-          <GardenLink
+          <VaultLink
             href="/"
             className="group flex items-center gap-2 font-mono text-base font-bold tracking-tight text-heading"
           >
@@ -50,7 +50,7 @@ export function SiteHeader() {
             <span className="hidden sm:inline">
               xnocode<span className="bn-cursor" aria-hidden="true">~</span>
             </span>
-          </GardenLink>
+          </VaultLink>
 
           {/* Desktop nav */}
           <nav className="ml-2 hidden items-center gap-1 lg:flex">
@@ -59,7 +59,7 @@ export function SiteHeader() {
                 item.key === active ||
                 (item.key === "home" && active === "home");
               return (
-                <GardenLink
+                <VaultLink
                   key={item.key}
                   href={item.href}
                   className={`nav-link rounded-md px-3 py-1.5 text-sm font-medium ${
@@ -67,18 +67,18 @@ export function SiteHeader() {
                   }`}
                 >
                   {item.label}
-                </GardenLink>
+                </VaultLink>
               );
             })}
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <GardenLink
+            <VaultLink
               href="/?view=photos"
               className="inline-flex h-9 items-center rounded-md border border-border bg-[var(--bg-1)] px-2.5 font-mono text-xs text-muted-foreground transition-colors hover:border-[var(--fg-mid)] hover:text-foreground"
             >
               photos
-            </GardenLink>
+            </VaultLink>
             {/* Search trigger */}
             <button
               type="button"

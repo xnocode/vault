@@ -5,7 +5,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { GraphViewWrapper } from "./graph-view-wrapper";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
@@ -58,7 +58,7 @@ function getYear(iso: string | null): string {
 }
 
 /** Black Notes inspired homepage: monochrome, blinking cursor, two-column editorial index. */
-export function GardenHome({ data }: { data: HomeData }) {
+export function VaultHome({ data }: { data: HomeData }) {
   const { allNotes, recent, featured, tags, graph, stats } = data;
   const [views, setViews] = useState<number>(stats.totalVisitors);
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
@@ -182,7 +182,7 @@ export function GardenHome({ data }: { data: HomeData }) {
   const updated = formatStamp(stats.lastUpdated);
 
   return (
-    <div className="garden-fade-in mx-auto w-full">
+    <div className="vault-fade-in mx-auto w-full">
       {/* ---------- Black Notes header ---------- */}
       <header className="bn-home-head">
         <div className="bn-home-top">
@@ -195,10 +195,10 @@ export function GardenHome({ data }: { data: HomeData }) {
           <span className="bn-current-path">~</span>
         </div>
         <nav className="bn-home-nav" aria-label="Home sections">
-          <GardenLink href="/" aria-current="page">
+          <VaultLink href="/" aria-current="page">
             notes
-          </GardenLink>
-          <GardenLink href="/?view=photos">photos</GardenLink>
+          </VaultLink>
+          <VaultLink href="/?view=photos">photos</VaultLink>
           <a
             href="https://github.com/xnocode"
             target="_blank"
@@ -314,9 +314,9 @@ export function GardenHome({ data }: { data: HomeData }) {
                           )}
                         </time>
                         <div className="min-w-0">
-                          <GardenLink href={pathToNoteHref(n.path)}>
+                          <VaultLink href={pathToNoteHref(n.path)}>
                             {n.title}
-                          </GardenLink>
+                          </VaultLink>
                         </div>
                       </li>
                     ))}

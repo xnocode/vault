@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { RotateCcw, Sprout, AlertCircle, Trash2 } from "lucide-react";
-import { clearGardenCachesAndReload } from "@/components/vault/pwa";
+import { clearVaultCachesAndReload } from "@/components/vault/pwa";
 
 export default function Error({
   error,
@@ -12,7 +12,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Garden app client error:", error);
+    console.error("Vault app client error:", error);
   }, [error]);
 
   return (
@@ -23,7 +23,7 @@ export default function Error({
         </div>
 
         <h2 className="font-serif text-xl sm:text-2xl font-bold text-heading">
-          Garden Encountered a Hiccup
+          Vault Encountered a Hiccup
         </h2>
 
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -42,7 +42,7 @@ export default function Error({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-garden px-4 py-2.5 text-xs font-semibold text-garden-foreground shadow-sm transition-all hover:opacity-90 active:scale-[0.98]"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-vault px-4 py-2.5 text-xs font-semibold text-vault-foreground shadow-sm transition-all hover:opacity-90 active:scale-[0.98]"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Try Again</span>
@@ -50,8 +50,8 @@ export default function Error({
 
           <button
             type="button"
-            onClick={() => clearGardenCachesAndReload()}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-foreground transition-all hover:border-garden/50 hover:bg-surface-2 active:scale-[0.98]"
+            onClick={() => clearVaultCachesAndReload()}
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-foreground transition-all hover:border-vault/50 hover:bg-surface-2 active:scale-[0.98]"
           >
             <Trash2 className="h-4 w-4 text-muted-foreground" />
             <span>Clear Cache & Reload</span>
@@ -61,10 +61,10 @@ export default function Error({
         <div className="mt-6 border-t border-border/60 pt-4">
           <a
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-garden transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-vault transition-colors"
           >
-            <Sprout className="h-3.5 w-3.5 text-garden" />
-            <span>Return to Garden Home</span>
+            <Sprout className="h-3.5 w-3.5 text-vault" />
+            <span>Return to Vault Home</span>
           </a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary } from "@/lib/notes";
 
@@ -228,18 +228,18 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
   const activeDim = activePhoto ? dims[activePhoto.src] : undefined;
 
   return (
-    <div className="garden-fade-in photos-page section-page mx-auto w-full">
+    <div className="vault-fade-in photos-page section-page mx-auto w-full">
       {/* Full-width ellie.wtf header */}
       <header className="bn-home-head">
         <div className="bn-home-top">
-          <GardenLink href="/" className="bn-site-title">
+          <VaultLink href="/" className="bn-site-title">
             xnocode<span className="bn-cursor" aria-hidden="true">~</span>
-          </GardenLink>
+          </VaultLink>
           <span className="bn-current-path">~/photos</span>
         </div>
         <nav className="bn-home-nav" aria-label="Site">
-          <GardenLink href="/">notes</GardenLink>
-          <GardenLink href="/?view=photos" aria-current="page">photos</GardenLink>
+          <VaultLink href="/">notes</VaultLink>
+          <VaultLink href="/?view=photos" aria-current="page">photos</VaultLink>
           <a href="https://github.com/xnocode" target="_blank" rel="noopener noreferrer">github</a>
         </nav>
       </header>

@@ -21,7 +21,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   setTheme: () => {},
 });
 
-const STORAGE_KEY = "garden-theme";
+const STORAGE_KEY = "vault-theme";
 
 function applyThemeClass(t: Theme) {
   const root = document.documentElement;

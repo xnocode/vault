@@ -51,7 +51,7 @@ async function main() {
   const customMessage = process.argv.slice(2).join(" ");
   const startedAt = Date.now();
 
-  console.log("\n  🚀  Digital Garden — Deploy to Live\n");
+  console.log("\n  🚀  Digital Vault — Deploy to Live\n");
 
   // Step 0: Sync with remote repository
   console.log("  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");

@@ -102,7 +102,7 @@ export async function syncDraftExclusions(): Promise<{
   // Write new exclude file
   const newExcludeContent = [
     ...nonContentLines,
-    "# Auto-generated exclusions (Digital Garden) — DO NOT EDIT",
+    "# Auto-generated exclusions (Digital Vault) — DO NOT EDIT",
     "# visibility:private notes (in DB only — not on GitHub)",
     ...privatePaths,
   ]

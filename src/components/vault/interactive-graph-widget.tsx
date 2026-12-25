@@ -103,7 +103,7 @@ export function InteractiveGraphWidget({
                 title={showGlobal ? "Switch to local graph" : "Switch to global graph"}
                 aria-label={showGlobal ? "Switch to local graph" : "Switch to global graph"}
                 className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-surface-2 ${
-                  showGlobal ? "text-garden" : "text-muted-foreground hover:text-foreground"
+                  showGlobal ? "text-vault" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <GitFork className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export function InteractiveGraphWidget({
                     title={showGlobal ? "Switch to local graph" : "Switch to global graph"}
                     aria-label={showGlobal ? "Switch to local graph" : "Switch to global graph"}
                     className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors hover:bg-surface-2 ${
-                      showGlobal ? "text-garden" : "text-muted-foreground hover:text-foreground"
+                      showGlobal ? "text-vault" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <GitFork className="h-4 w-4" />

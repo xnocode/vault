@@ -1,4 +1,4 @@
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { Calendar, ArrowRight, Clock } from "lucide-react";
 import type { NoteSummary } from "@/lib/notes";
 
@@ -40,12 +40,12 @@ export function OnThisDay({
       <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
         {isOnThisDay ? (
           <>
-            <Calendar className="h-5 w-5 text-garden" />
+            <Calendar className="h-5 w-5 text-vault" />
             On this day — {monthName} {day}
           </>
         ) : (
           <>
-            <Clock className="h-5 w-5 text-garden" />
+            <Clock className="h-5 w-5 text-vault" />
             Recently tended
           </>
         )}
@@ -53,7 +53,7 @@ export function OnThisDay({
       <p className="mb-4 text-sm text-muted-foreground">
         {isOnThisDay
           ? "Notes tended on this date in years past."
-          : "Notes most recently updated in the garden."}
+          : "Notes most recently updated in the vault."}
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {display.map((n) => {
@@ -61,18 +61,18 @@ export function OnThisDay({
             ? new Date(n.publishDate).getFullYear()
             : null;
           return (
-            <GardenLink
+            <VaultLink
               key={n.slug}
               href={`/?p=${encodeURIComponent(n.slug)}`}
               className="card-elevated group relative block overflow-hidden p-5"
             >
-              <span className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-garden opacity-0 transition-opacity group-hover:opacity-100" />
+              <span className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-vault opacity-0 transition-opacity group-hover:opacity-100" />
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-serif text-lg font-semibold text-heading leading-snug transition-colors group-hover:text-garden">
+                <h3 className="font-serif text-lg font-semibold text-heading leading-snug transition-colors group-hover:text-vault">
                   {n.title}
                 </h3>
                 {isOnThisDay && year ? (
-                  <span className="flex-shrink-0 rounded-full border border-garden/30 bg-garden/10 px-2 py-0.5 font-mono text-[10px] text-garden">
+                  <span className="flex-shrink-0 rounded-full border border-vault/30 bg-vault/10 px-2 py-0.5 font-mono text-[10px] text-vault">
                     {year}
                   </span>
                 ) : (
@@ -86,11 +86,11 @@ export function OnThisDay({
                   {n.description}
                 </p>
               )}
-              <div className="mt-3 flex items-center gap-1 text-xs text-garden opacity-0 transition-opacity group-hover:opacity-100">
+              <div className="mt-3 flex items-center gap-1 text-xs text-vault opacity-0 transition-opacity group-hover:opacity-100">
                 <span>Read note</span>
                 <ArrowRight className="h-3 w-3" />
               </div>
-            </GardenLink>
+            </VaultLink>
           );
         })}
       </div>

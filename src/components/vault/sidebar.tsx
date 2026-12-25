@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, X, Github } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
-import { GardenLink, navigate } from "./vault-link";
+import { VaultLink, navigate } from "./vault-link";
 import { VaultMark } from "./vault-mark";
 import { pathToNoteHref } from "@/lib/note-href";
 import { HighlightMatch, useNoteSearch } from "./command-palette";
@@ -57,7 +57,7 @@ export function Sidebar({
       <div className="flex h-full flex-col bg-sidebar">
         {/* Site title — Black Notes lockup */}
         <div className="px-4 pt-6 pb-3">
-          <GardenLink
+          <VaultLink
             href="/"
             className="group inline-flex items-center gap-2.5 font-mono text-[15px] font-bold leading-none tracking-tight text-heading transition-opacity hover:opacity-85"
           >
@@ -65,7 +65,7 @@ export function Sidebar({
             <span>
               xnocode<span className="bn-cursor" aria-hidden="true">~</span>
             </span>
-          </GardenLink>
+          </VaultLink>
           <p className="mt-2 font-mono text-[11px] text-[var(--fg-dim)]">
             ~/vault
           </p>
@@ -139,7 +139,7 @@ export function Sidebar({
                     onClick={() => openSearchResult(r.path)}
                     className={`flex w-full flex-col border-l-2 px-3 py-1.5 text-left transition-colors ${
                       i === clampedIdx
-                        ? "border-garden bg-accent text-foreground"
+                        ? "border-vault bg-accent text-foreground"
                         : "border-transparent text-foreground/90 hover:bg-accent/60"
                     }`}
                   >
@@ -158,18 +158,18 @@ export function Sidebar({
 
         {/* Navigation tree */}
         <div className="border-b border-sidebar-border px-4 pb-2.5 flex items-center gap-4 font-mono text-[12px]">
-          <GardenLink
+          <VaultLink
             href="/"
             className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)]"
           >
             notes
-          </GardenLink>
-          <GardenLink
+          </VaultLink>
+          <VaultLink
             href="/?view=photos"
             className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)]"
           >
             photos
-          </GardenLink>
+          </VaultLink>
         </div>
         <div className="min-h-0 flex-1 overflow-hidden">
           <Explorer tree={tree} />
@@ -181,7 +181,7 @@ export function Sidebar({
             href="https://github.com/xnocode"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-garden transition-colors"
+            className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-vault transition-colors"
           >
             <Github className="h-3.5 w-3.5" />
             <span>GitHub</span>

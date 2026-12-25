@@ -28,7 +28,7 @@ export function OfflineIndicator() {
     <div
       role="status"
       aria-label="You are offline — previously read notes are available from cache"
-      className="garden-fade-in fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-500/30 bg-surface px-3.5 py-1.5 text-xs font-medium text-amber-600 shadow-lg dark:text-amber-400"
+      className="vault-fade-in fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-500/30 bg-surface px-3.5 py-1.5 text-xs font-medium text-amber-600 shadow-lg dark:text-amber-400"
     >
       <WifiOff className="h-3.5 w-3.5" />
       Offline — showing cached notes

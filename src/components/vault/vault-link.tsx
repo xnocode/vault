@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 
 /**
- * Instant navigation for the single-page garden.
+ * Instant navigation for the single-page vault.
  *
  * Uses the native History API instead of the Next router: the App Router
  * keeps usePathname/useSearchParams in sync with pushState automatically
@@ -25,7 +25,7 @@ export function navigate(href: string, options?: { replace?: boolean; scroll?: b
  * readers behave exactly like a normal link; plain left-clicks navigate
  * instantly via pushState instead.
  */
-export function GardenLink({
+export function VaultLink({
   href,
   children,
   onClick,

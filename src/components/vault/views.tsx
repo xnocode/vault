@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import {
   FileX,
   Search as SearchIcon,
@@ -37,33 +37,33 @@ function BlackNotesHeader({
   return (
     <header className="bn-home-head">
       <div className="bn-home-top">
-        <GardenLink href="/" className="bn-site-title">
+        <VaultLink href="/" className="bn-site-title">
           xnocode
           <span className="bn-cursor" aria-hidden="true">
             ~
           </span>
-        </GardenLink>
+        </VaultLink>
         <span className="bn-current-path">{currentPath}</span>
       </div>
       <nav className="bn-home-nav" aria-label="Site">
-        <GardenLink
+        <VaultLink
           href="/"
           aria-current={active === "notes" ? "page" : undefined}
         >
           notes
-        </GardenLink>
-        <GardenLink
+        </VaultLink>
+        <VaultLink
           href="/?view=photos"
           aria-current={active === "photos" ? "page" : undefined}
         >
           photos
-        </GardenLink>
-        <GardenLink
+        </VaultLink>
+        <VaultLink
           href="/?view=tags"
           aria-current={active === "tags" ? "page" : undefined}
         >
           tags
-        </GardenLink>
+        </VaultLink>
         <a
           href="https://github.com/xnocode"
           target="_blank"
@@ -85,7 +85,7 @@ export function TagsIndexView({ tags }: { tags: TagInfo[] }) {
   );
 
   return (
-    <div className="garden-fade-in section-page">
+    <div className="vault-fade-in section-page">
       <BlackNotesHeader currentPath="~/tags" active="tags" />
 
       <div className="bn-section-header">
@@ -97,14 +97,14 @@ export function TagsIndexView({ tags }: { tags: TagInfo[] }) {
       {sorted.length > 0 ? (
         <div className="bn-tag-cloud">
           {sorted.map((t) => (
-            <GardenLink
+            <VaultLink
               key={t.tag}
               href={`/?tag=${encodeURIComponent(t.tag)}`}
               title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
             >
               {t.tag}
               <span className="bn-tag-count">{t.count}</span>
-            </GardenLink>
+            </VaultLink>
           ))}
         </div>
       ) : (
@@ -155,7 +155,7 @@ export function TagView({
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 
   return (
-    <div className="garden-fade-in section-page">
+    <div className="vault-fade-in section-page">
       <BlackNotesHeader currentPath={`~/tag/${normalized}`} active="tags" />
 
       <div className="bn-section-header">
@@ -175,14 +175,14 @@ export function TagView({
             <span>Other tags: </span>
             <div className="bn-tag-cloud mt-2">
               {others.map((t) => (
-                <GardenLink
+                <VaultLink
                   key={t.tag}
                   href={`/?tag=${encodeURIComponent(t.tag)}`}
                   title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
                 >
                   {t.tag}
                   <span className="bn-tag-count">{t.count}</span>
-                </GardenLink>
+                </VaultLink>
               ))}
             </div>
           </>
@@ -192,12 +192,12 @@ export function TagView({
       {groupedByYear.length === 0 ? (
         <p className="empty-note">
           Nothing carries this tag.{" "}
-          <GardenLink
+          <VaultLink
             href="/?view=tags"
             className="text-[var(--fg-mid)] underline underline-offset-[3px] hover:text-[var(--fg-strong)]"
           >
             All tags
-          </GardenLink>
+          </VaultLink>
         </p>
       ) : (
         groupedByYear.map(([year, list]) => (
@@ -220,9 +220,9 @@ export function TagView({
                       )}
                     </time>
                     <div className="min-w-0">
-                      <GardenLink href={pathToNoteHref(n.path)}>
+                      <VaultLink href={pathToNoteHref(n.path)}>
                         {n.title}
-                      </GardenLink>
+                      </VaultLink>
                       {secondaryTag ? <small>#{secondaryTag}</small> : null}
                     </div>
                   </li>
@@ -251,10 +251,10 @@ export function SearchView({
   results: (NoteSummary & { snippet: string })[];
 }) {
   return (
-    <div className="garden-fade-in mx-auto max-w-3xl">
+    <div className="vault-fade-in mx-auto max-w-3xl">
       <header className="mb-8 border-b border-border pb-6">
         <h1 className="flex items-center gap-3 font-serif text-2xl font-semibold text-heading">
-          <SearchIcon className="h-6 w-6 text-garden" />
+          <SearchIcon className="h-6 w-6 text-vault" />
           Search
         </h1>
         <p className="mt-2 text-muted-foreground">
@@ -270,11 +270,11 @@ export function SearchView({
         <ul className="space-y-3">
           {results.map((r) => (
             <li key={r.slug}>
-              <GardenLink
+              <VaultLink
                 href={`/?p=${encodeURIComponent(r.slug)}`}
-                className="group block rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-garden/40"
+                className="group block rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-vault/40"
               >
-                <div className="font-medium text-foreground group-hover:text-garden">
+                <div className="font-medium text-foreground group-hover:text-vault">
                   {r.title}
                 </div>
                 {r.snippet && (
@@ -286,7 +286,7 @@ export function SearchView({
                   {r.publishDate && <span>{formatDate(r.publishDate)}</span>}
                   <span className="font-mono">{r.path}</span>
                 </div>
-              </GardenLink>
+              </VaultLink>
             </li>
           ))}
         </ul>
@@ -300,7 +300,7 @@ export function SearchView({
 // ----------------------------------------------------------------------------
 export function NotFoundView({ slug }: { slug: string }) {
   return (
-    <div className="garden-fade-in mx-auto max-w-lg py-16 text-center">
+    <div className="vault-fade-in mx-auto max-w-lg py-16 text-center">
       <FileX className="mx-auto h-12 w-12 text-muted-foreground/40" />
       <h1 className="mt-4 font-serif text-3xl font-semibold text-heading">
         This note hasn&apos;t sprouted
@@ -313,12 +313,12 @@ export function NotFoundView({ slug }: { slug: string }) {
         . It may be a draft, or the link may be broken.
       </p>
       <div className="mt-6 flex justify-center gap-3">
-        <GardenLink
+        <VaultLink
           href="/"
-          className="inline-flex items-center gap-2 rounded-md bg-garden px-4 py-2 text-sm font-medium text-garden-foreground"
+          className="inline-flex items-center gap-2 rounded-md bg-vault px-4 py-2 text-sm font-medium text-vault-foreground"
         >
           <Sprout className="h-4 w-4" /> Back to the vault
-        </GardenLink>
+        </VaultLink>
       </div>
     </div>
   );

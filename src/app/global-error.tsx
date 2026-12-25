@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { clearGardenCachesAndReload } from "@/components/vault/pwa";
+import { clearVaultCachesAndReload } from "@/components/vault/pwa";
 
 export default function GlobalError({
   error,
@@ -11,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Garden global critical error:", error);
+    console.error("Vault global critical error:", error);
   }, [error]);
 
   return (
@@ -37,7 +37,7 @@ export default function GlobalError({
             </button>
             <button
               type="button"
-              onClick={() => clearGardenCachesAndReload()}
+              onClick={() => clearVaultCachesAndReload()}
               className="inline-flex w-full items-center justify-center rounded-md border border-[#262626] bg-transparent px-4 py-2.5 text-xs font-semibold text-[#d4d4d8] hover:border-[#a1a1aa]"
             >
               Clear Cache &amp; Fresh Reload

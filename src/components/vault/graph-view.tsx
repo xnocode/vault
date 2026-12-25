@@ -2,7 +2,7 @@
 
 /**
  * GraphView — an interactive, self-contained force-directed knowledge graph
- * for a Quartz / Obsidian-style digital garden.
+ * for a Quartz / Obsidian-style digital vault.
  *
  * Renders notes as nodes and wikilinks as edges on an HTML <canvas>. Implements
  * a tiny custom force simulation (no d3, no graph libs): Coulomb-like repulsion

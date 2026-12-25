@@ -36,7 +36,7 @@ export function WanderButton({ featuredSlug }: WanderButtonProps) {
     <button
       onClick={startWandering}
       disabled={loading}
-      className="btn-glow inline-flex items-center gap-2 rounded-md bg-garden px-6 py-2.5 text-sm font-medium text-garden-foreground disabled:opacity-50"
+      className="btn-glow inline-flex items-center gap-2 rounded-md bg-vault px-6 py-2.5 text-sm font-medium text-vault-foreground disabled:opacity-50"
     >
       <Sprout className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
       Start wandering

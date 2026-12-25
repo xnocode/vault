@@ -129,7 +129,7 @@ export function ReadingProgress() {
         );
       } else if (e.key === "t" && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        document.dispatchEvent(new CustomEvent("garden-toggle-theme"));
+        document.dispatchEvent(new CustomEvent("vault-toggle-theme"));
       } else if (e.key === "[") {
         const prevLink = Array.from(
           document.querySelectorAll<HTMLAnchorElement>("nav a[href*='p=']")
@@ -160,7 +160,7 @@ export function ReadingProgress() {
       {/* Reading progress bar */}
       <div
         ref={barRef}
-        className="fixed left-0 top-0 z-50 h-[2px] bg-garden transition-[width] duration-150 ease-out"
+        className="fixed left-0 top-0 z-50 h-[2px] bg-vault transition-[width] duration-150 ease-out"
         style={{
           width: "0%",
           opacity: isNote ? 1 : 0,
@@ -175,7 +175,7 @@ export function ReadingProgress() {
           ref={topBtnRef}
           type="button"
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/90 text-muted-foreground shadow-lg backdrop-blur-md transition-all hover:border-garden/50 hover:text-garden garden-fade-in"
+          className="fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/90 text-muted-foreground shadow-lg backdrop-blur-md transition-all hover:border-vault/50 hover:text-vault vault-fade-in"
           aria-label="Scroll to top"
           title="Scroll to top"
         >

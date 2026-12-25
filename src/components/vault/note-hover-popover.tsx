@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Link2 } from "lucide-react";
-import { GardenLink, navigate } from "./vault-link";
+import { VaultLink, navigate } from "./vault-link";
 import { fetchNoteDetail } from "./note-loader";
 import { pathToNoteHref } from "@/lib/note-href";
 
@@ -68,7 +68,7 @@ function extractSlugFromLink(el: HTMLElement): { slug: string; hash?: string } |
 
 /**
  * Obsidian Publish-style hover preview popover for all internal note links
- * inside `.garden-prose` (both Home and Note pages).
+ * inside `.vault-prose` (both Home and Note pages).
  */
 export function NoteHoverPopover() {
   const [popover, setPopover] = useState<PopoverState | null>(null);
@@ -88,7 +88,7 @@ export function NoteHoverPopover() {
   useEffect(() => {
     const onMouseOver = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/"], .backlinks a.internal-link'
+        '.vault-prose a.internal-link, .vault-prose a[href^="/"], .backlinks a.internal-link'
       ) as HTMLElement | null;
       if (!target) return;
       // Ignore links inside the popover itself unless user hovers them intentionally? Keep simple: ignore inside popover
@@ -131,7 +131,7 @@ export function NoteHoverPopover() {
 
     const onMouseOut = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/"], .backlinks a.internal-link'
+        '.vault-prose a.internal-link, .vault-prose a[href^="/"], .backlinks a.internal-link'
       ) as HTMLElement | null;
       if (!target) return;
       const related = e.relatedTarget as HTMLElement | null;
@@ -191,7 +191,7 @@ export function NoteHoverPopover() {
         setPopover(null);
       }}
     >
-      <GardenLink
+      <VaultLink
         href={popover.href}
         onClick={() => setPopover(null)}
         title={`Open ${popover.title}`}
@@ -199,7 +199,7 @@ export function NoteHoverPopover() {
         className="absolute right-2.5 top-2.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground"
       >
         <Link2 className="h-3.5 w-3.5" />
-      </GardenLink>
+      </VaultLink>
 
       <div
         ref={(el) => {
@@ -224,7 +224,7 @@ export function NoteHoverPopover() {
         </h4>
         {popover.html ? (
           <div
-            className="garden-prose mt-3 text-[13.5px] leading-relaxed"
+            className="vault-prose mt-3 text-[13.5px] leading-relaxed"
             dangerouslySetInnerHTML={{ __html: popover.html }}
           />
         ) : (

@@ -60,7 +60,7 @@ export function ShortcutsHelp() {
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-heading">
-            <Keyboard className="h-5 w-5 text-garden" />
+            <Keyboard className="h-5 w-5 text-vault" />
             Keyboard shortcuts
           </h2>
           <button

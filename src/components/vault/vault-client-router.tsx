@@ -11,10 +11,10 @@ import type {
 } from "@/lib/notes";
 import { NoteView } from "@/components/vault/note-view";
 import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
-import { GardenHome } from "@/components/vault/vault-home";
+import { VaultHome } from "@/components/vault/vault-home";
 import { PhotosView } from "@/components/vault/photos-view";
 import { GraphViewWrapper } from "@/components/vault/graph-view-wrapper";
-import { GardenLink } from "@/components/vault/vault-link";
+import { VaultLink } from "@/components/vault/vault-link";
 import {
   SearchView,
 } from "@/components/vault/views";
@@ -25,7 +25,7 @@ import { extractToc, type TocItem } from "@/components/vault/table-of-contents";
 import { NoteHoverPopover } from "@/components/vault/note-hover-popover";
 import { useUIStore } from "@/lib/ui-store";
 
-export interface GardenAppData {
+export interface VaultAppData {
   notes: NoteSummary[];
   noteDetails: Record<string, NoteDetail>;
   graph: GraphData;
@@ -43,10 +43,10 @@ export interface GardenAppData {
 }
 
 interface Props {
-  data: GardenAppData;
+  data: VaultAppData;
 }
 
-export function GardenClientRouter({ data }: Props) {
+export function VaultClientRouter({ data }: Props) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const querySlug = searchParams.get("p") ?? undefined;
@@ -84,10 +84,10 @@ export function GardenClientRouter({ data }: Props) {
     return matched?.slug ?? raw.split("/").pop() ?? undefined;
   }, [querySlug, pathname, data.notes, isPhotosPath, isGraphPath, isTagsPath, tagFromPath]);
 
-  // The #garden-boot script veils the app for direct note/view links until
+  // The #vault-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.
   useEffect(() => {
-    document.documentElement.classList.remove("garden-boot");
+    document.documentElement.classList.remove("vault-boot");
   }, []);
 
   // All search/filter operations run in-browser against the pre-loaded data
@@ -155,20 +155,20 @@ export function GardenClientRouter({ data }: Props) {
     mainWidthClass = "max-w-[96rem]";
   } else if (isGraphView) {
     content = (
-      <div className="garden-fade-in section-page">
+      <div className="vault-fade-in section-page">
         <header className="bn-home-head">
           <div className="bn-home-top">
-            <GardenLink href="/" className="bn-site-title">
+            <VaultLink href="/" className="bn-site-title">
               xnocode
               <span className="bn-cursor" aria-hidden="true">
                 ~
               </span>
-            </GardenLink>
+            </VaultLink>
             <span className="bn-current-path">~/graph</span>
           </div>
           <nav className="bn-home-nav" aria-label="Site">
-            <GardenLink href="/">notes</GardenLink>
-            <GardenLink href="/?view=photos">photos</GardenLink>
+            <VaultLink href="/">notes</VaultLink>
+            <VaultLink href="/?view=photos">photos</VaultLink>
             <a
               href="https://github.com/xnocode"
               target="_blank"
@@ -216,7 +216,7 @@ export function GardenClientRouter({ data }: Props) {
       )
       .slice(0, 6);
     content = (
-      <GardenHome
+      <VaultHome
         data={{
           allNotes: data.notes,
           recent,

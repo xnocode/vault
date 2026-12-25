@@ -1,5 +1,5 @@
 /*
- * Garden service worker — offline engine for the PWA.
+ * Vault service worker — offline engine for the PWA.
  *
  * Strategy:
  *  - Navigation requests: network-first with cached shell fallback.
@@ -17,7 +17,7 @@
  * periodically (or rely on the stale-while-revalidate pass below) to
  * refresh cached note bodies after a deploy.
  */
-const CACHE_VERSION = "garden-v27";
+const CACHE_VERSION = "vault-v1";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const SHELL_URL = "/";

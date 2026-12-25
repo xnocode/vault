@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { useUIStore } from "@/lib/ui-store";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Sidebar } from "./sidebar";
@@ -48,7 +48,7 @@ export function MobileSidebar({
     <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
       <SheetContent side="left" className="w-[300px] p-0 flex flex-col h-full bg-background border-r border-border">
         <SheetHeader className="px-6 py-4 border-b border-border flex flex-row items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-garden/10 text-garden ring-1 ring-garden/30">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-vault/10 text-vault ring-1 ring-vault/30">
             <VaultMark className="h-4 w-4" />
           </span>
           <SheetTitle className="font-serif text-lg font-semibold tracking-tight text-heading">xnocode</SheetTitle>
@@ -65,18 +65,18 @@ export function MobileSidebar({
                 item.key === active ||
                 (item.key === "home" && active === "home");
               return (
-                <GardenLink
+                <VaultLink
                   key={item.key}
                   href={item.href}
                   onClick={() => setMobileNavOpen(false)}
                   className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-garden/10 text-garden font-medium"
+                      ? "bg-vault/10 text-vault font-medium"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface"
                   }`}
                 >
                   {item.label}
-                </GardenLink>
+                </VaultLink>
               );
             })}
           </nav>

@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { useSyncExternalStore, useEffect } from "react";
 import { History, X } from "lucide-react";
 
@@ -10,7 +10,7 @@ interface HistoryEntry {
   visitedAt: number; // epoch ms
 }
 
-const HISTORY_KEY = "garden-reading-history";
+const HISTORY_KEY = "vault-reading-history";
 const MAX_ENTRIES = 8;
 
 // --- External store backed by localStorage, hydration-safe ---
@@ -142,7 +142,7 @@ export function ReadingHistory({
         <ul className="space-y-0.5">
           {visible.map((e) => (
             <li key={e.slug}>
-              <GardenLink
+              <VaultLink
                 href={`/?p=${encodeURIComponent(e.slug)}`}
                 className="group flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-surface"
               >
@@ -154,7 +154,7 @@ export function ReadingHistory({
                 <span className="flex-shrink-0 text-[10px] font-mono text-muted-foreground/50">
                   {relativeTime(e.visitedAt)}
                 </span>
-              </GardenLink>
+              </VaultLink>
             </li>
           ))}
         </ul>

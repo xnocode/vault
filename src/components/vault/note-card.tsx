@@ -1,4 +1,4 @@
-import { GardenLink } from "./vault-link";
+import { VaultLink } from "./vault-link";
 import { FileText, Clock, Hash } from "lucide-react";
 import type { NoteSummary } from "@/lib/notes";
 
@@ -22,16 +22,16 @@ function formatDate(d: string | null): string {
 
 export function NoteCard({ note }: { note: NoteSummary }) {
   return (
-    <GardenLink
+    <VaultLink
       href={`/?p=${encodeURIComponent(note.slug)}`}
       className="card-elevated group relative block overflow-hidden p-4"
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-serif text-base font-semibold text-heading leading-snug transition-colors group-hover:text-garden">
+        <h3 className="font-serif text-base font-semibold text-heading leading-snug transition-colors group-hover:text-vault">
           {note.title}
         </h3>
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <FileText className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-garden" />
+          <FileText className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-vault" />
         </div>
       </div>
       {note.description && (
@@ -53,14 +53,14 @@ export function NoteCard({ note }: { note: NoteSummary }) {
         {note.tags.slice(0, 3).map((t) => (
           <span
             key={t}
-            className="inline-flex items-center gap-0.5 font-mono text-garden/70"
+            className="inline-flex items-center gap-0.5 font-mono text-vault/70"
           >
             <Hash className="h-2.5 w-2.5" />
             {t}
           </span>
         ))}
       </div>
-    </GardenLink>
+    </VaultLink>
   );
 }
 

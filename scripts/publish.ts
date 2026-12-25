@@ -1,5 +1,5 @@
 /**
- * publish.ts — Digital Garden publish CLI.
+ * publish.ts — Digital Vault publish CLI.
  *
  * Scans the Obsidian vault (content/), renders every note to HTML, computes
  * outgoing links, copies assets, and exports static JSON + syncs the database.
@@ -278,7 +278,7 @@ async function copyAssets(): Promise<{ copied: number; list: string[] }> {
 
 async function publish() {
   const startedAt = Date.now();
-  console.log("\n  🌱  Digital Garden — publish\n");
+  console.log("\n  🌱  Digital Vault — publish\n");
   console.log(`  vault: ${relative(ROOT, CONTENT_DIR)}/`);
 
   const files = await walkMarkdown(CONTENT_DIR, CONTENT_DIR);

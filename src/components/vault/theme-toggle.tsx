@@ -13,8 +13,8 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   useEffect(() => {
     const handler = () => toggleTheme();
-    document.addEventListener("garden-toggle-theme", handler);
-    return () => document.removeEventListener("garden-toggle-theme", handler);
+    document.addEventListener("vault-toggle-theme", handler);
+    return () => document.removeEventListener("vault-toggle-theme", handler);
   }, [toggleTheme]);
 
   return (

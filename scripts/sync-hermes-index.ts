@@ -92,7 +92,7 @@ export async function syncHermesIndex(): Promise<boolean> {
   const updatedAt = new Date().toISOString();
   const commit = getLatestCommit();
 
-  const md = `# Garden — Auto-Generated File & Route Index
+  const md = `# Vault — Auto-Generated File & Route Index
 
 > **Auto-generated** by \`scripts/sync-hermes-index.ts\` (runs automatically on \`bun run publish\` and \`bun run deploy\`).
 > **Last Updated:** \`${updatedAt}\`

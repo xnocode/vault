@@ -165,7 +165,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
             <button
               onClick={run}
               disabled={running}
-              className="inline-flex items-center gap-1 rounded bg-garden px-2.5 py-1 font-mono text-[11px] font-semibold text-garden-foreground transition-colors hover:bg-garden-hover disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded bg-vault px-2.5 py-1 font-mono text-[11px] font-semibold text-vault-foreground transition-colors hover:bg-vault-hover disabled:opacity-50"
               title="Run code"
             >
               {running ? (
@@ -179,8 +179,8 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
               onClick={() => setShowInput(!showInput)}
               className={`inline-flex items-center justify-center rounded border p-1 transition-colors ${
                 showInput
-                  ? "border-garden/50 bg-garden/15 text-garden"
-                  : "border-border bg-surface-2 text-foreground/80 hover:border-garden/50 hover:text-foreground"
+                  ? "border-vault/50 bg-vault/15 text-vault"
+                  : "border-border bg-surface-2 text-foreground/80 hover:border-vault/50 hover:text-foreground"
               }`}
               title="Toggle stdin input"
             >
@@ -204,7 +204,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Enter input for your program…"
-                  className="min-h-[60px] w-full rounded-md border border-border bg-surface px-3 py-2 font-mono text-xs text-foreground outline-none focus:border-garden/40"
+                  className="min-h-[60px] w-full rounded-md border border-border bg-surface px-3 py-2 font-mono text-xs text-foreground outline-none focus:border-vault/40"
                 />
               </div>
             )}

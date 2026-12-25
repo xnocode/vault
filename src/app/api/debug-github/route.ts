@@ -27,7 +27,7 @@ export async function GET() {
       headers: {
         Authorization: authHeader,
         Accept: "application/vnd.github.v3+json",
-        "User-Agent": "DigitalGardenDiagnostic",
+        "User-Agent": "DigitalVaultDiagnostic",
       },
     });
 
