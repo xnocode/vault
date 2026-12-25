@@ -323,14 +323,52 @@ export function GardenHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (portrait) ---------- */}
-        <aside className="bn-side-col">
+        {/* ---------- Side column (portrait + minimal terminal sysinfo on desktop) ---------- */}
+        <aside className="bn-side-col hidden lg:block lg:sticky lg:top-10 lg:self-start">
           <img
             src="/portrait.jpg"
             alt="A sphere of dots, lit from the upper left."
             draggable={false}
-            className="pointer-events-none select-none hidden lg:block mb-6 h-auto w-full rounded-[0.25rem]"
+            className="pointer-events-none select-none mb-6 h-auto w-full rounded-[0.25rem]"
           />
+
+          <div className="bn-side-block">
+            <div className="bn-section-header">
+              <h2>vault</h2>
+              <span className="bn-section-path">~/sys</span>
+            </div>
+            <p className="mb-2 font-mono text-[0.75rem] text-[var(--fg-faint)]">
+              $ cat /etc/vault
+            </p>
+            <ul className="bn-now-list font-mono text-[0.8rem]">
+              <li>
+                <span className="bn-now-label">host</span>
+                xnocode
+              </li>
+              <li>
+                <span className="bn-now-label">notes</span>
+                {stats.totalNotes}
+              </li>
+              <li>
+                <span className="bn-now-label">words</span>
+                {stats.totalWords.toLocaleString()}
+              </li>
+              <li>
+                <span className="bn-now-label">links</span>
+                {stats.totalLinks.toLocaleString()}
+              </li>
+              {updated && (
+                <li>
+                  <span className="bn-now-label">updated</span>
+                  {updated}
+                </li>
+              )}
+              <li>
+                <span className="bn-now-label">status</span>
+                online
+              </li>
+            </ul>
+          </div>
         </aside>
       </div>
 
