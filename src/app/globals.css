@@ -2385,11 +2385,14 @@ body:has(.lightbox[open]) {
 }
 
 .lightbox {
+  position: fixed;
+  inset: 0;
   border: none;
   padding: 0;
   margin: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   background: rgba(0, 0, 0, 0.94);
@@ -2398,6 +2401,7 @@ body:has(.lightbox[open]) {
   justify-content: center;
   cursor: zoom-out;
   z-index: 100;
+  overflow: hidden;
 }
 
 .lightbox[open] {
@@ -2409,8 +2413,9 @@ body:has(.lightbox[open]) {
 }
 
 .lightbox img {
-  max-width: 100vw;
+  max-width: 100%;
   max-height: 100vh;
+  max-height: 100dvh;
   object-fit: contain;
   cursor: default;
   user-select: none;
@@ -2491,8 +2496,11 @@ body:has(.lightbox[open]) {
 }
 
 .lightbox-caption .lightbox-text {
-  display: inline-block;
-  max-width: 60ch;
+  display: block;
+  margin: 0 auto;
+  max-width: min(60ch, 100%);
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .lightbox.has-caption .lightbox-caption {
@@ -2543,6 +2551,8 @@ body:has(.lightbox[open]) {
   .lightbox-caption {
     font-size: 0.8rem;
     line-height: 1.55;
-    padding: 2.75rem 1rem max(1.25rem, env(safe-area-inset-bottom));
+    padding: 2.5rem 1rem max(2rem, env(safe-area-inset-bottom));
+    max-height: 35dvh;
+    overflow-y: auto;
   }
 }
