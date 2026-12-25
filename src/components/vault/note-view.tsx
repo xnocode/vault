@@ -670,17 +670,6 @@ export function NoteView({
     })
     : null;
 
-  const updatedStr = note.updatedAt
-    ? new Date(note.updatedAt).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    })
-    : null;
-
-  // Only show updated if it's a different date than published
-  const showUpdated = updatedStr && updatedStr !== dateStr;
-
   return (
     <div className="garden-fade-in">
       {/* Top header matching ellie.wtf & Black Notes */}
@@ -739,11 +728,6 @@ export function NoteView({
                   </span>
                 ))}
                 <span className="text-[var(--fg-faint)]">]</span>
-              </span>
-            )}
-            {showUpdated && (
-              <span className="text-[0.8rem] text-[var(--fg-faint)]">
-                updated {updatedStr}
               </span>
             )}
           </div>

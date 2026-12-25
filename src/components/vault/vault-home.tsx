@@ -63,31 +63,7 @@ export function GardenHome({ data }: { data: HomeData }) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [query, setQuery] = useState("");
   const [visibleLimit, setVisibleLimit] = useState(20);
-  const [portraitOpen, setPortraitOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const portraitDialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dlg = portraitDialogRef.current;
-    if (!dlg) return;
-    if (portraitOpen) {
-      if (!dlg.open) dlg.showModal();
-    } else if (dlg.open) {
-      dlg.close();
-    }
-  }, [portraitOpen]);
-
-  useEffect(() => {
-    if (!portraitOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setPortraitOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [portraitOpen]);
 
   useEffect(() => {
     let active = true;
@@ -205,8 +181,8 @@ export function GardenHome({ data }: { data: HomeData }) {
             <img
               src="/portrait.jpg"
               alt="A sphere of dots, lit from the upper left."
-              onClick={() => setPortraitOpen(true)}
-              className="zoomable h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover cursor-zoom-in transition-opacity hover:opacity-90 lg:hidden"
+              draggable={false}
+              className="pointer-events-none select-none h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover lg:hidden"
             />
             <p className="bn-bio !mb-0">
               A black page for notes, essays and ideas — written in Obsidian,
@@ -353,8 +329,8 @@ export function GardenHome({ data }: { data: HomeData }) {
           <img
             src="/portrait.jpg"
             alt="A sphere of dots, lit from the upper left."
-            onClick={() => setPortraitOpen(true)}
-            className="zoomable hidden lg:block mb-6 h-auto w-full rounded-[0.25rem] cursor-zoom-in transition-opacity hover:opacity-90"
+            draggable={false}
+            className="pointer-events-none select-none hidden lg:block mb-6 h-auto w-full rounded-[0.25rem]"
           />
 
           {topTags.length > 0 && (
@@ -384,42 +360,6 @@ export function GardenHome({ data }: { data: HomeData }) {
       <footer className="mt-16 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
         © 2026 xnocode
       </footer>
-
-      {/* ---------- Portrait Lightbox ---------- */}
-      <dialog
-        ref={portraitDialogRef}
-        className="lightbox has-caption"
-        aria-label="Image viewer"
-        onClick={(e) => {
-          if (e.target === portraitDialogRef.current) setPortraitOpen(false);
-        }}
-        onCancel={(e) => {
-          e.preventDefault();
-          setPortraitOpen(false);
-        }}
-      >
-        {portraitOpen && (
-          <>
-            <img
-              src="/portrait.jpg"
-              alt="A constellation of notes, lit in the dark."
-            />
-            <button
-              type="button"
-              className="lightbox-close"
-              aria-label="Close (Escape)"
-              onClick={() => setPortraitOpen(false)}
-            >
-              ×
-            </button>
-            <div className="lightbox-caption">
-              <span className="lightbox-text">
-                A constellation of notes, lit in the dark.
-              </span>
-            </div>
-          </>
-        )}
-      </dialog>
     </div>
   );
 }
