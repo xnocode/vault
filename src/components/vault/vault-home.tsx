@@ -184,8 +184,11 @@ export function GardenHome({ data }: { data: HomeData }) {
               className="pointer-events-none select-none h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover lg:hidden"
             />
             <p className="bn-bio !mb-0">
-              A quiet notebook for essays, experiments, and ideas I&apos;m still
-              figuring out.
+              I write code, essays, and rough notes — mostly about software,
+              math, and how I think. Everything here lives in one dark, quiet
+              place without feeds or noise, revised slowly whenever I learn
+              something new. If a note feels unfinished, it probably is — I
+              prefer sharing thoughts while they&apos;re still growing.
             </p>
           </div>
 
