@@ -10,6 +10,7 @@ const PUBLIC_EXACT = new Set([
   "/api/unlock",
   "/favicon.ico",
   "/icon.svg",
+  "/portrait.jpg",
   "/apple-touch-icon.png",
   "/manifest.webmanifest",
   "/robots.txt",

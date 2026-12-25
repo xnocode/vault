@@ -4,8 +4,115 @@ import { useState } from "react";
 import { ArrowRight, Lock, Loader2 } from "lucide-react";
 
 /**
+ * Lightly-frosted preview echoing the real site layout behind the glass card.
+ * Uses only decorative layout blocks and the dotted-sphere image — zero private text.
+ */
+function FrostedSitePreview() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 overflow-hidden select-none bg-[#020203]"
+    >
+      {/* Soft ambient monochrome glow behind the glass */}
+      <div
+        className="absolute left-1/2 top-[15%] h-[32rem] w-[32rem] -translate-x-1/2 rounded-full opacity-[0.18] blur-[110px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(161,161,170,0.2) 45%, transparent 72%)",
+        }}
+      />
+
+      {/* Lightly blurred real-proportion site silhouette (clearly recognizable) */}
+      <div className="mx-auto flex h-full max-w-[56rem] flex-col px-6 py-12 opacity-65 blur-[2.5px] sm:px-10">
+        {/* Header */}
+        <div className="mb-10">
+          <div className="flex items-baseline justify-between">
+            <span className="font-mono text-[1.85rem] font-bold tracking-[-0.03em] text-zinc-100">
+              xnocode<span className="ml-1 font-normal text-zinc-500">~</span>
+            </span>
+            <span className="font-mono text-sm text-zinc-500">~</span>
+          </div>
+          <div className="mt-2 flex gap-5 font-mono text-sm text-zinc-500">
+            <span className="text-zinc-200 underline underline-offset-4">
+              notes
+            </span>
+            <span>photos</span>
+            <span>github</span>
+          </div>
+        </div>
+
+        {/* Two-column body mirroring the real homepage */}
+        <div className="flex flex-1 flex-col gap-10 lg:flex-row">
+          <div className="flex-[2] space-y-7">
+            {/* Bio placeholder lines */}
+            <div className="space-y-2.5">
+              <div className="h-3.5 w-[94%] rounded-full bg-zinc-400/45" />
+              <div className="h-3.5 w-[86%] rounded-full bg-zinc-400/35" />
+              <div className="h-3.5 w-[64%] rounded-full bg-zinc-400/30" />
+            </div>
+
+            {/* # now section */}
+            <div className="space-y-2.5">
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-sm font-bold text-zinc-200">
+                  <span className="font-normal text-zinc-600"># </span>now
+                </span>
+                <span className="font-mono text-xs text-zinc-600">~/now</span>
+              </div>
+              <div className="space-y-2 border-l-2 border-zinc-800 pl-3">
+                <div className="h-2.5 w-48 rounded-full bg-zinc-400/35" />
+                <div className="h-2.5 w-40 rounded-full bg-zinc-400/30" />
+                <div className="h-2.5 w-32 rounded-full bg-zinc-400/25" />
+              </div>
+            </div>
+
+            {/* Filter tabs */}
+            <div className="flex gap-5 border-b border-zinc-800 pb-2 font-mono text-sm">
+              <span className="border-b-2 border-zinc-200 pb-2 text-zinc-200 -mb-[9px]">
+                all
+              </span>
+              <span className="text-zinc-500">posts</span>
+              <span className="text-zinc-500">notes</span>
+            </div>
+
+            {/* Year list silhouette */}
+            <div className="space-y-3 pt-1">
+              <div className="font-mono text-sm font-bold text-zinc-200">
+                <span className="font-normal text-zinc-600"># </span>2026
+              </div>
+              {[76, 60, 84, 68, 74, 52, 65, 58].map((w, i) => (
+                <div key={i} className="flex items-center gap-5">
+                  <div className="h-2.5 w-12 rounded-full bg-zinc-600/50" />
+                  <div
+                    className="h-3 rounded-full bg-zinc-300/35"
+                    style={{ width: `${w}%` }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right column: real dotted-sphere artwork */}
+          <div className="hidden flex-1 lg:block">
+            <img
+              src="/portrait.jpg"
+              alt=""
+              draggable={false}
+              className="h-auto w-full rounded opacity-85"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Gentle dark tint so the liquid glass card pops cleanly */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/65" />
+    </div>
+  );
+}
+
+/**
  * Apple-inspired frosted dark glass lock screen.
- * Uses pure monochrome depth, subtle ambient glow, and a single pill password input.
+ * Pure monochrome depth with a single macOS-style pill password input.
  */
 export function LockScreen() {
   const [password, setPassword] = useState("");
@@ -39,57 +146,14 @@ export function LockScreen() {
   };
 
   return (
-    <div className="relative flex min-h-screen min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#030304] px-5 font-sans text-zinc-100">
-      {/* Ambient Apple-style soft monochrome light orbs (no harsh grid/boxes) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden select-none"
-      >
-        <div
-          className="absolute left-1/2 top-[18%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full opacity-[0.20] blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(161,161,170,0.22) 45%, transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute bottom-[-10%] left-[22%] h-[28rem] w-[28rem] rounded-full opacity-[0.11] blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(212,212,216,0.5) 0%, rgba(82,82,91,0.18) 55%, transparent 75%)",
-          }}
-        />
-        <div
-          className="absolute right-[18%] top-[52%] h-[24rem] w-[24rem] rounded-full opacity-[0.09] blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(244,244,245,0.45) 0%, transparent 70%)",
-          }}
-        />
+    <div className="relative flex min-h-screen min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#020203] px-5 font-sans text-zinc-100">
+      <FrostedSitePreview />
 
-        {/* Delicate soft film grain */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.8) 0.5px, transparent 0.5px)",
-            backgroundSize: "18px 18px",
-          }}
-        />
-
-        {/* Subtle centered ghost typography hinting at the brand behind glass */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.035] blur-[2px]">
-          <span className="text-[clamp(6rem,18vw,14rem)] font-semibold tracking-[-0.06em] text-white">
-            xnocode
-          </span>
-        </div>
-      </div>
-
-      {/* Frosted Liquid Glass Lock Card */}
-      <main className="relative z-10 flex w-full max-w-[23.5rem] flex-col items-center rounded-[2rem] border border-white/[0.11] bg-white/[0.04] px-7 py-10 text-center shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.16)] backdrop-blur-2xl sm:px-9 sm:py-11">
+      {/* Apple Liquid Glass Lock Card */}
+      <main className="relative z-10 flex w-full max-w-[23.5rem] flex-col items-center rounded-[2rem] border border-white/[0.14] bg-black/45 px-7 py-10 text-center shadow-[0_32px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.18)] backdrop-blur-xl sm:px-9 sm:py-11">
         {/* Minimal lock medallion */}
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.06] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)]">
-          <Lock className="h-[18px] w-[18px] text-white/85" strokeWidth={1.75} />
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.16] bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)]">
+          <Lock className="h-[18px] w-[18px] text-white/90" strokeWidth={1.75} />
         </div>
 
         {/* Title */}
@@ -98,14 +162,14 @@ export function LockScreen() {
         </h1>
 
         {/* Calm update notice */}
-        <p className="mt-2.5 max-w-[18.5rem] text-[0.84rem] leading-[1.6] text-zinc-400">
+        <p className="mt-2.5 max-w-[18.5rem] text-[0.84rem] leading-[1.6] text-zinc-300/85">
           Updates are underway. The site will reopen to everyone once recent
           changes are complete.
         </p>
 
         {/* macOS-style pill password field with inline submit arrow */}
         <form onSubmit={handleSubmit} className="mt-7 w-full">
-          <div className="group relative flex items-center rounded-full border border-white/[0.13] bg-white/[0.06] p-1.5 transition-all duration-200 focus-within:border-white/[0.32] focus-within:bg-white/[0.09] focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.05)]">
+          <div className="group relative flex items-center rounded-full border border-white/[0.16] bg-white/[0.08] p-1.5 transition-all duration-200 focus-within:border-white/[0.38] focus-within:bg-white/[0.12] focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.06)]">
             <input
               type="password"
               value={password}
@@ -117,7 +181,7 @@ export function LockScreen() {
               aria-label="Admin password"
               autoFocus
               autoComplete="current-password"
-              className="h-9 min-w-0 flex-1 bg-transparent pl-4 pr-2 text-[0.88rem] tracking-[0.02em] text-white outline-none placeholder:text-zinc-500"
+              className="h-9 min-w-0 flex-1 bg-transparent pl-4 pr-2 text-[0.88rem] tracking-[0.02em] text-white outline-none placeholder:text-zinc-400"
             />
             <button
               type="submit"
@@ -146,7 +210,7 @@ export function LockScreen() {
         </form>
 
         {/* Quiet status caption */}
-        <p className="mt-4 text-[0.72rem] tracking-[0.04em] text-zinc-500">
+        <p className="mt-4 text-[0.72rem] tracking-[0.04em] text-zinc-400/80">
           admin access only
         </p>
       </main>
