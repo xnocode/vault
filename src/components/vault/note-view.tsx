@@ -894,9 +894,6 @@ export function NoteView({
               <span className="lightbox-text">
                 {lightboxList[lightboxIdx].caption}
               </span>
-              <span className="lightbox-exif">
-                {lightboxList[lightboxIdx].exif}
-              </span>
             </div>
           </>
         )}

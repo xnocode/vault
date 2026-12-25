@@ -185,8 +185,8 @@ export function GardenHome({ data }: { data: HomeData }) {
               className="pointer-events-none select-none h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover lg:hidden"
             />
             <p className="bn-bio !mb-0">
-              A black page for notes, essays and ideas — written in Obsidian,
-              compiled to static JSON, and published with a single command.
+              A quiet notebook for essays, experiments, and ideas I&apos;m still
+              figuring out.
             </p>
           </div>
 
