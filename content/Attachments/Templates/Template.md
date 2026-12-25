@@ -11,6 +11,7 @@ const cleanTitle = !isUntitled
   : "";
 
 const title = cleanTitle || (await tp.system.prompt("Title")) || "Untitled";
+const type = (await tp.system.suggester(["note", "post"], ["note", "post"], false, "Select type")) || "note";
 const tagsInput = (await tp.system.prompt("Tags (comma separated, e.g. essay, thinking)")) || "";
 const tags = tagsInput
   .split(",")
@@ -23,6 +24,7 @@ const today = tp.date.now("YYYY-MM-DD");
 title: "<% title %>"
 author: Ridoy
 visibility: public
+type: <% type %>
 date: <% today %>
 tags: <% tagLine %>
 updatedAt: <% today %>
