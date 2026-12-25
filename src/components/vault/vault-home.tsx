@@ -367,7 +367,7 @@ export function GardenHome({ data }: { data: HomeData }) {
         © 2026 xnocode
       </footer>
 
-      {/* ---------- Interactive Graph Modal ---------- */}
+      {/* ---------- Interactive Graph Modal (borderless transparent glass) ---------- */}
       <dialog
         ref={graphDialogRef}
         aria-label="Knowledge graph"
@@ -378,31 +378,24 @@ export function GardenHome({ data }: { data: HomeData }) {
           e.preventDefault();
           setGraphOpen(false);
         }}
-        className="m-auto w-[min(94vw,68rem)] max-w-none overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg)] p-0 text-[var(--fg)] backdrop:bg-black/85"
+        className="m-0 h-screen w-screen max-h-none max-w-none border-none bg-black/85 p-0 text-[var(--fg)] backdrop-blur-md backdrop:bg-black/40"
       >
         {graphOpen && (
-          <div className="flex flex-col">
-            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-1)] px-4 py-2.5 font-mono text-[0.8rem]">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="font-bold text-[var(--fg-strong)]">graph</span>
-                <span className="truncate text-[var(--fg-dim)]">
-                  {graph.nodes.length} notes · {graph.edges.length} links
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setGraphOpen(false)}
-                aria-label="Close graph"
-                className="inline-flex h-7 w-7 items-center justify-center rounded border border-[var(--line)] text-[var(--fg-mid)] transition-colors hover:border-[var(--fg-mid)] hover:text-[var(--fg-strong)] cursor-pointer"
-              >
-                ×
-              </button>
-            </div>
-            <div className="bg-[var(--bg)]">
+          <div className="relative flex h-full w-full items-center justify-center">
+            <button
+              type="button"
+              onClick={() => setGraphOpen(false)}
+              aria-label="Close graph"
+              className="fixed top-4 right-5 z-20 cursor-pointer border-none bg-transparent p-2 font-mono text-3xl leading-none text-white/70 transition-colors hover:text-white"
+            >
+              ×
+            </button>
+            <div className="h-full w-full">
               <GraphViewWrapper
                 nodes={graph.nodes}
                 edges={graph.edges}
-                height={560}
+                height={typeof window !== "undefined" ? window.innerHeight : 720}
+                className="!border-0 !bg-transparent !rounded-none"
               />
             </div>
           </div>
