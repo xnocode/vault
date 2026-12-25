@@ -184,12 +184,12 @@ export function GardenHome({ data }: { data: HomeData }) {
               className="pointer-events-none select-none h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover lg:hidden"
             />
             <p className="bn-bio !mb-0">
-              Life is short, and most of what we learn dies quietly with us
-              unless we leave it somewhere that can outlast the moment. This
-              black page is my small rebellion against forgetting — a place
-              where knowledge, doubts, and quiet questions stay alive long after
-              the thought has passed. Nothing here is final, because we&apos;re
-              all just learning before the lights go out.
+              We pass through cities, seasons, and questions like light through
+              an open room, leaving almost nothing behind unless we stop to mark
+              it. Death takes the traveler, never the road; so I keep my
+              journeys, my quiet notes, and my unfinished answers on this black
+              page. It isn&apos;t a finished book, only proof that I went
+              looking, felt things deeply, and tried to remember.
             </p>
           </div>
 
