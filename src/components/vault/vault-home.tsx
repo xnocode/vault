@@ -27,7 +27,7 @@ interface HomeData {
   };
 }
 
-type FilterMode = "all" | "featured" | "recent";
+type FilterMode = "all" | "posts" | "notes";
 
 function formatShortDate(iso: string | null): string {
   if (!iso) return "—";
@@ -126,10 +126,15 @@ export function GardenHome({ data }: { data: HomeData }) {
   );
 
   const sourceList = useMemo(() => {
-    if (filterMode === "featured") return featured;
-    if (filterMode === "recent") return recent;
-    return allNotes && allNotes.length > 0 ? allNotes : recent;
-  }, [filterMode, allNotes, featured, recent]);
+    const list = allNotes && allNotes.length > 0 ? allNotes : recent;
+    if (filterMode === "posts") {
+      return list.filter((n) => /^essays\//i.test(n.path));
+    }
+    if (filterMode === "notes") {
+      return list.filter((n) => !/^essays\//i.test(n.path));
+    }
+    return list;
+  }, [filterMode, allNotes, recent]);
 
   const filteredNotes = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -247,7 +252,7 @@ export function GardenHome({ data }: { data: HomeData }) {
           </div>
 
           <div className="bn-filters" role="tablist" aria-label="Filter notes">
-            {(["all", "featured", "recent"] as FilterMode[]).map((mode) => (
+            {(["all", "posts", "notes"] as FilterMode[]).map((mode) => (
               <button
                 key={mode}
                 type="button"
