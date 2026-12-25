@@ -47,7 +47,9 @@ export async function proxy(request: NextRequest) {
   const lockedUrl = request.nextUrl.clone();
   lockedUrl.pathname = "/locked";
   lockedUrl.search = "";
-  return NextResponse.redirect(lockedUrl);
+  const response = NextResponse.rewrite(lockedUrl);
+  response.headers.set("Cache-Control", "no-store, must-revalidate");
+  return response;
 }
 
 export const config = {
