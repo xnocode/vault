@@ -1,302 +1,218 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { ArrowRight, Lock, Loader2 } from "lucide-react";
 
-interface Line {
-  id: number;
-  text: string;
-  tone?: "dim" | "normal" | "bright" | "err" | "ok";
-}
+const APPLE_FONT =
+  '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Helvetica Neue", sans-serif';
 
-const BOOT_LINES: Omit<Line, "id">[] = [
-  { text: "xnocodeOS 6.12.0-vault x86_64 (ttys001)", tone: "bright" },
-  { text: "updates underway. site will reopen publicly soon.", tone: "dim" },
-  { text: "type 'unlock' to authenticate, or 'help' for commands.", tone: "dim" },
-  { text: "", tone: "dim" },
+const PREVIEW_ROWS = [
+  { date: "Dec 25", title: "On Thinking Slowly" },
+  { date: "Dec 19", title: "Drawing With Pure Math" },
+  { date: "Dec 11", title: "Links Are Thoughts" },
+  { date: "Nov 28", title: "The Art of Note-Taking" },
+  { date: "Nov 14", title: "Compounding Knowledge" },
+  { date: "Oct 30", title: "The Map Is Not the Territory" },
+  { date: "Oct 12", title: "On Forgetting" },
+  { date: "Sep 24", title: "On Wandering" },
 ];
 
 /**
- * Full-screen interactive Linux TTY lock screen.
- * Supports real shell commands (help, status, whoami, uname, date, ls, clear)
- * and silent-echo password entry via `unlock` / `sudo unlock` / `login`.
+ * Lightly-frosted background showing the real look and words of the site
+ * behind the glass (public-safe generic lines + decorative dotted sphere).
+ */
+function FrostedSiteBackground() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 overflow-hidden select-none bg-[#030304]"
+    >
+      <div className="mx-auto flex h-full max-w-[56rem] flex-col px-6 py-12 font-mono opacity-70 blur-[2.5px] sm:px-8">
+        {/* Header */}
+        <div className="mb-9">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[1.9rem] font-bold tracking-[-0.03em] text-zinc-100">
+              xnocode<span className="ml-1 font-normal text-zinc-500">~</span>
+            </span>
+            <span className="text-sm text-zinc-500">~</span>
+          </div>
+          <div className="mt-2 flex gap-5 text-sm text-zinc-500">
+            <span className="text-zinc-200 underline underline-offset-4">
+              notes
+            </span>
+            <span>photos</span>
+            <span>github</span>
+          </div>
+        </div>
+
+        {/* Two-column real-word preview */}
+        <div className="flex flex-1 flex-col gap-10 lg:flex-row">
+          <div className="flex-[2]">
+            <p className="mb-7 max-w-[46ch] text-[0.95rem] leading-[1.65] text-zinc-400">
+              Death takes the traveler, never the road. So I keep my journeys,
+              my quiet notes, and my unfinished answers on this black page.
+            </p>
+
+            <div className="mb-7">
+              <div className="mb-2 flex items-baseline justify-between">
+                <span className="text-sm font-bold text-zinc-200">
+                  <span className="font-normal text-zinc-600"># </span>now
+                </span>
+                <span className="text-xs text-zinc-600">~/now</span>
+              </div>
+              <ul className="space-y-1.5 border-l-2 border-zinc-800 pl-3 text-sm text-zinc-400">
+                <li>
+                  <span className="text-zinc-500">vault → </span>notes &amp; essays
+                </li>
+                <li>
+                  <span className="text-zinc-500">graph → </span>connected ideas
+                </li>
+                <li>
+                  <span className="text-zinc-500">status → </span>updating
+                </li>
+              </ul>
+            </div>
+
+            <div className="mb-5 flex gap-5 border-b border-zinc-800 pb-2 text-sm">
+              <span className="-mb-[9px] border-b-2 border-zinc-200 pb-2 text-zinc-200">
+                all
+              </span>
+              <span className="text-zinc-500">posts</span>
+              <span className="text-zinc-500">notes</span>
+            </div>
+
+            <div className="space-y-2">
+              <div className="mb-2 text-sm font-bold text-zinc-200">
+                <span className="font-normal text-zinc-600"># </span>2026
+              </div>
+              {PREVIEW_ROWS.map((row) => (
+                <div
+                  key={row.title}
+                  className="grid grid-cols-[4.5rem_1fr] items-baseline text-[0.9rem] leading-[1.6]"
+                >
+                  <span className="text-xs text-zinc-500 tabular-nums">
+                    {row.date}
+                  </span>
+                  <span className="truncate text-zinc-300">{row.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden flex-1 lg:block">
+            <img
+              src="/portrait.jpg"
+              alt=""
+              draggable={false}
+              className="h-auto w-full rounded opacity-90"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Soft dark glass vignette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/60" />
+    </div>
+  );
+}
+
+/**
+ * Apple-inspired Liquid Glass lock screen floating over the frosted site preview.
  */
 export function LockScreen() {
-  const [lines, setLines] = useState<Line[]>([]);
-  const [booted, setBooted] = useState(false);
-  const [mode, setMode] = useState<"cmd" | "pwd">("cmd");
-  const [input, setInput] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [history, setHistory] = useState<string[]>([]);
-  const [histIdx, setHistIdx] = useState<number>(-1);
-  const nextId = useRef(1);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
 
-  const push = (...entries: Omit<Line, "id">[]) => {
-    setLines((prev) => [
-      ...prev,
-      ...entries.map((e) => ({ ...e, id: nextId.current++ })),
-    ]);
-  };
-
-  // Brief realistic boot sequence
-  useEffect(() => {
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i < BOOT_LINES.length) {
-        const item = BOOT_LINES[i++];
-        push(item);
-      } else {
-        clearInterval(timer);
-        setBooted(true);
-        setTimeout(() => inputRef.current?.focus(), 0);
-      }
-    }, 90);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "auto" });
-  }, [lines, booted, loading]);
-
-  const handlePasswordSubmit = async (pwd: string) => {
-    push({ text: "[sudo] password for xnocode: ", tone: "normal" });
-    setInput("");
-    if (!pwd) {
-      push({ text: "Sorry, try again.", tone: "err" });
-      setMode("cmd");
-      return;
-    }
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!password || loading) return;
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch("/api/unlock", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: pwd }),
+        body: JSON.stringify({ password }),
       });
       const data = (await res.json().catch(() => null)) as
         | { ok?: boolean; error?: string }
         | null;
       if (!res.ok) {
-        push({
-          text:
-            res.status === 401
-              ? "Sorry, try again."
-              : data?.error || "authentication failed.",
-          tone: "err",
-        });
+        setError(data?.error || "Incorrect password.");
         setLoading(false);
-        setMode("cmd");
-        setTimeout(() => inputRef.current?.focus(), 0);
         return;
       }
-      push({ text: "authentication succeeded. mounting /vault...", tone: "ok" });
       window.location.href = "/";
     } catch {
-      push({ text: "network error: connection reset by peer", tone: "err" });
+      setError("Network error. Please try again.");
       setLoading(false);
-      setMode("cmd");
-      setTimeout(() => inputRef.current?.focus(), 0);
-    }
-  };
-
-  const runCommand = (raw: string) => {
-    const cmd = raw.trim();
-    push({ text: `guest@xnocode:~$ ${raw}`, tone: "bright" });
-    setInput("");
-    if (!cmd) return;
-
-    setHistory((h) => [raw, ...h].slice(0, 30));
-    setHistIdx(-1);
-
-    const lower = cmd.toLowerCase();
-    if (
-      lower === "unlock" ||
-      lower === "sudo unlock" ||
-      lower === "sudo unlock vault" ||
-      lower === "sudo" ||
-      lower === "su" ||
-      lower === "login"
-    ) {
-      setMode("pwd");
-      return;
-    }
-    if (lower === "clear" || lower === "cls") {
-      setLines([]);
-      return;
-    }
-    if (lower === "help") {
-      push(
-        { text: "available commands:", tone: "dim" },
-        { text: "  unlock     authenticate with admin password", tone: "normal" },
-        { text: "  status     show vault lock status", tone: "normal" },
-        { text: "  whoami     print current session user", tone: "normal" },
-        { text: "  date       print current date and time", tone: "normal" },
-        { text: "  uname -a   print system information", tone: "normal" },
-        { text: "  ls         list vault contents", tone: "normal" },
-        { text: "  clear      clear terminal screen", tone: "normal" }
-      );
-      return;
-    }
-    if (lower === "status") {
-      push(
-        { text: "vault: locked (updates underway)", tone: "normal" },
-        { text: "access: admin only until update completes", tone: "dim" }
-      );
-      return;
-    }
-    if (lower === "whoami") {
-      push({ text: "guest", tone: "normal" });
-      return;
-    }
-    if (lower === "date") {
-      push({ text: new Date().toString(), tone: "normal" });
-      return;
-    }
-    if (lower === "uname" || lower === "uname -a") {
-      push({
-        text: "Linux xnocode 6.12.0-vault #1 SMP x86_64 GNU/Linux",
-        tone: "normal",
-      });
-      return;
-    }
-    if (lower === "ls" || lower === "ls -la" || lower === "ls -l") {
-      push({ text: "ls: cannot open directory '.': Permission denied", tone: "err" });
-      return;
-    }
-    if (lower === "exit" || lower === "logout") {
-      push({ text: "session locked. run 'unlock' to continue.", tone: "dim" });
-      return;
-    }
-    push({ text: `bash: ${cmd.split(/\s+/)[0]}: command not found`, tone: "err" });
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.ctrlKey && (e.key === "l" || e.key === "L")) {
-      e.preventDefault();
-      setLines([]);
-      return;
-    }
-    if (e.ctrlKey && (e.key === "c" || e.key === "C")) {
-      e.preventDefault();
-      if (mode === "pwd") {
-        push({ text: "[sudo] password for xnocode: ^C", tone: "dim" });
-        setMode("cmd");
-      } else {
-        push({ text: `guest@xnocode:~$ ${input}^C`, tone: "dim" });
-      }
-      setInput("");
-      return;
-    }
-    if (mode === "cmd" && e.key === "ArrowUp") {
-      e.preventDefault();
-      if (history.length === 0) return;
-      const next = Math.min(histIdx + 1, history.length - 1);
-      setHistIdx(next);
-      setInput(history[next]);
-      return;
-    }
-    if (mode === "cmd" && e.key === "ArrowDown") {
-      e.preventDefault();
-      if (histIdx <= 0) {
-        setHistIdx(-1);
-        setInput("");
-        return;
-      }
-      const next = histIdx - 1;
-      setHistIdx(next);
-      setInput(history[next]);
-      return;
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (loading) return;
-    if (mode === "pwd") {
-      void handlePasswordSubmit(input);
-    } else {
-      runCommand(input);
-    }
-  };
-
-  const toneClass = (tone?: Line["tone"]) => {
-    switch (tone) {
-      case "bright":
-        return "text-[#f4f4f5]";
-      case "dim":
-        return "text-[#71717a]";
-      case "err":
-        return "text-[#f87171]";
-      case "ok":
-        return "text-[#4ade80]";
-      default:
-        return "text-[#d4d4d8]";
     }
   };
 
   return (
     <div
-      onClick={() => inputRef.current?.focus()}
-      className="min-h-screen min-h-[100dvh] w-full cursor-text bg-black p-4 font-mono text-[13px] leading-[1.6] text-[#d4d4d8] antialiased sm:p-6 sm:text-[14px]"
+      style={{ fontFamily: APPLE_FONT }}
+      className="relative flex min-h-screen min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#030304] px-5 text-white antialiased"
     >
-      <div className="whitespace-pre-wrap break-words">
-        {lines.map((line) => (
-          <div key={line.id} className={toneClass(line.tone)}>
-            {line.text || "\u00A0"}
+      <FrostedSiteBackground />
+
+      {/* Centered Apple Liquid Glass Card */}
+      <main className="relative z-10 flex w-full max-w-[23.5rem] flex-col items-center rounded-[2rem] border border-white/[0.14] bg-white/[0.06] px-7 py-10 text-center shadow-[0_32px_90px_-18px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.22)] backdrop-blur-2xl sm:px-9 sm:py-11">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]">
+          <Lock className="h-[18px] w-[18px] text-white/90" strokeWidth={1.75} />
+        </div>
+
+        <h1 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-white">
+          xnocode
+        </h1>
+
+        <p className="mt-2.5 max-w-[18.5rem] text-[0.88rem] font-normal leading-[1.58] text-white/70">
+          Updates are underway. The site will reopen to everyone once recent
+          changes are done.
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-7 w-full">
+          <div className="flex items-center rounded-full border border-white/[0.18] bg-black/35 p-1.5 backdrop-blur-xl transition-all duration-200 focus-within:border-white/[0.42] focus-within:bg-black/45 focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (error) setError(null);
+              }}
+              placeholder="Enter Password"
+              aria-label="Admin password"
+              autoFocus
+              autoComplete="current-password"
+              className="h-9 min-w-0 flex-1 bg-transparent pl-4 pr-2 text-[0.9rem] tracking-[0.015em] text-white outline-none placeholder:text-white/45"
+            />
+            <button
+              type="submit"
+              disabled={loading || !password}
+              aria-label="Unlock"
+              className="flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-black transition-all duration-200 hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-white/45"
+            >
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2.2} />
+              ) : (
+                <ArrowRight className="h-4 w-4" strokeWidth={2.3} />
+              )}
+            </button>
           </div>
-        ))}
-      </div>
 
-      {booted && !loading && (
-        <form onSubmit={handleSubmit} className="relative flex items-center">
-          <span className="shrink-0 whitespace-pre select-none">
-            {mode === "pwd" ? (
-              <span className="text-[#d4d4d8]">[sudo] password for xnocode: </span>
-            ) : (
-              <>
-                <span className="text-[#a1a1aa]">guest@xnocode</span>
-                <span className="text-[#52525b]">:</span>
-                <span className="text-[#71717a]">~</span>
-                <span className="text-[#52525b]">$ </span>
-              </>
+          <div className="mt-3 min-h-[1.25rem]">
+            {error && (
+              <p
+                role="alert"
+                className="text-[0.78rem] font-medium text-red-300/95"
+              >
+                {error}
+              </p>
             )}
-          </span>
-
-          {/* Visual text + solid blinking block cursor */}
-          <span className="whitespace-pre text-[#f4f4f5]">
-            {mode === "pwd" ? "" : input}
-          </span>
-          <span
-            aria-hidden="true"
-            className="inline-block h-[1.1em] w-[0.55em] bg-[#e4e4e7] align-middle"
-            style={{ animation: "bn-blink 1.1s steps(1) infinite" }}
-          />
-
-          {/* Invisible real input capturing keyboard/mobile typing */}
-          <input
-            ref={inputRef}
-            type={mode === "pwd" ? "password" : "text"}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            autoFocus
-            autoCapitalize="off"
-            autoCorrect="off"
-            autoComplete={mode === "pwd" ? "current-password" : "off"}
-            spellCheck={false}
-            aria-label={mode === "pwd" ? "Admin password" : "Terminal command"}
-            className="absolute inset-0 h-full w-full cursor-text opacity-0"
-          />
+          </div>
         </form>
-      )}
-
-      {loading && (
-        <div className="text-[#71717a]">verifying credentials…</div>
-      )}
-
-      <div ref={bottomRef} />
+      </main>
     </div>
   );
 }
