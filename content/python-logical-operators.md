@@ -7,7 +7,6 @@ date: 2026-07-16
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 1. `not` → used to get the opposite value
 

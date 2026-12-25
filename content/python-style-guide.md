@@ -7,7 +7,6 @@ date: 2026-07-16
 tags:
   - aiml
   - python
-updatedAt: 2026-07-23
 ---
 `tot_price` → snake_case  
 `totPrice` → camelCase  

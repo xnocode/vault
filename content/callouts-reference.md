@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-08-18
 tags: [reference, callouts]
-updatedAt: 2026-07-23
 ---
 
 Callouts are the little colored boxes you've been seeing throughout this vault. They pull a piece of text out of the flow and give it a flavor — a tip, a warning, a question. They render from a simple blockquote-with-a-tag syntax:

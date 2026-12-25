@@ -7,7 +7,6 @@ tags:
 author: Ridoy
 visibility: public
 type: note
-updatedAt: 2026-07-22
 ---
 We can check the data type of a variable using the `type()` function.
 

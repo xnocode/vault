@@ -7,7 +7,6 @@ tags:
 author: Ridoy
 visibility: public
 type: note
-updatedAt: 2026-07-22
 ---
 Python programs are written using a **character set**, which defines the valid characters recognized by the Python interpreter.
 

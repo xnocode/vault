@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-08-01
 tags: [vault, meta]
-updatedAt: 2026-12-25
 ---
 
 # The Vault

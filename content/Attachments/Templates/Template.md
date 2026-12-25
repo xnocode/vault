@@ -27,7 +27,6 @@ visibility: public
 type: <% type %>
 date: <% today %>
 tags: <% tagLine %>
-updatedAt: <% today %>
 ---
 
 <% tp.file.cursor() %>

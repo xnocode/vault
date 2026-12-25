@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-08-24
 tags: [reference, organization]
-updatedAt: 2026-07-23
 ---
 
 Tags and folders solve the same problem — *findability* — from opposite directions. Folders put a note in exactly one place; tags let a note live in many. A personal vault leans heavily on tags because ideas rarely belong to a single bucket, and over-foldering is the fastest way to make your notes feel like a bureaucracy.

@@ -7,7 +7,6 @@ date: 2026-07-16
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 `input()` → used to take input from the user
 

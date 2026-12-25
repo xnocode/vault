@@ -7,7 +7,6 @@ date: 2026-07-18
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 Loops are used when we want to perform a task again and again. Suppose you need to print "hello world" five times:
 

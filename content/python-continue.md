@@ -7,7 +7,6 @@ date: 2026-07-18
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 `continue` is used to skip the current iteration and move to the next one.
 

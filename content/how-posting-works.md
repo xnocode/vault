@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-09-05
 tags: [reference, setup, guide, environment]
-updatedAt: 2026-12-25
 ---
 
 This note explains **exactly** how posting works in **Vault** (`xnocode/vault`). No jargon — just the actual flow.

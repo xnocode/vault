@@ -7,7 +7,6 @@ date: 2026-07-18
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 Used to match a value against multiple conditions (similar to switch case).
 

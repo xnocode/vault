@@ -7,7 +7,6 @@ date: 2026-07-17
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 Used to make decisions in a program based on conditions. If the condition is `True`, the block will execute.
 

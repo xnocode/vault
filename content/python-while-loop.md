@@ -7,7 +7,6 @@ date: 2026-07-18
 tags:
   - aiml
   - python
-updatedAt: 2026-07-22
 ---
 A `while` loop runs as long as the condition is `True`.
 

@@ -5,9 +5,7 @@ type: post
 author: Ridoy
 date: 2025-12-18
 tags: [essay, generative, art, python]
-description: "Six tiny rules, a black canvas, and how simple arithmetic turns into spirals, waves, and interference patterns."
 ---
-
 You do not need a brush or a tablet to sketch something worth looking at. Give a blank black canvas a single rule, repeat it a few hundred times with a thin bright line, and structure appears almost by accident.
 
 Each image below comes from a short loop where one tiny tweak to a constant completely shifts the mood of the drawing.

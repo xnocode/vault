@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-08-16
 tags: [meta, guide]
-updatedAt: 2026-12-25
 ---
 
 Welcome in. If you're wondering how to actually move through this place, here's a short orientation. This site uses a minimal, dark-only **Black Notes** layout designed for distraction-free reading and wandering through linked ideas.

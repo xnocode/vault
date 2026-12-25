@@ -7,7 +7,6 @@ date: 2026-07-16
 tags:
   - aiml
   - python
-updatedAt: 2026-07-23
 ---
 Python is a case-sensitive language. This means uppercase and lowercase letters are treated as different.
 

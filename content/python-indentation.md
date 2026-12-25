@@ -7,7 +7,6 @@ date: 2026-07-16
 tags:
   - python
   - aiml
-updatedAt: 2026-07-23
 ---
 Indentation means adding spaces at the beginning of a line to define code blocks. In Python, indentation is required. It tells Python which lines belong together.
 

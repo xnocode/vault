@@ -6,7 +6,6 @@ tags:
 author: Ridoy
 visibility: public
 type: note
-updatedAt: 2026-07-23
 ---
 
 ![A quiet moment behind the notes.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)

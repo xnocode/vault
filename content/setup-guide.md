@@ -5,7 +5,6 @@ visibility: public
 type: note
 date: 2025-09-04
 tags: [reference, setup, deployment, guide]
-updatedAt: 2026-12-25
 ---
 
 This guide shows how **Vault** (`xnocode/vault`) is set up locally, how notes are published from `content/`, and how the site deploys to **Vercel** at `https://xnocode.vercel.app`.

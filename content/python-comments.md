@@ -7,7 +7,6 @@ tags:
 author: Ridoy
 visibility: public
 type: note
-updatedAt: 2026-07-22
 ---
 Comments are used to understand the code later or to leave messages in the code.
 
