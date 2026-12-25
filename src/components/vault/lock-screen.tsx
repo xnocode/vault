@@ -5,7 +5,6 @@ import { ArrowRight, Lock, Loader2 } from "lucide-react";
 import { SITE_UNLOCK_AT_MS } from "@/lib/site-lock";
 
 interface TimeLeft {
-  days: number;
   hours: number;
   minutes: number;
   seconds: number;
@@ -16,8 +15,7 @@ function getTimeLeft(): TimeLeft | null {
   if (diff <= 0) return null;
   const totalSec = Math.floor(diff / 1000);
   return {
-    days: Math.floor(totalSec / 86400),
-    hours: Math.floor((totalSec % 86400) / 3600),
+    hours: Math.floor(totalSec / 3600),
     minutes: Math.floor((totalSec % 3600) / 60),
     seconds: totalSec % 60,
   };
@@ -213,14 +211,13 @@ export function LockScreen() {
           Updates are underway. Reopening automatically on January 1, 2027.
         </p>
 
-        {/* Live Apple-style monochrome countdown clock */}
+        {/* Live Apple-style monochrome countdown clock (hours · min · sec) */}
         <div
           aria-live="polite"
           aria-label="Countdown to automatic unlock"
-          className="mt-6 grid w-full grid-cols-4 gap-2 rounded-2xl border border-white/[0.12] bg-black/30 px-3 py-3 backdrop-blur-xl"
+          className="mt-6 grid w-full grid-cols-3 gap-2 rounded-2xl border border-white/[0.12] bg-black/30 px-4 py-3.5 backdrop-blur-xl"
         >
           {[
-            { label: "days", value: mounted && timeLeft ? pad(timeLeft.days) : "--" },
             { label: "hrs", value: mounted && timeLeft ? pad(timeLeft.hours) : "--" },
             { label: "min", value: mounted && timeLeft ? pad(timeLeft.minutes) : "--" },
             { label: "sec", value: mounted && timeLeft ? pad(timeLeft.seconds) : "--" },
