@@ -208,7 +208,7 @@ export function LockScreen() {
         </h1>
 
         <p className="mt-2.5 max-w-[18.5rem] text-[0.88rem] font-normal leading-[1.58] text-white/70">
-          Updates are underway. Reopening automatically on January 1, 2027.
+          Updates are underway. The site will reopen automatically.
         </p>
 
         {/* Live Apple-style monochrome countdown clock (hours · min · sec) */}
