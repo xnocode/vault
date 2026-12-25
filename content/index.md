@@ -18,7 +18,7 @@ I used to write exclusively in chronological streams — a blog where each post 
 
 ## How it's organized
 
-Notes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them using the homepage filter tabs (`all`, `featured`, `recent`), the `$ grep -i` filter, the **⌘K** command palette, `# tags`, the `photos` gallery, and the **Related notes** list at the bottom of each page.
+Notes live flat inside `content/` in Obsidian and connect across topics via wikilinks. You can explore them using the homepage filter tabs (`all`, `posts`, `notes`), the `$ grep -i` filter, the **⌘K** command palette, the `photos` gallery, the interactive knowledge graph (click the homepage portrait), and the **Related notes** list at the bottom of each page.
 
 If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.
 

@@ -127,11 +127,16 @@ export function GardenHome({ data }: { data: HomeData }) {
 
   const sourceList = useMemo(() => {
     const list = allNotes && allNotes.length > 0 ? allNotes : recent;
+    const isPost = (n: NoteSummary) =>
+      n.tags.some((t) => {
+        const lower = t.toLowerCase();
+        return lower === "essay" || lower === "post" || lower === "posts";
+      });
     if (filterMode === "posts") {
-      return list.filter((n) => /^essays\//i.test(n.path));
+      return list.filter(isPost);
     }
     if (filterMode === "notes") {
-      return list.filter((n) => !/^essays\//i.test(n.path));
+      return list.filter((n) => !isPost(n));
     }
     return list;
   }, [filterMode, allNotes, recent]);
