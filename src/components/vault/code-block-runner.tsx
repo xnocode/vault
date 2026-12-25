@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Play, Loader2, Terminal, CheckCircle2, XCircle, Clock, MemoryStick } from "lucide-react";
+import { Play, Loader2, Terminal, XCircle } from "lucide-react";
 
 interface RunResult {
   stdout: string | null;
@@ -220,37 +220,12 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
 
             {result && (
               <div className="mb-4 overflow-hidden rounded-lg border border-border bg-surface">
-                <div className="flex items-center gap-3 border-b border-border px-3 py-2 font-mono text-[10px]">
-                  <span
-                    className="flex items-center gap-1 font-semibold"
-                    style={{
-                      color: isAccepted
-                        ? "var(--garden)"
-                        : isError
-                          ? "var(--destructive)"
-                          : "var(--muted-foreground)",
-                    }}
-                  >
-                    {isAccepted ? (
-                      <CheckCircle2 className="h-3 w-3" />
-                    ) : (
-                      <XCircle className="h-3 w-3" />
-                    )}
-                    {result.status?.description || "Unknown"}
-                  </span>
-                  {result.time && (
-                    <span className="flex items-center gap-1 text-muted-foreground">
-                      <Clock className="h-3 w-3" />
-                      {result.time}s
-                    </span>
-                  )}
-                  {result.memory != null && (
-                    <span className="flex items-center gap-1 text-muted-foreground">
-                      <MemoryStick className="h-3 w-3" />
-                      {(result.memory / 1024).toFixed(1)} MB
-                    </span>
-                  )}
-                </div>
+                {isError && (
+                  <div className="flex items-center gap-2 border-b border-border px-3 py-2 font-mono text-[11px] font-semibold text-destructive">
+                    <XCircle className="h-3.5 w-3.5" />
+                    {result.status?.description || "Error"}
+                  </div>
+                )}
                 {output ? (
                   <pre
                     className="max-h-[300px] overflow-y-auto p-3 font-mono text-xs leading-relaxed"
@@ -261,6 +236,8 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
                           : "var(--foreground)",
                       whiteSpace: "pre-wrap",
                       wordBreak: "break-word",
+                      margin: 0,
+                      borderRadius: 0,
                     }}
                   >
                     {output}

@@ -2,7 +2,7 @@
 title: "Welcome to the Vault"
 author: Ridoy
 visibility: public
-date: 2024-08-16
+date: 2025-08-16
 tags: [meta, guide]
 updatedAt: 2026-07-23
 ---

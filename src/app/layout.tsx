@@ -1,29 +1,23 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import { ThemeProvider } from "@/components/theme-provider";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Script from "next/script";
 import { PwaRegister } from "@/components/vault/pwa";
 import { OfflineIndicator } from "@/components/vault/offline-indicator";
 
-const headingFont = Plus_Jakarta_Sans({
-  variable: "--font-serif",
+/* Black Notes typography: Atkinson Hyperlegible Mono + JetBrains Mono. */
+const monoFont = Atkinson_Hyperlegible_Mono({
+  variable: "--font-mono-base",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const bodyFont = Source_Sans_3({
-  variable: "--font-sans",
+const mono2Font = JetBrains_Mono({
+  variable: "--font-mono-2",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const monoFont = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -67,6 +61,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -75,13 +74,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="dark">
       <head>
-        {/* No-flash theme bootstrap — defaults to dark */}
-        <script
-          id="theme-initializer"
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('garden-theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}}catch(e){}})();`,
-          }}
-        />
         {/* Deep-link boot veil — the page is static and always ships the home
             view; when a note/view link is opened directly (?p=, ?view=, ?tag=,
             ?q=), hide the app until the client router renders the right view,
@@ -94,9 +86,9 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased bg-background text-foreground font-sans`}
+        className={`${monoFont.variable} ${mono2Font.variable} antialiased bg-background text-foreground font-sans`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         <Toaster />
         <PwaRegister />
         <OfflineIndicator />

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { NoteView } from "@/components/vault/note-view";
 import { NotFoundView } from "@/components/vault/views";
-import type { NoteDetail, GraphData } from "@/lib/notes";
+import type { NoteDetail, NoteSummary, GraphData } from "@/lib/notes";
 
 // Shared in-memory cache so revisited notes and hovered links render in 0ms.
 const noteCache = new Map<string, NoteDetail>();
@@ -46,9 +46,11 @@ export async function fetchNoteDetail(slug: string): Promise<NoteDetail | null> 
 export function NoteLoader({
   slug,
   graph,
+  allNotes = [],
 }: {
   slug: string;
   graph?: GraphData;
+  allNotes?: NoteSummary[];
 }) {
   const [prevSlug, setPrevSlug] = useState(slug);
   const [note, setNote] = useState<NoteDetail | null>(() => noteCache.get(slug) ?? null);
@@ -75,7 +77,7 @@ export function NoteLoader({
     };
   }, [slug]);
 
-  if (note) return <NoteView note={note} graph={graph} />;
+  if (note) return <NoteView note={note} graph={graph} allNotes={allNotes} />;
   if (failed) return <NotFoundView slug={slug} />;
 
   return (

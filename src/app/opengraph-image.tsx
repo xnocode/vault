@@ -13,12 +13,14 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "center",
-          backgroundColor: "#151515",
+          padding: "0 96px",
+          backgroundColor: "#000000",
           backgroundImage:
-            "radial-gradient(circle at 20% 20%, rgba(168,130,255,0.16) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(168,130,255,0.1) 0%, transparent 45%)",
-          fontFamily: "sans-serif",
+            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          fontFamily: "monospace",
         }}
       >
         <div
@@ -31,41 +33,45 @@ export default function OpengraphImage() {
           <div
             style={{
               width: 14,
-              height: 14,
-              borderRadius: "50%",
-              backgroundColor: "#a882ff",
+              height: 22,
+              backgroundColor: "#fafafa",
             }}
           />
           <span
             style={{
-              fontSize: 28,
-              color: "#a882ff",
+              fontSize: 22,
+              color: "#71717a",
               letterSpacing: 6,
-              textTransform: "uppercase",
             }}
           >
-            knowledge vault
+            ~
           </span>
         </div>
         <div
           style={{
-            fontSize: 190,
+            fontSize: 148,
             fontWeight: 700,
-            color: "#ffffff",
-            marginTop: 24,
+            color: "#fafafa",
+            marginTop: 28,
             lineHeight: 1,
+            display: "flex",
+            alignItems: "baseline",
           }}
         >
           xnocode
+          <span style={{ color: "#71717a", marginLeft: 10 }}>~</span>
         </div>
         <div
           style={{
-            fontSize: 30,
-            color: "#909098",
+            display: "flex",
+            alignItems: "center",
+            gap: 18,
             marginTop: 32,
           }}
         >
-          Notes, essays, and ideas grown in Obsidian.
+          <span style={{ fontSize: 26, color: "#a1a1aa" }}>
+            notes, essays &amp; ideas in one black page.
+          </span>
         </div>
       </div>
     ),

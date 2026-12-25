@@ -2,7 +2,7 @@
 title: "On Wandering"
 author: Ridoy
 visibility: public
-date: 2024-08-28
+date: 2025-08-28
 tags: [essay, thinking, vault]
 updatedAt: 2026-07-23
 ---

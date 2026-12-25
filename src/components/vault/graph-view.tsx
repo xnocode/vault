@@ -47,15 +47,15 @@ interface SimNode {
  * string map so palette values can be freely reassigned to fill variables.
  */
 const PALETTE: Record<string, string> = {
-  node: "#999999", // Obsidian neutral node
-  nodeDim: "#555555", // dimmer for orphan (zero-degree) nodes
-  current: "#b3b3b3", // neutral light grey — same style as docs.obsidian.md
-  edge: "rgba(255,255,255,0.14)",
-  edgeBright: "rgba(255,255,255,0.35)",
-  label: "#dadada",
-  hoverRing: "rgba(168,130,255,0.75)",
+  node: "#71717a", // zinc node
+  nodeDim: "#3f3f46", // dimmer for orphan (zero-degree) nodes
+  current: "#fafafa", // crisp white — the note you are reading
+  edge: "rgba(255,255,255,0.12)",
+  edgeBright: "rgba(250,250,250,0.65)",
+  label: "#d4d4d8",
+  hoverRing: "rgba(250,250,250,0.7)",
   currentRing: "transparent",
-  labelBg: "rgba(21,21,21,0.86)",
+  labelBg: "rgba(0,0,0,0.88)",
 };
 
 // ---- Simulation tuning ----
@@ -76,8 +76,14 @@ const CLICK_THRESHOLD_PX = 4; // movement below this counts as a click
 
 // ---- Rendering tuning ----
 const MAX_LABEL_CHARS = 18;
-const LABEL_FONT =
-  "11px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif";
+const LABEL_FONT_FALLBACK =
+  "11px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+
+function getLabelFont(): string {
+  if (typeof window === "undefined") return LABEL_FONT_FALLBACK;
+  const family = getComputedStyle(document.body).fontFamily?.trim();
+  return family ? `11px ${family}` : LABEL_FONT_FALLBACK;
+}
 
 function truncate(s: string, n: number): string {
   return s.length <= n ? s : s.slice(0, n - 1) + "…";
@@ -367,12 +373,12 @@ export function GraphView({
             label: "#222222",
           }
         : {
-            node: "#999999",
-            nodeDim: "#555555",
-            accent: "#a882ff",
-            edge: "rgba(255,255,255,0.14)",
-            edgeBright: "rgba(168,130,255,0.75)",
-            label: "#dadada",
+            node: "#71717a",
+            nodeDim: "#3f3f46",
+            accent: "#fafafa",
+            edge: "rgba(255,255,255,0.12)",
+            edgeBright: "rgba(250,250,250,0.75)",
+            label: "#d4d4d8",
           };
 
       // World-space viewport bounds for culling.
@@ -438,7 +444,7 @@ export function GraphView({
 
       // --- Labels (screen space, constant 11px for readability) ---
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = LABEL_FONT;
+      ctx.font = getLabelFont();
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       const showAll = st.scale > 0.7;

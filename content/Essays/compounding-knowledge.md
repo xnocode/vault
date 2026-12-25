@@ -2,7 +2,7 @@
 title: "Compounding Knowledge"
 author: Ridoy
 visibility: public
-date: 2024-08-20
+date: 2025-08-20
 tags: [essay, knowledge, thinking]
 updatedAt: 2026-07-23
 ---

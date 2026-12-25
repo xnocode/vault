@@ -2,7 +2,7 @@
 title: "On Forgetting"
 author: Ridoy
 visibility: public
-date: 2024-07-30
+date: 2025-07-30
 tags: [essay, thinking, memory, vault]
 updatedAt: 2026-07-23
 ---

@@ -2,7 +2,7 @@
 title: "Setup Guide — Local + Vercel Deployment"
 author: Ridoy
 visibility: public
-date: 2024-09-04
+date: 2025-09-04
 tags: [reference, setup, deployment, guide]
 updatedAt: 2026-12-14
 ---

@@ -4,16 +4,14 @@ import { useEffect, useRef, useState, useLayoutEffect, useMemo, useCallback } fr
 import { GardenLink, navigate } from "./vault-link";
 import {
   Calendar,
-  Hash,
-  BookOpen,
+  Link2,
   Share2,
   Shuffle,
   Check,
   Printer,
   User,
-  RotateCcw,
 } from "lucide-react";
-import type { NoteDetail, GraphData } from "@/lib/notes";
+import type { NoteDetail, NoteSummary, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
 import { useRecordVisit } from "./reading-history";
@@ -72,13 +70,31 @@ function loadMermaidFromCDN(): Promise<any> {
   return mermaidPromise;
 }
 
-export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData }) {
+interface LightboxImage {
+  src: string;
+  caption: string;
+  exif: string;
+}
+
+export function NoteView({
+  note,
+  graph,
+  allNotes = [],
+}: {
+  note: NoteDetail;
+  graph?: GraphData;
+  allNotes?: NoteSummary[];
+}) {
   const readerMode = useUIStore((s) => s.readerMode);
   const [copied, setCopied] = useState<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [loadingRandom, setLoadingRandom] = useState(false);
+  const [lightboxList, setLightboxList] = useState<LightboxImage[]>([]);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
 
   const html = stripLeadingH1(note.html, note.title);
+  const htmlObj = useMemo(() => ({ __html: html }), [html]);
   const tocItems = useMemo(() => extractToc(note.html), [note.html]);
 
   // Record this visit in the reading history (localStorage).
@@ -181,7 +197,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
         try {
           await navigator.clipboard.writeText(text);
           btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-          btn.style.color = "#84a59d";
+          btn.style.color = "var(--garden)";
           setTimeout(() => {
             btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
             btn.style.color = "var(--foreground)";
@@ -212,25 +228,25 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             theme: isDark ? "dark" : "default",
             themeVariables: isDark
               ? {
-                  background: "#0a0a0c",
-                  primaryColor: "#84a59d",
-                  primaryTextColor: "#e8e8ea",
-                  primaryBorderColor: "#84a59d",
-                  lineColor: "#84a59d",
-                  secondaryColor: "#161619",
-                  tertiaryColor: "#101013",
-                  fontFamily: "var(--font-mono)",
-                }
+                background: "#0d0d0d",
+                primaryColor: "#d4d4d8",
+                primaryTextColor: "#fafafa",
+                primaryBorderColor: "#52525b",
+                lineColor: "#a1a1aa",
+                secondaryColor: "#171717",
+                tertiaryColor: "#0d0d0d",
+                fontFamily: "var(--font-mono)",
+              }
               : {
-                  background: "#ffffff",
-                  primaryColor: "#4a7c6f",
-                  primaryTextColor: "#1a1a1e",
-                  primaryBorderColor: "#4a7c6f",
-                  lineColor: "#4a7c6f",
-                  secondaryColor: "#f4f4f6",
-                  tertiaryColor: "#eaebee",
-                  fontFamily: "var(--font-mono)",
-                },
+                background: "#ffffff",
+                primaryColor: "#4a7c6f",
+                primaryTextColor: "#1a1a1e",
+                primaryBorderColor: "#4a7c6f",
+                lineColor: "#4a7c6f",
+                secondaryColor: "#f4f4f6",
+                tertiaryColor: "#eaebee",
+                fontFamily: "var(--font-mono)",
+              },
           });
 
           // Re-query live unprocessed nodes
@@ -393,7 +409,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       };
 
       const onToggle = () => {
-        if (audio.paused) audio.play().catch(() => {});
+        if (audio.paused) audio.play().catch(() => { });
         else audio.pause();
       };
       const onPlay = () => {
@@ -437,6 +453,118 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       });
     });
 
+    // 5. Enhance images into Black Notes layouts (1 → figure, 2 → side-by-side .img-pair, 3+ → justified .photo-grid) + captions + lightbox
+    const isImageOnlyParagraph = (el: Element): HTMLImageElement[] | null => {
+      if (el.tagName !== "P") return null;
+      const imgs: HTMLImageElement[] = [];
+      for (const child of Array.from(el.childNodes)) {
+        if (child.nodeType === Node.TEXT_NODE && (child.textContent ?? "").trim() === "") continue;
+        if (child.nodeType === Node.ELEMENT_NODE) {
+          const ce = child as HTMLElement;
+          if (ce.tagName === "BR") continue;
+          if (ce.tagName === "IMG" && !ce.classList.contains("ink-embed")) {
+            imgs.push(ce as HTMLImageElement);
+            continue;
+          }
+        }
+        return null;
+      }
+      return imgs.length > 0 ? imgs : null;
+    };
+
+    const getCleanCaption = (img: HTMLImageElement): string => {
+      const explicit = img.getAttribute("data-caption")?.trim() || img.getAttribute("title")?.trim();
+      if (explicit) return explicit;
+      const alt = img.getAttribute("alt")?.trim() ?? "";
+      // Hide bare filenames like "vault-illustration.png"
+      if (!alt || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(alt)) return "";
+      return alt;
+    };
+
+    const makeFigure = (img: HTMLImageElement): HTMLElement => {
+      const fig = document.createElement("figure");
+      const cap = getCleanCaption(img);
+      img.classList.add("zoomable");
+      img.loading = "lazy";
+      fig.appendChild(img);
+      if (cap) {
+        const fc = document.createElement("figcaption");
+        fc.textContent = cap;
+        fig.appendChild(fc);
+      }
+      const applyRatio = () => {
+        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+          const ar = img.naturalWidth / img.naturalHeight;
+          fig.style.setProperty("--ar", ar.toFixed(4));
+          if (ar < 0.8 && fig.parentElement?.classList.contains("photo-grid") === false && fig.parentElement?.classList.contains("img-pair") === false) {
+            img.classList.add("tall-img");
+          }
+        }
+      };
+      if (img.complete && img.naturalWidth > 0) applyRatio();
+      else img.addEventListener("load", applyRatio, { once: true });
+      return fig;
+    };
+
+    // Walk top-level children and group consecutive image-only <p> blocks
+    const children = Array.from(root.children);
+    let idx = 0;
+    while (idx < children.length) {
+      const firstImgs = isImageOnlyParagraph(children[idx]);
+      if (!firstImgs) {
+        idx++;
+        continue;
+      }
+      const runEls: Element[] = [children[idx]];
+      const runImgs: HTMLImageElement[] = [...firstImgs];
+      let j = idx + 1;
+      while (j < children.length) {
+        const more = isImageOnlyParagraph(children[j]);
+        if (!more) break;
+        runEls.push(children[j]);
+        runImgs.push(...more);
+        j++;
+      }
+
+      const anchor = runEls[0];
+      if (runImgs.length === 1) {
+        const fig = makeFigure(runImgs[0]);
+        anchor.parentNode?.insertBefore(fig, anchor);
+      } else if (runImgs.length === 2) {
+        const pair = document.createElement("div");
+        pair.className = "img-pair";
+        runImgs.forEach((im) => pair.appendChild(makeFigure(im)));
+        anchor.parentNode?.insertBefore(pair, anchor);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "photo-grid";
+        runImgs.forEach((im) => grid.appendChild(makeFigure(im)));
+        anchor.parentNode?.insertBefore(grid, anchor);
+      }
+      runEls.forEach((el) => el.remove());
+      idx = j;
+    }
+
+    // Wire click-to-zoom lightbox on all non-ink images inside the note
+    const allNoteImgs = Array.from(
+      root.querySelectorAll<HTMLImageElement>("img:not(.ink-embed)")
+    );
+    const imgClickCleanups: Array<() => void> = [];
+    allNoteImgs.forEach((img, imgIndex) => {
+      img.classList.add("zoomable");
+      const onImgClick = () => {
+        const items: LightboxImage[] = allNoteImgs.map((el) => ({
+          src: el.currentSrc || el.getAttribute("src") || "",
+          caption: getCleanCaption(el),
+          exif: el.naturalWidth > 0 && el.naturalHeight > 0 ? `${el.naturalWidth} × ${el.naturalHeight}` : "",
+        }));
+        setLightboxList(items);
+        setLightboxIdx(imgIndex);
+      };
+      img.addEventListener("click", onImgClick);
+      imgClickCleanups.push(() => img.removeEventListener("click", onImgClick));
+    });
+
     return () => {
       calloutHandlers.forEach((fn) => fn());
       copyHandlers.forEach((fn) => fn());
@@ -444,8 +572,38 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       window.removeEventListener("hashchange", scrollToCurrentHash);
       headingHandlers.forEach((fn) => fn());
       audioCleanups.forEach((fn) => fn());
+      imgClickCleanups.forEach((fn) => fn());
     };
   }, [html, note.slug]);
+
+  // Sync native <dialog> lightbox state + keyboard arrows
+  useEffect(() => {
+    const dlg = lightboxRef.current;
+    if (!dlg) return;
+    if (lightboxIdx !== null) {
+      if (!dlg.open) dlg.showModal();
+    } else if (dlg.open) {
+      dlg.close();
+    }
+  }, [lightboxIdx]);
+
+  useEffect(() => {
+    if (lightboxIdx === null || lightboxList.length === 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setLightboxIdx((lightboxIdx - 1 + lightboxList.length) % lightboxList.length);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setLightboxIdx((lightboxIdx + 1) % lightboxList.length);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setLightboxIdx(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIdx, lightboxList.length]);
 
   // --- Internal link click interception + hover popovers ---
   useEffect(() => {
@@ -506,68 +664,260 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
 
   const dateStr = note.publishDate
     ? new Date(note.publishDate).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
     : null;
 
   const updatedStr = note.updatedAt
     ? new Date(note.updatedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
     : null;
 
   // Only show updated if it's a different date than published
   const showUpdated = updatedStr && updatedStr !== dateStr;
 
   return (
-    <article className="garden-fade-in">
-      {/* Clean Obsidian Docs-style Title */}
-      <header className="mb-7">
-        <h1 className="font-serif text-3xl sm:text-[2.25rem] font-bold tracking-tight text-heading leading-tight">
+    <div className="garden-fade-in">
+      {/* Top header matching ellie.wtf & Black Notes */}
+      <header className="bn-home-head">
+        <div className="bn-home-top">
+          <GardenLink href="/" className="bn-site-title">
+            xnocode<span className="bn-cursor" aria-hidden="true">~</span>
+          </GardenLink>
+          <span className="bn-current-path">~/notes/{note.slug}</span>
+        </div>
+        <nav className="bn-home-nav" aria-label="Site">
+          <GardenLink href="/">notes</GardenLink>
+          <GardenLink href="/?view=photos">photos</GardenLink>
+          <button
+            type="button"
+            onClick={() => useUIStore.getState().setSearchOpen(true)}
+          >
+            search
+          </button>
+          <a
+            href="https://github.com/xnocode"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github
+          </a>
+        </nav>
+      </header>
+
+      <article className="mt-6">
+      {/* Title block — exact Black Notes article header */}
+      <header className="mb-8">
+        <h1 className="font-sans text-[clamp(1.25rem,4vw,1.5rem)] font-bold leading-snug tracking-[-0.02em] text-[var(--fg-strong)]">
           {note.title}
         </h1>
+
+        {(dateStr || note.tags.length > 0 || note.author) && (
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[0.875rem] text-[var(--fg-dim)]">
+            {dateStr && (
+              <span className="text-[1rem] text-[var(--fg-dim)]">
+                {dateStr}
+              </span>
+            )}
+            {note.tags.length > 0 && (
+              <span className="text-[0.8rem] whitespace-nowrap">
+                <span className="text-[var(--fg-faint)]">[</span>
+                {note.tags.slice(0, 6).map((t, i) => (
+                  <span key={t}>
+                    {i > 0 && <span className="text-[var(--fg-faint)]">, </span>}
+                    <GardenLink
+                      href={`/?tag=${encodeURIComponent(t)}`}
+                      className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)] hover:underline underline-offset-2"
+                    >
+                      {t}
+                    </GardenLink>
+                  </span>
+                ))}
+                <span className="text-[var(--fg-faint)]">]</span>
+              </span>
+            )}
+            {showUpdated && (
+              <span className="text-[0.8rem] text-[var(--fg-faint)]">
+                updated {updatedStr}
+              </span>
+            )}
+          </div>
+        )}
       </header>
 
       {/* Content */}
       <>
-          <div className="min-w-0">
-            <div
-              ref={contentRef}
-              id="note-content"
-              className="garden-prose max-w-[72ch]"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-            <CodeBlockRunner key={note.slug} />
+        <div className="min-w-0">
+          <div
+            ref={contentRef}
+            id="note-content"
+            className="garden-prose max-w-[72ch]"
+            dangerouslySetInnerHTML={htmlObj}
+          />
+          <CodeBlockRunner key={note.slug} />
 
-            {/* Links to this page (matching docs.obsidian.md) */}
-            {note.backlinks.length > 0 && (
-              <div className="backlinks">
-                <div className="published-section-header">
-                  <span>Links to this page</span>
-                </div>
-                <div className="backlink-items-container">
-                  {[...note.backlinks]
-                    .sort((a, b) => a.title.localeCompare(b.title))
-                    .map((b) => (
-                      <div key={b.slug} className="backlink-item">
-                        <GardenLink
-                          href={pathToNoteHref(b.path)}
-                          className="internal-link"
-                          data-slug={b.slug}
+          {/* Related notes + clean footer (exact ellie.wtf layout) */}
+          {(() => {
+            const bySlug = new Map(allNotes.map((n) => [n.slug, n]));
+            const seen = new Set<string>([note.slug]);
+            const related: Array<{ slug: string; title: string; path: string; date?: string | null }> = [];
+
+            for (const b of note.backlinks) {
+              if (seen.has(b.slug)) continue;
+              seen.add(b.slug);
+              const meta = bySlug.get(b.slug);
+              related.push({
+                slug: b.slug,
+                title: b.title,
+                path: b.path,
+                date: meta?.publishDate || meta?.updatedAt || null,
+              });
+            }
+
+            if (related.length < 5 && note.tags.length > 0) {
+              const tagSet = new Set(note.tags);
+              const sameTag = allNotes
+                .filter((n) => !seen.has(n.slug) && n.tags.some((t) => tagSet.has(t)))
+                .sort((a, b) =>
+                  (b.updatedAt || b.publishDate || "").localeCompare(
+                    a.updatedAt || a.publishDate || ""
+                  )
+                );
+              for (const n of sameTag) {
+                if (related.length >= 5) break;
+                seen.add(n.slug);
+                related.push({
+                  slug: n.slug,
+                  title: n.title,
+                  path: n.path,
+                  date: n.publishDate || n.updatedAt || null,
+                });
+              }
+            }
+
+            const formatShort = (iso?: string | null) => {
+              if (!iso) return "";
+              const d = new Date(iso);
+              if (Number.isNaN(d.getTime())) return "";
+              return d.toLocaleDateString("en-US", {
+                month: "short",
+                day: "2-digit",
+                year: "numeric",
+              });
+            };
+
+            return related.length > 0 ? (
+              <aside className="mt-14">
+                <h2 className="mb-3 font-sans text-[1.15rem] font-bold text-[var(--fg-strong)]">
+                  Related notes
+                </h2>
+                <ul className="flex flex-col gap-1.5">
+                  {related.map((r) => (
+                    <li
+                      key={r.slug}
+                      className="flex items-baseline justify-between gap-4 border-l-2 border-[var(--line)] py-1.5 pl-3 transition-colors hover:border-[var(--fg-dim)]"
+                    >
+                      <GardenLink
+                        href={pathToNoteHref(r.path)}
+                        data-slug={r.slug}
+                        className="text-[0.9rem] text-[var(--fg)] transition-colors hover:text-[var(--fg-strong)]"
+                      >
+                        {r.title}
+                      </GardenLink>
+                      {r.date && (
+                        <time
+                          dateTime={r.date}
+                          className="shrink-0 font-mono text-[0.8rem] text-[var(--fg-dim)] tabular-nums"
                         >
-                          {b.title}
-                        </GardenLink>
-                      </div>
-                    ))}
-                </div>
-              </div>
-            )}
-          </div>
+                          {formatShort(r.date)}
+                        </time>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : null;
+          })()}
+
+          <footer className="mt-14 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
+            © 2026 xnocode
+          </footer>
+        </div>
       </>
-    </article>
+
+      {/* Full-screen Black Notes lightbox for images inside this note */}
+      <dialog
+        ref={lightboxRef}
+        className={`lightbox ${lightboxIdx !== null && (lightboxList[lightboxIdx]?.caption || lightboxList[lightboxIdx]?.exif) ? "has-caption" : ""}`}
+        aria-label="Image viewer"
+        onClick={(e) => {
+          if (e.target === lightboxRef.current) setLightboxIdx(null);
+        }}
+        onCancel={(e) => {
+          e.preventDefault();
+          setLightboxIdx(null);
+        }}
+      >
+        {lightboxIdx !== null && lightboxList[lightboxIdx] && (
+          <>
+            <img
+              src={lightboxList[lightboxIdx].src}
+              alt={lightboxList[lightboxIdx].caption}
+            />
+            <button
+              type="button"
+              className="lightbox-close"
+              aria-label="Close (Escape)"
+              onClick={() => setLightboxIdx(null)}
+            >
+              ×
+            </button>
+            {lightboxList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="lightbox-prev"
+                  aria-label="Previous image"
+                  onClick={() =>
+                    setLightboxIdx(
+                      (lightboxIdx - 1 + lightboxList.length) % lightboxList.length
+                    )
+                  }
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="lightbox-next"
+                  aria-label="Next image"
+                  onClick={() =>
+                    setLightboxIdx((lightboxIdx + 1) % lightboxList.length)
+                  }
+                >
+                  ›
+                </button>
+                <span className="lightbox-counter">
+                  {lightboxIdx + 1} / {lightboxList.length}
+                </span>
+              </>
+            )}
+            <div className="lightbox-caption">
+              <span className="lightbox-text">
+                {lightboxList[lightboxIdx].caption}
+              </span>
+              <span className="lightbox-exif">
+                {lightboxList[lightboxIdx].exif}
+              </span>
+            </div>
+          </>
+        )}
+      </dialog>
+      </article>
+    </div>
   );
 }

@@ -8,7 +8,6 @@ import { Explorer } from "./explorer";
 import { GardenLink, navigate } from "./vault-link";
 import { VaultMark } from "./vault-mark";
 import { pathToNoteHref } from "@/lib/note-href";
-import { ThemeToggle } from "./theme-toggle";
 import { HighlightMatch, useNoteSearch } from "./command-palette";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
@@ -56,24 +55,24 @@ export function Sidebar({
   return (
     <>
       <div className="flex h-full flex-col bg-sidebar">
-        {/* Site title / Obsidian-style lockup (matching docs.obsidian.md 25px height) */}
-        <div className="px-4 pt-6 pb-4">
+        {/* Site title — Black Notes lockup */}
+        <div className="px-4 pt-6 pb-3">
           <GardenLink
             href="/"
-            className="inline-flex items-center gap-2 text-[18px] font-semibold leading-none tracking-[-0.02em] text-heading hover:opacity-85 transition-opacity"
+            className="group inline-flex items-center gap-2.5 font-mono text-[15px] font-bold leading-none tracking-tight text-heading transition-opacity hover:opacity-85"
           >
-            <VaultMark className="h-[25px] w-[25px] flex-shrink-0" />
-            <span>xnocode</span>
+            <VaultMark className="h-[20px] w-[20px] flex-shrink-0 border border-border" />
+            <span>
+              xnocode<span className="bn-cursor" aria-hidden="true">~</span>
+            </span>
           </GardenLink>
+          <p className="mt-2 font-mono text-[11px] text-[var(--fg-dim)]">
+            ~/vault
+          </p>
         </div>
 
-        {/* Pill Theme Toggle (exact docs.obsidian.md placement) */}
-        <div className="px-4 pb-3">
-          <ThemeToggle />
-        </div>
-
-        {/* Obsidian Publish-style inline search bar + floating dropdown */}
-        <div ref={searchBoxRef} className="relative px-4 pb-2">
+        {/* Inline search — flat hairline field */}
+        <div ref={searchBoxRef} className="relative px-4 pb-3">
           <div className="relative flex items-center">
             <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground/70" />
             <input
@@ -100,12 +99,10 @@ export function Sidebar({
                   setSearchQuery("");
                 }
               }}
-              placeholder="Search..."
+              placeholder="search…"
               aria-label="Search notes"
-              className={`h-8 w-full rounded-md border pl-8 pr-7 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 ${
-                hasNoResults
-                  ? "border-destructive/40 bg-destructive/10"
-                  : "border-transparent bg-surface-2 focus:border-border"
+              className={`h-8 w-full rounded-md border bg-[var(--bg-1)] pl-7 pr-7 font-mono text-[12px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[var(--fg-mid)] ${
+                hasNoResults ? "border-destructive/50" : "border-border"
               }`}
             />
             {searchQuery && (
@@ -124,7 +121,7 @@ export function Sidebar({
           </div>
 
           {showDropdown && (
-            <div className="absolute left-4 right-4 top-full z-50 mt-1 max-h-[60vh] overflow-y-auto rounded-lg border border-border bg-background p-1.5 shadow-lg">
+            <div className="popover-card absolute left-4 right-4 top-full z-50 mt-1 max-h-[60vh] overflow-y-auto border border-border bg-popover p-1.5">
               {loading ? (
                 <div className="px-3 py-3 text-center text-xs text-muted-foreground">
                   Searching…
@@ -140,10 +137,10 @@ export function Sidebar({
                     type="button"
                     onMouseEnter={() => setActiveIdx(i)}
                     onClick={() => openSearchResult(r.path)}
-                    className={`flex w-full flex-col rounded-md px-3 py-1.5 text-left transition-colors ${
+                    className={`flex w-full flex-col border-l-2 px-3 py-1.5 text-left transition-colors ${
                       i === clampedIdx
-                        ? "bg-accent text-foreground"
-                        : "text-foreground/90 hover:bg-accent/60"
+                        ? "border-garden bg-accent text-foreground"
+                        : "border-transparent text-foreground/90 hover:bg-accent/60"
                     }`}
                   >
                     <span className="truncate text-[13px] font-medium">
@@ -160,6 +157,20 @@ export function Sidebar({
         </div>
 
         {/* Navigation tree */}
+        <div className="border-b border-sidebar-border px-4 pb-2.5 flex items-center gap-4 font-mono text-[12px]">
+          <GardenLink
+            href="/"
+            className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)]"
+          >
+            notes
+          </GardenLink>
+          <GardenLink
+            href="/?view=photos"
+            className="text-[var(--fg-dim)] transition-colors hover:text-[var(--fg-strong)]"
+          >
+            photos
+          </GardenLink>
+        </div>
         <div className="min-h-0 flex-1 overflow-hidden">
           <Explorer tree={tree} />
         </div>

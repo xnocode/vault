@@ -12,6 +12,7 @@ import type {
 import { NoteView } from "@/components/vault/note-view";
 import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
 import { GardenHome } from "@/components/vault/vault-home";
+import { PhotosView } from "@/components/vault/photos-view";
 import {
   TagView,
   SearchView,
@@ -54,7 +55,9 @@ export function GardenClientRouter({ data }: Props) {
   const readerMode = useUIStore((s) => s.readerMode);
 
   // Resolve active note slug from either clean path (/Essays/on-thinking) or legacy ?p=slug
+  const isPhotosPath = pathname?.replace(/\/+$/, "").toLowerCase() === "/photos";
   const p = useMemo(() => {
+    if (isPhotosPath) return undefined;
     if (querySlug) return querySlug;
     if (!pathname || pathname === "/") return undefined;
     const raw = decodeURIComponent(pathname.replace(/^\/+|\/+$/g, ""));
@@ -117,23 +120,32 @@ export function GardenClientRouter({ data }: Props) {
   let mainWidthClass = "max-w-[1600px]";
   let content: React.ReactNode;
 
+  const isPhotosView = view === "photos" || isPhotosPath;
+  const isHome = !p && !isPhotosView && !tag && !q;
+
   if (p) {
     const note = data.noteDetails?.[p];
     content = note ? (
-      <NoteView note={note} graph={data.graph} />
+      <NoteView note={note} graph={data.graph} allNotes={data.notes} />
     ) : (
-      <NoteLoader slug={p} graph={data.graph} />
+      <NoteLoader slug={p} graph={data.graph} allNotes={data.notes} />
     );
-    if (readerMode) showExplorer = false;
-    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-[800px]";
+    showExplorer = false;
+    mainWidthClass = "max-w-[56rem]";
+  } else if (isPhotosView) {
+    content = <PhotosView notes={data.notes} />;
+    showExplorer = false;
+    mainWidthClass = "max-w-[96rem]";
   } else if (tag) {
     content = <TagView tag={tag} notes={tagNotes} />;
-    mainWidthClass = "max-w-[1600px]";
+    showExplorer = false;
+    mainWidthClass = "max-w-[56rem]";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
-    mainWidthClass = "max-w-3xl";
+    showExplorer = false;
+    mainWidthClass = "max-w-[56rem]";
   } else {
-    // Home
+    // Home — clean centered Black Notes / ellie.wtf layout (no squeezed sidebars)
     const recent = recentNotes;
     const featured = [...data.notes]
       .sort((a, b) =>
@@ -143,6 +155,7 @@ export function GardenClientRouter({ data }: Props) {
     content = (
       <GardenHome
         data={{
+          allNotes: data.notes,
           recent,
           featured,
           tags: data.tags,
@@ -152,10 +165,11 @@ export function GardenClientRouter({ data }: Props) {
         }}
       />
     );
-    mainWidthClass = "max-w-[800px]";
+    showExplorer = false;
+    mainWidthClass = "max-w-[56rem]";
   }
 
-  const showRightGraphSidebar = !readerMode;
+  const showRightGraphSidebar = false;
   const [loadedToc, setLoadedToc] = useState<{ slug: string; items: TocItem[] } | null>(null);
 
   useEffect(() => {

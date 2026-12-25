@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Link2 } from "lucide-react";
 import { GardenLink, navigate } from "./vault-link";
 import { fetchNoteDetail } from "./note-loader";
@@ -74,6 +75,15 @@ export function NoteHoverPopover() {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const activeSlugRef = useRef<string | null>(null);
   const popoverElRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Dismiss popover immediately on any route change
+  useEffect(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    activeSlugRef.current = null;
+    setPopover(null);
+  }, [pathname, searchParams]);
 
   useEffect(() => {
     const onMouseOver = (e: MouseEvent) => {
@@ -133,11 +143,30 @@ export function NoteHoverPopover() {
       timerRef.current = setTimeout(() => setPopover(null), 240);
     };
 
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest("a");
+      if (!link) return;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      activeSlugRef.current = null;
+      setPopover(null);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      activeSlugRef.current = null;
+      setPopover(null);
+    };
+
     document.addEventListener("mouseover", onMouseOver);
     document.addEventListener("mouseout", onMouseOut);
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("mouseover", onMouseOver);
       document.removeEventListener("mouseout", onMouseOut);
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("keydown", onKeyDown);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [popover]);

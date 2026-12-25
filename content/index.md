@@ -2,7 +2,7 @@
 title: "The Vault"
 author: Ridoy
 visibility: public
-date: 2024-08-01
+date: 2025-08-01
 tags: [vault, meta]
 updatedAt: 2026-12-15
 ---
