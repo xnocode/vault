@@ -26,4 +26,4 @@ A blog post asks to be finished. A vault note asks to be *started*. That differe
 
 Write the sentence you actually believe, not the sentence that sounds like the kind of thing you'd say. Read it aloud. If you stumble, the reader will too — fix it now, not later. Then publish it into the vault and let it be wrong in public, which is the only way it has a chance to become right.
 
-The other half of this loop — where the thoughts come from in the first place — is at [[on-thinking|On Thinking]].
+The other half of this loop — where the thoughts come from in the first place — is at [[on-thinking|On Thinking]] .

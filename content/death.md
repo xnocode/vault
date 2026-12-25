@@ -8,7 +8,7 @@ tags:
   - death
 updatedAt: 2026-07-23
 ---
-![A quiet reflection on death and impermanence.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474130/obsidian/rgqkcjn2tguqnwyrpjkl.png)
+![A quiet reflection on death and impermanence.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png)
 
 When my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.
 
