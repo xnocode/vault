@@ -1726,6 +1726,22 @@ select option {
   margin-left: 0.2rem;
 }
 
+.bn-term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--fg-mid);
+  vertical-align: -0.15em;
+  margin-left: 0.2rem;
+  animation: bn-blink 1.2s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-term-cursor {
+    animation: none;
+  }
+}
+
 /* Homepage header */
 .bn-home-head {
   margin-bottom: 1.5rem;

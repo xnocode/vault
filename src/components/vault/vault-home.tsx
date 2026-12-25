@@ -323,7 +323,7 @@ export function GardenHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (portrait + minimal terminal sysinfo on desktop) ---------- */}
+        {/* ---------- Side column (portrait + mini Linux terminal on desktop) ---------- */}
         <aside className="bn-side-col hidden lg:block lg:sticky lg:top-10 lg:self-start">
           <img
             src="/portrait.jpg"
@@ -332,42 +332,86 @@ export function GardenHome({ data }: { data: HomeData }) {
             className="pointer-events-none select-none mb-6 h-auto w-full rounded-[0.25rem]"
           />
 
-          <div className="bn-side-block">
-            <div className="bn-section-header">
-              <h2>vault</h2>
-              <span className="bn-section-path">~/sys</span>
+          <div className="overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg-1)] font-mono text-[0.73rem] leading-[1.55]">
+            {/* Window title bar */}
+            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-2)]/60 px-3 py-1.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
+              </div>
+              <span className="text-[0.68rem] text-[var(--fg-dim)]">
+                xnocode@vault:~
+              </span>
             </div>
-            <p className="mb-2 font-mono text-[0.75rem] text-[var(--fg-faint)]">
-              $ cat /etc/vault
-            </p>
-            <ul className="bn-now-list font-mono text-[0.8rem]">
-              <li>
-                <span className="bn-now-label">host</span>
-                xnocode
-              </li>
-              <li>
-                <span className="bn-now-label">notes</span>
-                {stats.totalNotes}
-              </li>
-              <li>
-                <span className="bn-now-label">words</span>
-                {stats.totalWords.toLocaleString()}
-              </li>
-              <li>
-                <span className="bn-now-label">links</span>
-                {stats.totalLinks.toLocaleString()}
-              </li>
-              {updated && (
-                <li>
-                  <span className="bn-now-label">updated</span>
-                  {updated}
-                </li>
-              )}
-              <li>
-                <span className="bn-now-label">status</span>
-                online
-              </li>
-            </ul>
+
+            {/* Terminal body */}
+            <div className="p-3 text-[var(--fg-mid)]">
+              <div className="mb-2 text-[var(--fg-dim)]">
+                <span className="text-[var(--fg-strong)]">$</span> neofetch
+              </div>
+
+              <div className="flex items-start gap-3">
+                <pre
+                  aria-hidden="true"
+                  className="!m-0 !border-0 !bg-transparent !p-0 select-none font-mono text-[0.68rem] leading-[1.25] text-[var(--fg-faint)]"
+                >{`  .--.
+ /o_o \\
+ |:_/ |
+//   \\ \\
+(|     |)`}</pre>
+
+                <dl className="min-w-0 flex-1 space-y-0.5 text-[0.71rem]">
+                  <div className="flex gap-1.5">
+                    <dt className="text-[var(--fg-dim)]">host</dt>
+                    <dd className="truncate text-[var(--fg-strong)]">xnocode</dd>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <dt className="text-[var(--fg-dim)]">notes</dt>
+                    <dd className="text-[var(--fg)]">{stats.totalNotes}</dd>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <dt className="text-[var(--fg-dim)]">words</dt>
+                    <dd className="text-[var(--fg)]">
+                      {stats.totalWords.toLocaleString()}
+                    </dd>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <dt className="text-[var(--fg-dim)]">links</dt>
+                    <dd className="text-[var(--fg)]">
+                      {stats.totalLinks.toLocaleString()}
+                    </dd>
+                  </div>
+                  {updated && (
+                    <div className="flex gap-1.5">
+                      <dt className="text-[var(--fg-dim)]">sync</dt>
+                      <dd className="truncate text-[var(--fg)]">{updated}</dd>
+                    </div>
+                  )}
+                  <div className="flex gap-1.5">
+                    <dt className="text-[var(--fg-dim)]">mode</dt>
+                    <dd className="text-[var(--fg)]">dark</dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Palette swatches */}
+              <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
+                <span className="h-2 w-4 bg-[#fafafa]" />
+                <span className="h-2 w-4 bg-[#d4d4d8]" />
+                <span className="h-2 w-4 bg-[#a1a1aa]" />
+                <span className="h-2 w-4 bg-[#71717a]" />
+                <span className="h-2 w-4 bg-[#52525b]" />
+                <span className="h-2 w-4 bg-[#262626]" />
+              </div>
+
+              {/* Prompt with blinking block cursor */}
+              <div className="mt-2.5 border-t border-[var(--line)] pt-2 text-[0.7rem] text-[var(--fg-dim)]">
+                <span className="text-[var(--fg-mid)]">guest@vault</span>
+                <span>:~$</span>
+                <span className="bn-term-cursor" aria-hidden="true" />
+              </div>
+            </div>
           </div>
         </aside>
       </div>
