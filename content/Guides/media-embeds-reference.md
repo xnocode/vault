@@ -11,9 +11,7 @@ This note tests all media embed types. Use `![[filename.ext]]` to embed any supp
 
 ## Images (minimal + lightbox)
 
-Images are rendered cleanly with subtle rounded corners (`0.25rem`), no borders or drop shadows, and a gentle brightness boost on hover. Clicking any image inside a note opens the full-screen **lightbox** (navigate with `←` / `→`, close with `Esc` or click outside). Note that the homepage portrait is decorative and non-clickable.
-
-![[vault-illustration.png|The vault illustration.]]
+Images are rendered cleanly with subtle rounded corners (`0.25rem`), no borders or drop shadows, and a gentle brightness boost on hover. Clicking any image inside a note opens the full-screen **lightbox** (navigate with `←` / `→`, close with `Esc` or click outside).
 
 ## Audio embeds
 
