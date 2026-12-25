@@ -7,7 +7,6 @@ import {
   listNotes,
   type NoteDetail,
 } from "@/lib/notes";
-import { SiteHeader } from "@/components/vault/site-header";
 import { CommandPalette } from "@/components/vault/command-palette";
 import { ReadingProgress } from "@/components/vault/reading-progress";
 import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
@@ -71,7 +70,6 @@ export default async function Page() {
     <Suspense fallback={null}>
       <div className="garden-ambience relative flex min-h-screen flex-col bg-background">
         <ReadingProgress />
-        <SiteHeader />
         {/* GardenClientRouter owns sidebar + layout + routing — all client-side */}
         <GardenClientRouter data={appData} />
         <CommandPalette />
