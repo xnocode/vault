@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
-  SITE_LOCKED,
+  isSiteCurrentlyLocked,
   SITE_LOCK_COOKIE,
   verifyUnlockToken,
 } from "@/lib/site-lock";
@@ -32,7 +32,7 @@ function isDataOrApiPath(pathname: string): boolean {
 }
 
 export async function proxy(request: NextRequest) {
-  if (!SITE_LOCKED) return NextResponse.next();
+  if (!isSiteCurrentlyLocked()) return NextResponse.next();
 
   const { pathname } = request.nextUrl;
   if (isPublicPath(pathname)) return NextResponse.next();

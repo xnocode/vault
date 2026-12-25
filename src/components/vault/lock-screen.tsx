@@ -1,7 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Lock, Loader2 } from "lucide-react";
+import { SITE_UNLOCK_AT_MS } from "@/lib/site-lock";
+
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+function getTimeLeft(): TimeLeft | null {
+  const diff = SITE_UNLOCK_AT_MS - Date.now();
+  if (diff <= 0) return null;
+  const totalSec = Math.floor(diff / 1000);
+  return {
+    days: Math.floor(totalSec / 86400),
+    hours: Math.floor((totalSec % 86400) / 3600),
+    minutes: Math.floor((totalSec % 3600) / 60),
+    seconds: totalSec % 60,
+  };
+}
+
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
 
 const APPLE_FONT =
   '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Helvetica Neue", sans-serif';
@@ -123,6 +147,24 @@ export function LockScreen() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const update = () => {
+      const next = getTimeLeft();
+      if (!next) {
+        setTimeLeft(null);
+        window.location.href = "/";
+        return;
+      }
+      setTimeLeft(next);
+    };
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,11 +210,33 @@ export function LockScreen() {
         </h1>
 
         <p className="mt-2.5 max-w-[18.5rem] text-[0.88rem] font-normal leading-[1.58] text-white/70">
-          Updates are underway. The site will reopen to everyone once recent
-          changes are done.
+          Updates are underway. Reopening automatically on January 1, 2027.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-7 w-full">
+        {/* Live Apple-style monochrome countdown clock */}
+        <div
+          aria-live="polite"
+          aria-label="Countdown to automatic unlock"
+          className="mt-6 grid w-full grid-cols-4 gap-2 rounded-2xl border border-white/[0.12] bg-black/30 px-3 py-3 backdrop-blur-xl"
+        >
+          {[
+            { label: "days", value: mounted && timeLeft ? pad(timeLeft.days) : "--" },
+            { label: "hrs", value: mounted && timeLeft ? pad(timeLeft.hours) : "--" },
+            { label: "min", value: mounted && timeLeft ? pad(timeLeft.minutes) : "--" },
+            { label: "sec", value: mounted && timeLeft ? pad(timeLeft.seconds) : "--" },
+          ].map((item) => (
+            <div key={item.label} className="flex flex-col items-center">
+              <span className="text-[1.35rem] font-semibold leading-none tracking-[-0.02em] text-white tabular-nums">
+                {item.value}
+              </span>
+              <span className="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-white/45">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-6 w-full">
           <div className="flex items-center rounded-full border border-white/[0.18] bg-black/35 p-1.5 backdrop-blur-xl transition-all duration-200 focus-within:border-white/[0.42] focus-within:bg-black/45 focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
             <input
               type="password"

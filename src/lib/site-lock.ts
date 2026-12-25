@@ -6,6 +6,22 @@
  */
 export const SITE_LOCKED = true;
 
+/**
+ * Automatic unlock timestamp (Bangladesh Standard Time +06:00).
+ * Once Date.now() reaches this instant, the site opens automatically
+ * for everyone without needing another deploy.
+ */
+export const SITE_UNLOCK_AT = "2027-01-01T00:00:00+06:00";
+export const SITE_UNLOCK_AT_MS = new Date(SITE_UNLOCK_AT).getTime();
+
+export function isSiteCurrentlyLocked(): boolean {
+  if (!SITE_LOCKED) return false;
+  if (Number.isFinite(SITE_UNLOCK_AT_MS) && Date.now() >= SITE_UNLOCK_AT_MS) {
+    return false;
+  }
+  return true;
+}
+
 export const SITE_LOCK_COOKIE = "vault_unlock";
 export const SITE_LOCK_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
