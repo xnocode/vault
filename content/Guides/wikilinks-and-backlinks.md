@@ -4,7 +4,7 @@ author: Ridoy
 visibility: public
 date: 2025-08-17
 tags: [reference, wikilinks]
-updatedAt: 2026-07-23
+updatedAt: 2026-12-25
 ---
 
 Wikilinks are the connective tissue of an Obsidian vault. Instead of pointing at a URL, you point at the *name* of another note, and the system resolves it for you. It sounds small, but it changes how you write: you stop worrying about where things "live" and start linking the way you think.
@@ -41,7 +41,7 @@ Block references (`[[Note#^abc123]]`) point at an individual paragraph, but I us
 
 ## Backlinks
 
-Every link is bidirectional in practice. If note A links to note B, then B's page shows A in its **backlinks** section automatically. You don't author backlinks; they emerge from the graph. This is what turns a collection of files into a conversation — see [[embeds-and-transclusions|Embeds and Transclusions]] for how to pull content *into* a note rather than just linking out.
+Every link is bidirectional in practice. If note A links to note B, then B's page automatically surfaces A inside the **Related notes** section at the bottom (alongside notes sharing the same tags). You don't author backlinks; they emerge from the graph. This is what turns a collection of files into a conversation — see [[embeds-and-transclusions|Embeds and Transclusions]] for how to pull content *into* a note rather than just linking out.
 
 > [!example] Try it
 > This very note is linked from [[index|The Vault]], [[welcome-to-the-vault|Welcome to the Vault]], and [[tags-and-organization|Tags and Organization]].

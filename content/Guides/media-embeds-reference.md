@@ -4,14 +4,14 @@ author: Ridoy
 visibility: public
 date: 2024-09-02
 tags: [reference, media, embeds]
-updatedAt: 2026-07-23
+updatedAt: 2026-12-25
 ---
 
 This note tests all media embed types. Use `![[filename.ext]]` to embed any supported media in your notes.
 
-## Images (curved and modern)
+## Images (minimal + lightbox)
 
-Images are rendered with rounded corners, subtle borders, and depth shadows. On hover they scale up slightly.
+Images are rendered cleanly with subtle rounded corners (`0.25rem`), no borders or drop shadows, and a gentle brightness boost on hover. Clicking any image inside a note opens the full-screen **lightbox** (navigate with `←` / `→`, close with `Esc` or click outside). Note that the homepage portrait is decorative and non-clickable.
 
 ![[vault-illustration.png]]
 

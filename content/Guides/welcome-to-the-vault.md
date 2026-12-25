@@ -4,29 +4,27 @@ author: Ridoy
 visibility: public
 date: 2025-08-16
 tags: [meta, guide]
-updatedAt: 2026-07-23
+updatedAt: 2026-12-25
 ---
 
-Welcome in. If you're wondering how to actually move through this place, here's a short orientation. A knowledge vault rewards wandering more than reading top-to-bottom, so the tools below are really just suggestions for getting delightfully lost.
+Welcome in. If you're wondering how to actually move through this place, here's a short orientation. This site uses a minimal, dark-only **Black Notes** layout designed for distraction-free reading and wandering through linked ideas.
 
-## Search
+## Finding notes
 
-Hit **⌘K** (or **Ctrl+K** on Windows/Linux) anywhere to open the command palette. Type a few letters and you'll see matching notes — titles, aliases, and tags all surface here. It's the fastest way to jump to a thought you half-remember.
+- **Homepage index** — switch between `all`, `featured`, and `recent`, or type in the `$ grep -i` filter box (press `/` anywhere outside an input to focus it).
+- **Command palette** — hit **⌘K** (or **Ctrl+K** on Windows/Linux) anywhere to search titles, aliases, and tags.
+- **Photos** — open `photos` in the header (`/?view=photos`) for a justified gallery of every image across published notes, with year filters and a full-screen lightbox.
 
-## The graph
+## Related notes and backlinks
 
-Every note here is connected to others through [[wikilinks-and-backlinks|Wikilinks and Backlinks]]. The graph view renders those connections as a small constellation of nodes. It's not just decoration — it's a map of how ideas depend on each other. Dense clusters usually mean I've been thinking hard about something.
+Every note here connects to others through [[wikilinks-and-backlinks|Wikilinks and Backlinks]]. At the bottom of each note, the **Related notes** section surfaces incoming backlinks alongside other notes sharing the same tags. See [[index|The Vault]] for how the vault is organized.
 
-## Backlinks
+## Tags
 
-Notes here connect via wikilinks and the interactive graph, turning one-way citations into a connected web of ideas. See [[index|The Vault]] for how it's organized.
-
-## Tags and the explorer
-
-Notes carry tags like `#essay` or `#reference/organization` — browse them in the tag index, or use the file explorer in the sidebar to skim everything at once. [[tags-and-organization|Tags and Organization]] goes deeper on how I nest and use them.
+Notes carry tags like `#essay` or `#reference/organization` — click any tag in the `# tags` cloud on the homepage or inside a note to filter everything carrying that tag. [[tags-and-organization|Tags and Organization]] goes deeper on how I nest and use them.
 
 ## A note on drafts
 
-Not every note is published. Some are still cooking privately. If you can see it, it's meant to be read — though "meant to be read" and "finished" are different things. The full reference for formatting magic lives at [[callouts-reference|Callouts Reference]].
+Not every note is published. Some stay private while they're still cooking. If you can see it, it's meant to be read — though "meant to be read" and "finished" are different things. The full reference for formatting lives at [[callouts-reference|Callouts Reference]].
 
 Go wander.

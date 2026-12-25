@@ -4,7 +4,7 @@ author: Ridoy
 visibility: public
 date: 2025-09-05
 tags: [reference, setup, guide, environment]
-updatedAt: 2026-12-14
+updatedAt: 2026-12-25
 ---
 
 This note explains **exactly** how posting works in **Vault** (`xnocode/vault`). No jargon — just the actual flow.
@@ -115,10 +115,7 @@ This runs `publish`, `export-tasks`, `sync-drafts` (which keeps `visibility: pri
 
 ## How folder & note ordering works
 
-In the left Explorer sidebar:
-
-- **Main folders** (`Essays`, `Guides`, `Manuscripts`, `Python`) sort **A–Z**.
-- **Subfolders** and **files inside folders** sort by their `order` frontmatter number ascending (`1, 2, 3…`), with unnumbered notes sorted A–Z after numbered ones.
+The public site uses a clean year-grouped index on the homepage rather than a persistent file explorer sidebar. Inside the Obsidian vault, `order` frontmatter numbers (`1, 2, 3…`) keep sequential folders and notes tidy, and `bun run renumber` can update ordering automatically.
 
 ```yaml
 ---
@@ -133,9 +130,11 @@ order: 3
 
 Our Obsidian template (`content/Attachments/Templates/Template.md`) automatically checks the current folder and suggests the next `order` number when a folder uses numbered notes.
 
-## How Links to this page works
+## How Related notes, Photos, and dates work
 
-- **Links to this page** (backlinks) automatically appear at the bottom of any note that other public notes link to via `[[filename|Title]]`.
+- **Related notes** automatically appear at the bottom of each note, combining incoming backlinks (other public notes linking via `[[filename|Title]]`) with notes that share the same tags.
+- **Photos** (`/?view=photos`) automatically discovers images embedded in published notes and displays them in a justified year-grouped gallery with a full-screen lightbox.
+- **Dates** — note pages display only the publish date in the header (no `updated` date line).
 
 ## Common mistakes
 

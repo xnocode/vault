@@ -4,7 +4,7 @@ author: Ridoy
 visibility: public
 date: 2025-08-01
 tags: [vault, meta]
-updatedAt: 2026-12-15
+updatedAt: 2026-12-25
 ---
 
 # The Vault
@@ -18,7 +18,7 @@ I used to write exclusively in chronological streams — a blog where each post 
 
 ## How it's organized
 
-Notes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.
+Notes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them using the homepage filter tabs (`all`, `featured`, `recent`), the `$ grep -i` filter, the **⌘K** command palette, `# tags`, the `photos` gallery, and the **Related notes** list at the bottom of each page.
 
 If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.
 

@@ -4,7 +4,7 @@ author: Ridoy
 visibility: public
 date: 2025-09-04
 tags: [reference, setup, deployment, guide]
-updatedAt: 2026-12-14
+updatedAt: 2026-12-25
 ---
 
 This guide shows how **Vault** (`xnocode/vault`) is set up locally, how notes are published from `content/`, and how the site deploys to **Vercel** at `https://xnocode.vercel.app`.
@@ -120,12 +120,13 @@ Configure these in **Vercel Dashboard → `vault` → Settings → Environment V
 | `bun run publish` | Compile `visibility: public` notes to static JSON (`src/data/` + `public/notes/`) |
 | `bun run publish:watch` | Auto re-publish on file save |
 | `bun run deploy` | Publish, sync, commit, and push to `origin/main` |
+| `bun run renumber` | Renumber `order` frontmatter fields inside folders |
 | `bun run db:push` | Sync Prisma schema to PostgreSQL |
 | `bun run hermes:sync` | Refresh `~/.hermes/skills/vault-codebase-reference/references/file-index.md` |
 
-## Part 4: Obsidian Plugins & Features
+## Part 4: Site Design & Obsidian Features
 
-This site renders output from:
+The public site is dark-only (`#000000` canvas, monochrome zinc palette, Atkinson Hyperlegible Mono + JetBrains Mono) with no extra top/side navigation bars on mobile or desktop. It renders output from:
 
 | Feature / Plugin | Syntax | What it renders |
 |------------------|--------|-----------------|

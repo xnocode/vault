@@ -4,7 +4,7 @@ author: Ridoy
 visibility: public
 date: 2025-08-15
 tags: [meta, about]
-updatedAt: 2026-07-23
+updatedAt: 2026-12-25
 ---
 This vault is maintained by a quiet generalist who has spent too many years reading about how other people think and not enough years thinking for themselves. I'm a software person by trade and a lapsed philosopher by training, writing down ideas as I learn.
 
@@ -16,6 +16,6 @@ Essays on [[on-thinking|thinking]] and [[on-writing|writing]], reference notes o
 
 ## How to reach me
 
-There's a contact link in the footer. I read everything, reply to most of it eventually, and am always glad to hear from someone who wandered in. If a note changed your mind, or you think it should change mine, please write.
+You can find me on GitHub via the `github` link in the header. I read everything, reply to most of it eventually, and am always glad to hear from someone who wandered in. If a note changed your mind, or you think it should change mine, please write.
 
 If you're new and wondering where to start, [[welcome-to-the-vault|Welcome to the Vault]] is the front door.
