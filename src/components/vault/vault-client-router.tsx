@@ -13,6 +13,8 @@ import { NoteView } from "@/components/vault/note-view";
 import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
 import { GardenHome } from "@/components/vault/vault-home";
 import { PhotosView } from "@/components/vault/photos-view";
+import { GraphViewWrapper } from "@/components/vault/graph-view-wrapper";
+import { GardenLink } from "@/components/vault/vault-link";
 import {
   SearchView,
 } from "@/components/vault/views";
@@ -56,6 +58,7 @@ export function GardenClientRouter({ data }: Props) {
   // Resolve active note slug or special routes from clean paths (/photos, /tags, /tag/<name>) or legacy query params
   const cleanPath = pathname?.replace(/\/+$/, "") ?? "";
   const isPhotosPath = cleanPath.toLowerCase() === "/photos";
+  const isGraphPath = cleanPath.toLowerCase() === "/graph";
   const isTagsPath = cleanPath.toLowerCase() === "/tags";
   const tagFromPath = useMemo(() => {
     const m = cleanPath.match(/^\/tag\/(.+)$/i);
@@ -68,7 +71,7 @@ export function GardenClientRouter({ data }: Props) {
   }, [cleanPath]);
   const activeTag = tag ?? tagFromPath;
   const p = useMemo(() => {
-    if (isPhotosPath || isTagsPath || tagFromPath) return undefined;
+    if (isPhotosPath || isGraphPath || isTagsPath || tagFromPath) return undefined;
     if (querySlug) return querySlug;
     if (!pathname || pathname === "/") return undefined;
     const raw = decodeURIComponent(pathname.replace(/^\/+|\/+$/g, ""));
@@ -79,7 +82,7 @@ export function GardenClientRouter({ data }: Props) {
         n.slug.toLowerCase() === lower
     );
     return matched?.slug ?? raw.split("/").pop() ?? undefined;
-  }, [querySlug, pathname, data.notes, isPhotosPath, isTagsPath, tagFromPath]);
+  }, [querySlug, pathname, data.notes, isPhotosPath, isGraphPath, isTagsPath, tagFromPath]);
 
   // The #garden-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.
@@ -135,6 +138,7 @@ export function GardenClientRouter({ data }: Props) {
   let content: React.ReactNode;
 
   const isPhotosView = view === "photos" || isPhotosPath;
+  const isGraphView = view === "graph" || isGraphPath;
 
   if (p) {
     const note = data.noteDetails?.[p];
@@ -149,6 +153,56 @@ export function GardenClientRouter({ data }: Props) {
     content = <PhotosView notes={data.notes} />;
     showExplorer = false;
     mainWidthClass = "max-w-[96rem]";
+  } else if (isGraphView) {
+    content = (
+      <div className="garden-fade-in section-page">
+        <header className="bn-home-head">
+          <div className="bn-home-top">
+            <GardenLink href="/" className="bn-site-title">
+              xnocode
+              <span className="bn-cursor" aria-hidden="true">
+                ~
+              </span>
+            </GardenLink>
+            <span className="bn-current-path">~/graph</span>
+          </div>
+          <nav className="bn-home-nav" aria-label="Site">
+            <GardenLink href="/">notes</GardenLink>
+            <GardenLink href="/?view=photos">photos</GardenLink>
+            <a
+              href="https://github.com/xnocode"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github
+            </a>
+          </nav>
+        </header>
+
+        <div className="bn-section-header">
+          <h1>graph</h1>
+          <span className="bn-section-path">~/graph</span>
+        </div>
+        <p className="section-description">
+          {data.graph.nodes.length} notes · {data.graph.edges.length} links.
+          Drag, scroll to zoom, click any node to open it.
+        </p>
+
+        <div className="overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg-1)]">
+          <GraphViewWrapper
+            nodes={data.graph.nodes}
+            edges={data.graph.edges}
+            height={640}
+          />
+        </div>
+
+        <footer className="mt-16 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
+          © 2026 xnocode
+        </footer>
+      </div>
+    );
+    showExplorer = false;
+    mainWidthClass = "max-w-[72rem]";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
     showExplorer = false;

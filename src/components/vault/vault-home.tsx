@@ -203,7 +203,12 @@ export function GardenHome({ data }: { data: HomeData }) {
               </li>
               <li>
                 <span className="bn-now-label">graph</span>
-                {stats.totalLinks.toLocaleString()} links · {stats.totalTags} tags
+                <GardenLink
+                  href="/?view=graph"
+                  className="text-[var(--fg)] underline decoration-[var(--fg-ghost)] underline-offset-4 transition-colors hover:text-[var(--fg-strong)] hover:decoration-[var(--fg-mid)]"
+                >
+                  {stats.totalLinks.toLocaleString()} links · {stats.totalTags} tags
+                </GardenLink>
               </li>
               {views > 0 && (
                 <li>
