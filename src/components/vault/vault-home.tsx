@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GardenLink } from "./vault-link";
+import { GraphViewWrapper } from "./graph-view-wrapper";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 
@@ -58,12 +59,36 @@ function getYear(iso: string | null): string {
 
 /** Black Notes inspired homepage: monochrome, blinking cursor, two-column editorial index. */
 export function GardenHome({ data }: { data: HomeData }) {
-  const { allNotes, recent, featured, tags, stats } = data;
+  const { allNotes, recent, featured, tags, graph, stats } = data;
   const [views, setViews] = useState<number>(stats.totalVisitors);
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [query, setQuery] = useState("");
   const [visibleLimit, setVisibleLimit] = useState(20);
+  const [graphOpen, setGraphOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const graphDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dlg = graphDialogRef.current;
+    if (!dlg) return;
+    if (graphOpen) {
+      if (!dlg.open) dlg.showModal();
+    } else if (dlg.open) {
+      dlg.close();
+    }
+  }, [graphOpen]);
+
+  useEffect(() => {
+    if (!graphOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setGraphOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [graphOpen]);
 
   useEffect(() => {
     let active = true;
@@ -179,9 +204,10 @@ export function GardenHome({ data }: { data: HomeData }) {
           <div className="flex items-start gap-4 mb-3">
             <img
               src="/portrait.jpg"
-              alt="A sphere of dots, lit from the upper left."
-              draggable={false}
-              className="pointer-events-none select-none h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover lg:hidden"
+              alt="Knowledge graph preview — click to open."
+              title="Open knowledge graph"
+              onClick={() => setGraphOpen(true)}
+              className="h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover cursor-pointer transition-opacity hover:opacity-85 lg:hidden"
             />
             <p className="bn-bio !mb-0">
               Death takes the traveler, never the road. So I keep my journeys,
@@ -203,12 +229,7 @@ export function GardenHome({ data }: { data: HomeData }) {
               </li>
               <li>
                 <span className="bn-now-label">graph</span>
-                <GardenLink
-                  href="/?view=graph"
-                  className="text-[var(--fg)] underline decoration-[var(--fg-ghost)] underline-offset-4 transition-colors hover:text-[var(--fg-strong)] hover:decoration-[var(--fg-mid)]"
-                >
-                  {stats.totalLinks.toLocaleString()} links · {stats.totalTags} tags
-                </GardenLink>
+                {stats.totalLinks.toLocaleString()} links · {stats.totalTags} tags
               </li>
               {views > 0 && (
                 <li>
@@ -329,13 +350,14 @@ export function GardenHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (portrait) ---------- */}
+        {/* ---------- Side column (portrait → click to open interactive graph) ---------- */}
         <aside className="bn-side-col hidden lg:block">
           <img
             src="/portrait.jpg"
-            alt="A sphere of dots, lit from the upper left."
-            draggable={false}
-            className="pointer-events-none select-none h-auto w-full rounded-[0.25rem]"
+            alt="Knowledge graph preview — click to open."
+            title="Open knowledge graph"
+            onClick={() => setGraphOpen(true)}
+            className="h-auto w-full rounded-[0.25rem] cursor-pointer transition-opacity hover:opacity-85"
           />
         </aside>
       </div>
@@ -344,6 +366,48 @@ export function GardenHome({ data }: { data: HomeData }) {
       <footer className="mt-16 border-t border-[var(--line)] pt-5 font-mono text-[0.8rem] text-[var(--fg-dim)]">
         © 2026 xnocode
       </footer>
+
+      {/* ---------- Interactive Graph Modal ---------- */}
+      <dialog
+        ref={graphDialogRef}
+        aria-label="Knowledge graph"
+        onClick={(e) => {
+          if (e.target === graphDialogRef.current) setGraphOpen(false);
+        }}
+        onCancel={(e) => {
+          e.preventDefault();
+          setGraphOpen(false);
+        }}
+        className="m-auto w-[min(94vw,68rem)] max-w-none overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg)] p-0 text-[var(--fg)] backdrop:bg-black/85"
+      >
+        {graphOpen && (
+          <div className="flex flex-col">
+            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-1)] px-4 py-2.5 font-mono text-[0.8rem]">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-bold text-[var(--fg-strong)]">graph</span>
+                <span className="truncate text-[var(--fg-dim)]">
+                  {graph.nodes.length} notes · {graph.edges.length} links
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGraphOpen(false)}
+                aria-label="Close graph"
+                className="inline-flex h-7 w-7 items-center justify-center rounded border border-[var(--line)] text-[var(--fg-mid)] transition-colors hover:border-[var(--fg-mid)] hover:text-[var(--fg-strong)] cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+            <div className="bg-[var(--bg)]">
+              <GraphViewWrapper
+                nodes={graph.nodes}
+                edges={graph.edges}
+                height={560}
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }
