@@ -200,11 +200,19 @@ export function GardenHome({ data }: { data: HomeData }) {
       {/* ---------- Two-column editorial layout (exact black-notes.html#/) ---------- */}
       <div className="bn-homepage">
         <div className="bn-main-col">
-          {/* Bio at top of main column */}
-          <p className="bn-bio">
-            A black page for notes, essays and ideas — written in Obsidian,
-            compiled to static JSON, and published with a single command.
-          </p>
+          {/* Bio at top of main column (with compact portrait beside it on mobile) */}
+          <div className="flex items-start gap-4 mb-3">
+            <img
+              src="/portrait.jpg"
+              alt="A sphere of dots, lit from the upper left."
+              onClick={() => setPortraitOpen(true)}
+              className="zoomable h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover cursor-zoom-in transition-opacity hover:opacity-90 lg:hidden"
+            />
+            <p className="bn-bio !mb-0">
+              A black page for notes, essays and ideas — written in Obsidian,
+              compiled to static JSON, and published with a single command.
+            </p>
+          </div>
 
           {/* # now / ~/now */}
           <div className="mb-8 mt-6">
@@ -346,7 +354,7 @@ export function GardenHome({ data }: { data: HomeData }) {
             src="/portrait.jpg"
             alt="A sphere of dots, lit from the upper left."
             onClick={() => setPortraitOpen(true)}
-            className="zoomable mb-6 h-auto w-full rounded-[0.25rem] cursor-zoom-in transition-opacity hover:opacity-90"
+            className="zoomable hidden lg:block mb-6 h-auto w-full rounded-[0.25rem] cursor-zoom-in transition-opacity hover:opacity-90"
           />
 
           {topTags.length > 0 && (

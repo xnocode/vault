@@ -210,7 +210,7 @@ export function GardenClientRouter({ data }: Props) {
           </aside>
         )}
         <main className="min-w-0 flex-1">
-          <div className={`mx-auto ${mainWidthClass} px-6 py-9 sm:px-12 lg:py-12`}>
+          <div className={`mx-auto ${mainWidthClass} px-4 py-6 sm:px-6 lg:py-12`}>
             {content}
           </div>
         </main>

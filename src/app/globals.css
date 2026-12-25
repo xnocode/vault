@@ -212,16 +212,6 @@
     background-clip: padding-box;
   }
 
-  .light ::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.15);
-    background-clip: padding-box;
-  }
-
-  .light ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.25);
-    background-clip: padding-box;
-  }
-
   ::selection {
     background: var(--fg-mid);
     color: #000000;
@@ -363,12 +353,6 @@
   color: var(--fg-dim);
   border-bottom: 1px dashed var(--fg-faint);
   cursor: default;
-}
-
-.garden-prose a.external-link::after {
-  content: " ↗";
-  font-size: 0.78em;
-  opacity: 0.65;
 }
 
 /* Links to this page (matching docs.obsidian.md) */
@@ -582,12 +566,8 @@
   content: none;
 }
 
-html:not(.light) .garden-prose pre.shiki span {
+.garden-prose pre.shiki span {
   color: var(--shiki-dark);
-}
-
-html.light .garden-prose pre.shiki span {
-  color: var(--shiki-light);
 }
 
 .garden-prose pre .copy-btn {
@@ -695,11 +675,6 @@ html.light .garden-prose pre.shiki span {
   padding: 0.5rem;
   box-shadow: var(--shadow-sm);
   filter: invert(1) hue-rotate(180deg);
-}
-
-.light .garden-prose img.ink-embed {
-  filter: none;
-  background: #fff;
 }
 
 .garden-prose .ink-placeholder {
@@ -1618,35 +1593,16 @@ select option {
 }
 
 /* Obsidian dark-theme parity: prevent dark strokes or text from disappearing against dark backgrounds */
-:root:not(.light) .mermaid svg [stroke="#000"],
-:root:not(.light) .mermaid svg [stroke="#000000"],
-:root:not(.light) .mermaid svg [stroke="black"],
-.dark .mermaid svg [stroke="#000"],
-.dark .mermaid svg [stroke="#000000"],
-.dark .mermaid svg [stroke="black"] {
+.mermaid svg [stroke="#000"],
+.mermaid svg [stroke="#000000"],
+.mermaid svg [stroke="black"] {
   stroke: var(--foreground, #dcdce0) !important;
 }
 
-:root:not(.light) .mermaid svg [fill="#000"]:not(text),
-:root:not(.light) .mermaid svg [fill="#000000"]:not(text),
-:root:not(.light) .mermaid svg [fill="black"]:not(text),
-.dark .mermaid svg [fill="#000"]:not(text),
-.dark .mermaid svg [fill="#000000"]:not(text),
-.dark .mermaid svg [fill="black"]:not(text) {
+.mermaid svg [fill="#000"]:not(text),
+.mermaid svg [fill="#000000"]:not(text),
+.mermaid svg [fill="black"]:not(text) {
   fill: var(--surface-2, #161619) !important;
-}
-
-/* External link ↗ indicator (Quartz-style) */
-.garden-prose a[href^="http"]:not(.url-preview-card):not(.pdf-embed-open):not(.pdf-float-open)::after {
-  content: " ↗";
-  font-size: 0.72em;
-  opacity: 0.55;
-  vertical-align: 0.1em;
-  transition: opacity 0.15s ease;
-}
-
-.garden-prose a[href^="http"]:not(.url-preview-card):not(.pdf-embed-open):not(.pdf-float-open):hover::after {
-  opacity: 1;
 }
 
 /* Poetry block */
@@ -1787,13 +1743,21 @@ select option {
   line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--fg-strong);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bn-current-path {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--fg-dim);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  text-align: right;
 }
 
 .bn-home-nav {
@@ -1801,6 +1765,12 @@ select option {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-top: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .bn-home-nav {
+    gap: 0.5rem 0.75rem;
+  }
 }
 
 .bn-home-nav button,
@@ -1834,7 +1804,7 @@ select option {
   gap: 2.5rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .bn-homepage {
     flex-direction: row;
     gap: 2.5rem;
@@ -1949,18 +1919,21 @@ select option {
 /* Prompt filter box */
 .bn-index-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem 0.65rem;
   margin: 1.25rem 0 0;
 }
 
 .bn-index-tools .bn-prompt {
   font-family: var(--font-mono);
   color: var(--fg-faint);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .bn-index-tools input {
-  flex: 1 1 auto;
+  flex: 1 1 8rem;
   min-width: 0;
   max-width: 24rem;
   font-size: 0.9rem;
