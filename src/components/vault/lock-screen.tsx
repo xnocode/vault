@@ -207,8 +207,9 @@ export function LockScreen() {
           xnocode
         </h1>
 
-        <p className="mt-2.5 max-w-[18.5rem] text-[0.88rem] font-normal leading-[1.58] text-white/70">
-          Updates are underway. The site will reopen soon.
+        <p className="mt-2.5 max-w-[19.5rem] text-[0.86rem] font-normal leading-[1.62] text-white/70">
+          Updates are underway behind the scenes. New writing, refinements, and
+          quieter corners are being shaped right now. The site will reopen soon.
         </p>
 
         {/* Live Apple-style monochrome countdown clock (hours · min · sec) */}
