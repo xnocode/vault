@@ -198,25 +198,39 @@ export function LockScreen() {
       <FrostedSiteBackground />
 
       {/* Centered Apple Liquid Glass Card */}
-      <main className="relative z-10 flex w-full max-w-[23.5rem] flex-col items-center rounded-[2rem] border border-white/[0.14] bg-white/[0.06] px-7 py-10 text-center shadow-[0_32px_90px_-18px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.22)] backdrop-blur-2xl sm:px-9 sm:py-11">
-        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]">
-          <Lock className="h-[18px] w-[18px] text-white/90" strokeWidth={1.75} />
+      <main
+        style={{
+          background:
+            "linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 36%, rgba(255,255,255,0.015) 68%, rgba(255,255,255,0.07) 100%)",
+          boxShadow:
+            "0 36px 90px -18px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.36), inset 1px 0 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(255,255,255,0.09)",
+        }}
+        className="relative z-10 flex w-full max-w-[23.5rem] flex-col items-center overflow-hidden rounded-[2rem] border border-white/[0.18] px-7 py-10 text-center backdrop-blur-xl backdrop-saturate-150 sm:px-9 sm:py-11"
+      >
+        {/* Subtle top-left glass specular glare */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -left-16 h-48 w-64 rounded-full bg-white/[0.12] blur-3xl"
+        />
+
+        <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.24] bg-white/[0.1] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_16px_rgba(0,0,0,0.3)]">
+          <Lock className="h-[18px] w-[18px] text-white/95" strokeWidth={1.75} />
         </div>
 
-        <h1 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-white">
+        <h1 className="relative text-[1.75rem] font-semibold tracking-[-0.03em] text-white">
           xnocode
         </h1>
 
-        <p className="mt-2.5 max-w-[19.5rem] text-[0.86rem] font-normal leading-[1.62] text-white/70">
+        <p className="relative mt-2.5 max-w-[19.5rem] text-[0.86rem] font-normal leading-[1.62] text-white/75">
           Closed for now while updates are being finished. You can enter early
           if you have the password, or return when the clock hits zero.
         </p>
 
-        {/* Live Apple-style monochrome countdown clock (hours · min · sec) */}
+        {/* Live Apple-style glassy countdown clock (hours · min · sec) */}
         <div
           aria-live="polite"
           aria-label="Countdown to automatic unlock"
-          className="mt-6 grid w-full grid-cols-3 gap-2 rounded-2xl border border-white/[0.12] bg-black/30 px-4 py-3.5 backdrop-blur-xl"
+          className="relative mt-6 grid w-full grid-cols-3 gap-2 rounded-2xl border border-white/[0.16] bg-white/[0.045] px-4 py-3.5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(255,255,255,0.05)]"
         >
           {[
             { label: "hrs", value: mounted && timeLeft ? pad(timeLeft.hours) : "--" },
@@ -227,15 +241,15 @@ export function LockScreen() {
               <span className="text-[1.35rem] font-semibold leading-none tracking-[-0.02em] text-white tabular-nums">
                 {item.value}
               </span>
-              <span className="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-white/45">
+              <span className="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-white/50">
                 {item.label}
               </span>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 w-full">
-          <div className="flex items-center rounded-full border border-white/[0.18] bg-black/35 p-1.5 backdrop-blur-xl transition-all duration-200 focus-within:border-white/[0.42] focus-within:bg-black/45 focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
+        <form onSubmit={handleSubmit} className="relative mt-6 w-full">
+          <div className="flex items-center rounded-full border border-white/[0.2] bg-white/[0.06] p-1.5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.24)] transition-all duration-200 focus-within:border-white/[0.45] focus-within:bg-white/[0.1] focus-within:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_4px_rgba(255,255,255,0.08)]">
             <input
               type="password"
               value={password}
