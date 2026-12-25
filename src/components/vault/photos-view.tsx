@@ -35,6 +35,10 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
   const [dims, setDims] = useState<Record<string, { w: number; h: number }>>({});
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -163,6 +167,43 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
       if (dlg.open) dlg.close();
     }
   }, [activeIdx]);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    setIsDragging(true);
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    const dy = e.touches[0].clientY - touchStartY.current;
+    // Only drag horizontally when the gesture is clearly horizontal
+    if (Math.abs(dx) > Math.abs(dy)) {
+      setDragX(dx);
+    }
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartX.current === null || touchStartY.current === null) {
+        setIsDragging(false);
+        setDragX(0);
+        return;
+      }
+      const dx = e.changedTouches[0].clientX - touchStartX.current;
+      const dy = e.changedTouches[0].clientY - touchStartY.current;
+      touchStartX.current = null;
+      touchStartY.current = null;
+      setIsDragging(false);
+      setDragX(0);
+      if (visiblePhotos.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        step(dx < 0 ? 1 : -1);
+      }
+    },
+    [step, visiblePhotos.length]
+  );
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -310,6 +351,16 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
         ref={dialogRef}
         className={`lightbox ${activePhoto ? "has-caption" : ""}`}
         aria-label="Image viewer"
+        style={{ touchAction: "pan-y" }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStartX.current = null;
+          touchStartY.current = null;
+          setIsDragging(false);
+          setDragX(0);
+        }}
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
         }}
@@ -320,7 +371,16 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
       >
         {activePhoto && (
           <>
-            <img src={activePhoto.src} alt={activePhoto.alt} />
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              draggable={false}
+              style={{
+                transform: dragX ? `translateX(${dragX}px)` : undefined,
+                opacity: dragX ? Math.max(0.45, 1 - Math.abs(dragX) / 420) : 1,
+                transition: isDragging ? "none" : "transform 0.2s ease, opacity 0.2s ease",
+              }}
+            />
             <button
               type="button"
               className="lightbox-close"
