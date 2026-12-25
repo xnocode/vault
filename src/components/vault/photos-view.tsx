@@ -352,7 +352,7 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
                 href={pathToNoteHref(activePhoto.notePath)}
                 onClick={() => close()}
               >
-                [[{activePhoto.noteTitle}]]
+                from {activePhoto.noteTitle}
               </GardenLink>
               <span className="lightbox-exif">
                 {activeDim ? `${activeDim.w} × ${activeDim.h}` : ""}
