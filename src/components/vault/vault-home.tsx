@@ -290,28 +290,24 @@ export function GardenHome({ data }: { data: HomeData }) {
                 <section key={year} className="bn-year">
                   <h2>{year}</h2>
                   <ul>
-                    {notes.map((n) => {
-                      const primaryTag = n.tags[0];
-                      return (
-                        <li key={n.slug}>
-                          <time
-                            dateTime={
-                              n.publishDate || n.createdAt || n.updatedAt || undefined
-                            }
-                          >
-                            {formatShortDate(
-                              n.publishDate || n.createdAt || n.updatedAt
-                            )}
-                          </time>
-                          <div className="min-w-0">
-                            <GardenLink href={pathToNoteHref(n.path)}>
-                              {n.title}
-                            </GardenLink>
-                            {primaryTag ? <small>#{primaryTag}</small> : null}
-                          </div>
-                        </li>
-                      );
-                    })}
+                    {notes.map((n) => (
+                      <li key={n.slug}>
+                        <time
+                          dateTime={
+                            n.publishDate || n.createdAt || n.updatedAt || undefined
+                          }
+                        >
+                          {formatShortDate(
+                            n.publishDate || n.createdAt || n.updatedAt
+                          )}
+                        </time>
+                        <div className="min-w-0">
+                          <GardenLink href={pathToNoteHref(n.path)}>
+                            {n.title}
+                          </GardenLink>
+                        </div>
+                      </li>
+                    ))}
                   </ul>
                 </section>
               ))}
