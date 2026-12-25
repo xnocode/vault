@@ -2,6 +2,7 @@
 title: "Wikilinks and Backlinks"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-17
 tags: [reference, wikilinks]
 updatedAt: 2026-12-25

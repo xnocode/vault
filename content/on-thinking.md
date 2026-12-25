@@ -2,6 +2,7 @@
 title: "On Thinking"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-26
 tags: [essay, thinking]
 updatedAt: 2026-07-23

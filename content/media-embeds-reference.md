@@ -2,6 +2,7 @@
 title: "Media Embeds Reference"
 author: Ridoy
 visibility: public
+type: note
 date: 2024-09-02
 tags: [reference, media, embeds]
 updatedAt: 2026-12-25

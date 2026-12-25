@@ -4,6 +4,7 @@ tags:
 date: 2026-04-18
 author: Ridoy
 visibility: public
+type: post
 title: Things Want to Experience
 updatedAt: 2026-07-22
 ---

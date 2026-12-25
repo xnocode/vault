@@ -2,6 +2,7 @@
 title: Python elif Statements
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-17
 tags:
   - aiml

@@ -2,6 +2,7 @@
 title: "How Posting Actually Works"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-09-05
 tags: [reference, setup, guide, environment]
 updatedAt: 2026-12-25

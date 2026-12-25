@@ -2,6 +2,7 @@
 title: Python Break
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-18
 tags:
   - aiml

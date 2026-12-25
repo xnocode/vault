@@ -2,6 +2,7 @@
 title: "The Map Is Not the Territory"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-18
 tags: [essay, thinking, epistemology]
 updatedAt: 2026-07-23

@@ -2,6 +2,7 @@
 title: Python Logical Operators
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-16
 tags:
   - aiml

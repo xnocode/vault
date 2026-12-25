@@ -6,6 +6,7 @@ tags:
   - python
 author: Ridoy
 visibility: public
+type: note
 updatedAt: 2026-07-22
 ---
 

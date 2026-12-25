@@ -2,6 +2,7 @@
 title: "Links Are Thoughts"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-05
 tags: [essay, thinking, wikilinks, knowledge]
 updatedAt: 2026-07-23

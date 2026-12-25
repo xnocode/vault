@@ -2,6 +2,7 @@
 title: Python Indentation
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-16
 tags:
   - python

@@ -2,6 +2,7 @@
 title: "On Writing"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-27
 tags: [essay, writing]
 updatedAt: 2026-07-23

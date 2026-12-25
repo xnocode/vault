@@ -2,6 +2,7 @@
 title: "Embeds and Transclusions"
 author: Ridoy
 visibility: public
+type: note
 date: 2024-08-25
 tags: [reference, embeds]
 updatedAt: 2026-07-23

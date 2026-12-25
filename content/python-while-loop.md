@@ -2,6 +2,7 @@
 title: Python While Loop
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-18
 tags:
   - aiml

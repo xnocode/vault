@@ -2,6 +2,7 @@
 title: "Tags and Organization"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-24
 tags: [reference, organization]
 updatedAt: 2026-07-23

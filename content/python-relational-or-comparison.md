@@ -2,6 +2,7 @@
 title: Python Relational Or Comparison
 author: Ridoy
 visibility: public
+type: note
 date: 2026-07-16
 tags:
   - aiml

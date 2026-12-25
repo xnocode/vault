@@ -2,6 +2,7 @@
 title: Death
 author: Ridoy
 visibility: public
+type: post
 date: 2026-07-09
 tags:
   - death

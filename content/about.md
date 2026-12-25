@@ -1,9 +1,11 @@
 ---
-title: "About"
+title: About
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-15
-tags: [meta, about]
+tags:
+  - about
 updatedAt: 2026-12-25
 ---
 This vault is maintained by a quiet generalist who has spent too many years reading about how other people think and not enough years thinking for themselves. I'm a software person by trade and a lapsed philosopher by training, writing down ideas as I learn.

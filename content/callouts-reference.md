@@ -2,6 +2,7 @@
 title: "Callouts Reference"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-18
 tags: [reference, callouts]
 updatedAt: 2026-07-23

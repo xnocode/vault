@@ -1,6 +1,7 @@
 ---
 title: "Drawing With Pure Math"
 visibility: public
+type: post
 author: Ridoy
 date: 2025-12-18
 tags: [essay, generative, art, python]

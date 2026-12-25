@@ -127,11 +127,13 @@ export function GardenHome({ data }: { data: HomeData }) {
 
   const sourceList = useMemo(() => {
     const list = allNotes && allNotes.length > 0 ? allNotes : recent;
-    const isPost = (n: NoteSummary) =>
-      n.tags.some((t) => {
+    const isPost = (n: NoteSummary) => {
+      if (n.type) return n.type.toLowerCase() === "post";
+      return n.tags.some((t) => {
         const lower = t.toLowerCase();
         return lower === "essay" || lower === "post" || lower === "posts";
       });
+    };
     if (filterMode === "posts") {
       return list.filter(isPost);
     }

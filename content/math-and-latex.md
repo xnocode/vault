@@ -2,6 +2,7 @@
 title: "Math and LaTeX"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-19
 tags: [reference, math]
 updatedAt: 2026-07-23

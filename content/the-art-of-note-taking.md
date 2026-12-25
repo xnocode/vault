@@ -2,6 +2,7 @@
 title: "The Art of Note Taking"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-23
 tags: [essay, thinking, notes]
 updatedAt: 2026-07-23

@@ -6,6 +6,7 @@ tags:
   - aiml
 author: Ridoy
 visibility: public
+type: note
 updatedAt: 2026-07-23
 ---
 Variables are like containers where we can store data.

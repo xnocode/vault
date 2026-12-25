@@ -2,6 +2,7 @@
 title: "Zettelkasten Method"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-21
 tags: [essay, knowledge, zettelkasten]
 updatedAt: 2026-07-23

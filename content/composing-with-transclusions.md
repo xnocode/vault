@@ -2,6 +2,7 @@
 title: "Composing with Transclusions"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-03
 tags: [reference, embeds, composition, vault]
 updatedAt: 2026-07-23

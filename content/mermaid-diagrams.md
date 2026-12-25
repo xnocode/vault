@@ -2,6 +2,7 @@
 title: "Mermaid Diagrams"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-08-20
 tags: [reference, diagrams]
 updatedAt: 2026-07-23

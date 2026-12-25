@@ -2,6 +2,7 @@
 title: "Building a Second Brain"
 author: Ridoy
 visibility: public
+type: post
 date: 2025-08-22
 tags: [essay, knowledge, productivity]
 updatedAt: 2026-07-23

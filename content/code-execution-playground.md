@@ -2,6 +2,7 @@
 title: "Code Execution Playground"
 author: Ridoy
 visibility: public
+type: note
 date: 2025-09-01
 tags: [reference, code, playground]
 updatedAt: 2026-07-23
