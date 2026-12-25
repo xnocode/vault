@@ -323,89 +323,14 @@ export function GardenHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (unified mini Linux terminal with portrait inside on desktop) ---------- */}
-        <aside className="bn-side-col hidden lg:block lg:sticky lg:top-10 lg:self-start">
-          <div className="overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg-1)] font-mono text-[0.73rem] leading-[1.55]">
-            {/* Window title bar */}
-            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-2)]/60 px-3 py-1.5">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
-                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
-                <span className="h-2 w-2 rounded-full bg-[var(--fg-ghost)]" />
-              </div>
-              <span className="text-[0.68rem] text-[var(--fg-dim)]">
-                xnocode@vault:~
-              </span>
-            </div>
-
-            {/* Terminal body */}
-            <div className="p-3.5 text-[var(--fg-mid)]">
-              <div className="mb-3 text-[var(--fg-dim)]">
-                <span className="text-[var(--fg-strong)]">$</span> fastfetch
-              </div>
-
-              {/* Portrait rendered inside the terminal window */}
-              <div className="mb-3 overflow-hidden rounded border border-[var(--line)]/70 bg-black p-2">
-                <img
-                  src="/portrait.jpg"
-                  alt="A sphere of dots, lit from the upper left."
-                  draggable={false}
-                  className="pointer-events-none select-none mx-auto block h-auto w-full rounded-[0.25rem]"
-                />
-              </div>
-
-              {/* System info readout */}
-              <dl className="space-y-1 text-[0.72rem]">
-                <div className="flex justify-between gap-2 border-b border-[var(--line)]/60 pb-1 text-[var(--fg-strong)]">
-                  <dt className="truncate">xnocode@vault</dt>
-                  <dd className="text-[var(--fg-dim)]">online</dd>
-                </div>
-                <div className="flex justify-between gap-2 pt-0.5">
-                  <dt className="text-[var(--fg-dim)]">notes</dt>
-                  <dd className="text-[var(--fg)]">{stats.totalNotes}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-[var(--fg-dim)]">words</dt>
-                  <dd className="text-[var(--fg)]">
-                    {stats.totalWords.toLocaleString()}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-[var(--fg-dim)]">links</dt>
-                  <dd className="text-[var(--fg)]">
-                    {stats.totalLinks.toLocaleString()}
-                  </dd>
-                </div>
-                {updated && (
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[var(--fg-dim)]">sync</dt>
-                    <dd className="truncate text-[var(--fg)]">{updated}</dd>
-                  </div>
-                )}
-                <div className="flex justify-between gap-2">
-                  <dt className="text-[var(--fg-dim)]">theme</dt>
-                  <dd className="text-[var(--fg)]">black-notes</dd>
-                </div>
-              </dl>
-
-              {/* Palette swatches */}
-              <div className="mt-3 flex items-center gap-1" aria-hidden="true">
-                <span className="h-2 flex-1 bg-[#fafafa]" />
-                <span className="h-2 flex-1 bg-[#d4d4d8]" />
-                <span className="h-2 flex-1 bg-[#a1a1aa]" />
-                <span className="h-2 flex-1 bg-[#71717a]" />
-                <span className="h-2 flex-1 bg-[#52525b]" />
-                <span className="h-2 flex-1 bg-[#262626]" />
-              </div>
-
-              {/* Prompt with blinking block cursor */}
-              <div className="mt-3 border-t border-[var(--line)] pt-2 text-[0.7rem] text-[var(--fg-dim)]">
-                <span className="text-[var(--fg-mid)]">guest@vault</span>
-                <span>:~$</span>
-                <span className="bn-term-cursor" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
+        {/* ---------- Side column (portrait) ---------- */}
+        <aside className="bn-side-col hidden lg:block">
+          <img
+            src="/portrait.jpg"
+            alt="A sphere of dots, lit from the upper left."
+            draggable={false}
+            className="pointer-events-none select-none h-auto w-full rounded-[0.25rem]"
+          />
         </aside>
       </div>
 
