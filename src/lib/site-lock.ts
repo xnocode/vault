@@ -4,7 +4,7 @@
  * Set SITE_LOCKED to `false` and push to reopen the site to everyone
  * without a password.
  */
-export const SITE_LOCKED = true;
+export const SITE_LOCKED = false;
 
 /**
  * Automatic unlock timestamp (Bangladesh Standard Time +06:00).
