@@ -28,6 +28,38 @@ interface HomeData {
 }
 
 type FilterMode = "all" | "posts" | "notes";
+type SearchResultNote = NoteSummary & { snippet?: string };
+
+function isPostNote(n: NoteSummary): boolean {
+  if (n.type) return n.type.toLowerCase() === "post";
+  return n.tags.some((t) => {
+    const lower = t.toLowerCase();
+    return lower === "essay" || lower === "post" || lower === "posts";
+  });
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderHighlightedSnippet(snippet: string, term: string) {
+  const cleanTerm = term.trim();
+  if (!cleanTerm) return snippet;
+  const regex = new RegExp(`(${escapeRegExp(cleanTerm)})`, "ig");
+  const parts = snippet.split(regex);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark
+        key={idx}
+        className="rounded-[2px] bg-white/15 px-0.5 text-white"
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
 
 function formatShortDate(iso: string | null): string {
   if (!iso) return "—";
@@ -94,6 +126,9 @@ export function VaultHome({ data }: { data: HomeData }) {
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [query, setQuery] = useState<string>("");
   const [visibleLimit, setVisibleLimit] = useState<number>(20);
+  const [contentResults, setContentResults] = useState<SearchResultNote[]>([]);
+  const [contentSearching, setContentSearching] = useState(false);
+  const [contentError, setContentError] = useState<string | null>(null);
   const hydratedFilters = useRef(false);
   const [graphOpen, setGraphOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -173,6 +208,51 @@ export function VaultHome({ data }: { data: HomeData }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const trimmedQuery = query.trim();
+  const isContentSearchCmd = /^\/search(?:\s|$)/i.test(trimmedQuery);
+  const contentSearchTerm = isContentSearchCmd
+    ? trimmedQuery.replace(/^\/search\s*/i, "").trim()
+    : "";
+
+  // Full-text search via /api/search when using `/search <term>`
+  useEffect(() => {
+    if (!isContentSearchCmd || !contentSearchTerm) {
+      setContentResults([]);
+      setContentSearching(false);
+      setContentError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    setContentSearching(true);
+    setContentError(null);
+
+    const timer = window.setTimeout(() => {
+      fetch(`/api/search?q=${encodeURIComponent(contentSearchTerm)}`, {
+        signal: controller.signal,
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(`Search failed (${res.status})`);
+          return res.json();
+        })
+        .then((payload: { results?: SearchResultNote[] }) => {
+          setContentResults(Array.isArray(payload?.results) ? payload.results : []);
+          setContentSearching(false);
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === "AbortError") return;
+          setContentResults([]);
+          setContentSearching(false);
+          setContentError("Could not search note content right now.");
+        });
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [isContentSearchCmd, contentSearchTerm]);
+
   const topTags = useMemo(
     () => [...tags].sort((a, b) => b.count - a.count).slice(0, 18),
     [tags]
@@ -180,24 +260,23 @@ export function VaultHome({ data }: { data: HomeData }) {
 
   const sourceList = useMemo(() => {
     const list = allNotes && allNotes.length > 0 ? allNotes : recent;
-    const isPost = (n: NoteSummary) => {
-      if (n.type) return n.type.toLowerCase() === "post";
-      return n.tags.some((t) => {
-        const lower = t.toLowerCase();
-        return lower === "essay" || lower === "post" || lower === "posts";
-      });
-    };
     if (filterMode === "posts") {
-      return list.filter(isPost);
+      return list.filter(isPostNote);
     }
     if (filterMode === "notes") {
-      return list.filter((n) => !isPost(n));
+      return list.filter((n) => !isPostNote(n));
     }
     return list;
   }, [filterMode, allNotes, recent]);
 
-  const filteredNotes = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const filteredNotes = useMemo<SearchResultNote[]>(() => {
+    if (isContentSearchCmd) {
+      if (!contentSearchTerm) return [];
+      if (filterMode === "posts") return contentResults.filter(isPostNote);
+      if (filterMode === "notes") return contentResults.filter((n) => !isPostNote(n));
+      return contentResults;
+    }
+    const q = trimmedQuery.toLowerCase();
     const sorted = [...sourceList].sort((a, b) =>
       (b.publishDate || b.createdAt || b.updatedAt || "").localeCompare(
         a.publishDate || a.createdAt || a.updatedAt || ""
@@ -211,9 +290,9 @@ export function VaultHome({ data }: { data: HomeData }) {
         n.path.toLowerCase().includes(q) ||
         n.tags.some((t) => t.toLowerCase().includes(q))
     );
-  }, [sourceList, query]);
+  }, [isContentSearchCmd, contentSearchTerm, contentResults, sourceList, trimmedQuery, filterMode]);
 
-  const isSearching = query.trim().length > 0;
+  const isSearching = isContentSearchCmd || trimmedQuery.length > 0;
   const displayedNotes = useMemo(() => {
     if (isSearching || filterMode !== "all") return filteredNotes;
     return filteredNotes.slice(0, visibleLimit);
@@ -222,7 +301,7 @@ export function VaultHome({ data }: { data: HomeData }) {
   const remainingCount = filteredNotes.length - displayedNotes.length;
 
   const groupedByYear = useMemo(() => {
-    const map = new Map<string, NoteSummary[]>();
+    const map = new Map<string, SearchResultNote[]>();
     for (const note of displayedNotes) {
       const year = getYear(note.publishDate || note.createdAt || note.updatedAt);
       const list = map.get(year) ?? [];
@@ -335,19 +414,46 @@ export function VaultHome({ data }: { data: HomeData }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="type to filter"
+              placeholder="type to filter, or /search <text>"
               aria-label="Filter notes"
               autoComplete="off"
             />
             <span className="bn-count">
-              {filteredNotes.length}{" "}
-              {filteredNotes.length === 1 ? "entry" : "entries"}
+              {isContentSearchCmd ? (
+                !contentSearchTerm ? (
+                  "command"
+                ) : contentSearching ? (
+                  "searching…"
+                ) : (
+                  <>
+                    {filteredNotes.length}{" "}
+                    {filteredNotes.length === 1 ? "match" : "matches"}
+                  </>
+                )
+              ) : (
+                <>
+                  {filteredNotes.length}{" "}
+                  {filteredNotes.length === 1 ? "entry" : "entries"}
+                </>
+              )}
             </span>
           </div>
 
-          {groupedByYear.length === 0 ? (
+          {isContentSearchCmd && !contentSearchTerm ? (
             <p className="mt-8 text-sm text-[var(--fg-dim)]">
-              No matching notes for &ldquo;{query}&rdquo;.
+              Type a word after /search to search inside notes.
+            </p>
+          ) : isContentSearchCmd && contentError ? (
+            <p className="mt-8 text-sm text-[var(--fg-dim)]">{contentError}</p>
+          ) : isContentSearchCmd && contentSearching && filteredNotes.length === 0 ? (
+            <p className="mt-8 text-sm text-[var(--fg-dim)]">
+              Searching inside notes for &ldquo;{contentSearchTerm}&rdquo;…
+            </p>
+          ) : groupedByYear.length === 0 ? (
+            <p className="mt-8 text-sm text-[var(--fg-dim)]">
+              {isContentSearchCmd
+                ? `No matching text for “${contentSearchTerm}”.`
+                : `No matching notes for “${query}”.`}
             </p>
           ) : (
             <>
@@ -370,6 +476,11 @@ export function VaultHome({ data }: { data: HomeData }) {
                           <VaultLink href={pathToNoteHref(n.path)}>
                             {n.title}
                           </VaultLink>
+                          {isContentSearchCmd && n.snippet && (
+                            <p className="mt-1 font-mono text-[0.76rem] leading-relaxed text-[var(--fg-dim)] break-words">
+                              {renderHighlightedSnippet(n.snippet, contentSearchTerm)}
+                            </p>
+                          )}
                         </div>
                       </li>
                     ))}
