@@ -165,7 +165,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
             <button
               onClick={run}
               disabled={running}
-              className="inline-flex items-center gap-1 rounded bg-vault px-2.5 py-1 font-mono text-[11px] font-semibold text-vault-foreground transition-colors hover:bg-vault-hover disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded border border-white/15 bg-[#171717] px-2.5 py-1 font-mono text-[11px] font-medium text-[#e4e4e7] transition-colors hover:border-white/30 hover:bg-[#222222] hover:text-white disabled:opacity-50"
               title="Run code"
             >
               {running ? (
