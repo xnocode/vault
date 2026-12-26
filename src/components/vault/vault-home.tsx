@@ -91,6 +91,10 @@ function getYear(iso: string | null): string {
 
 const HOME_STATE_KEY = "vault:home-filters";
 
+const SLASH_COMMANDS = [
+  { command: "/search", description: "search inside notes" },
+] as const;
+
 interface SavedHomeFilters {
   filterMode: FilterMode;
   query: string;
@@ -129,6 +133,7 @@ export function VaultHome({ data }: { data: HomeData }) {
   const [contentResults, setContentResults] = useState<SearchResultNote[]>([]);
   const [contentSearching, setContentSearching] = useState(false);
   const [contentError, setContentError] = useState<string | null>(null);
+  const [cmdMenuDismissed, setCmdMenuDismissed] = useState(false);
   const hydratedFilters = useRef(false);
   const [graphOpen, setGraphOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -213,6 +218,20 @@ export function VaultHome({ data }: { data: HomeData }) {
   const contentSearchTerm = isContentSearchCmd
     ? trimmedQuery.replace(/^\/search\s*/i, "").trim()
     : "";
+
+  const matchingCommands = useMemo(() => {
+    if (!query.startsWith("/") || /\s/.test(query)) return [];
+    const lower = query.toLowerCase();
+    return SLASH_COMMANDS.filter((c) => c.command.startsWith(lower));
+  }, [query]);
+
+  const showCmdMenu = !cmdMenuDismissed && matchingCommands.length > 0;
+
+  const selectCommand = (command: string) => {
+    setQuery(`${command} `);
+    setCmdMenuDismissed(false);
+    inputRef.current?.focus();
+  };
 
   // Full-text search via /api/search when using `/search <term>`
   useEffect(() => {
@@ -409,15 +428,56 @@ export function VaultHome({ data }: { data: HomeData }) {
             <span className="bn-prompt" aria-hidden="true">
               $ grep -i
             </span>
-            <input
-              ref={inputRef}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="type to filter, or /search <text>"
-              aria-label="Filter notes"
-              autoComplete="off"
-            />
+            <div className="relative min-w-[8rem] max-w-[24rem] flex-1">
+              <input
+                ref={inputRef}
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setCmdMenuDismissed(false);
+                }}
+                onKeyDown={(e) => {
+                  if (!showCmdMenu) return;
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    setCmdMenuDismissed(true);
+                  } else if (e.key === "Enter" || e.key === "Tab") {
+                    e.preventDefault();
+                    selectCommand(matchingCommands[0].command);
+                  }
+                }}
+                placeholder="type to filter"
+                aria-label="Filter notes"
+                aria-expanded={showCmdMenu}
+                aria-autocomplete="list"
+                autoComplete="off"
+                className="w-full"
+              />
+              {showCmdMenu && (
+                <ul
+                  role="listbox"
+                  aria-label="Commands"
+                  className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-20 m-0 list-none overflow-hidden rounded-[0.375rem] border border-[var(--line)] bg-[var(--bg-1)] p-1 shadow-lg"
+                >
+                  {matchingCommands.map((cmd) => (
+                    <li key={cmd.command} role="option" aria-selected="true">
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => selectCommand(cmd.command)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[0.25rem] px-2.5 py-1.5 text-left font-mono text-[0.82rem] transition-colors hover:bg-white/10"
+                      >
+                        <span className="text-[var(--fg-strong)]">{cmd.command}</span>
+                        <span className="text-[0.75rem] text-[var(--fg-faint)]">
+                          {cmd.description}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
             <span className="bn-count">
               {isContentSearchCmd ? (
                 !contentSearchTerm ? (
