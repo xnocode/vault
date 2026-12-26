@@ -474,11 +474,15 @@ export function NoteView({
 
     const getCleanCaption = (img: HTMLImageElement): string => {
       const explicit = img.getAttribute("data-caption")?.trim() || img.getAttribute("title")?.trim();
-      if (explicit) return explicit;
-      const alt = img.getAttribute("alt")?.trim() ?? "";
+      const raw = explicit || img.getAttribute("alt")?.trim() || "";
+      const cleaned = raw
+        .replace(/\s*\|\s*\d+\s*x\s*\d+\s*/gi, "")
+        .replace(/^\s*\d+\s*x\s*\d+\s*$/i, "")
+        .replace(/,\s*\d+\s*x\s*\d+\s*$/i, "")
+        .trim();
       // Hide bare filenames like "vault-illustration.png"
-      if (!alt || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(alt)) return "";
-      return alt;
+      if (!cleaned || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(cleaned)) return "";
+      return cleaned;
     };
 
     const makeFigure = (img: HTMLImageElement): HTMLElement => {
@@ -543,6 +547,18 @@ export function NoteView({
       }
       runEls.forEach((el) => el.remove());
       idx = j;
+    }
+
+    // Also auto-enhance any remaining images that share a <p> with text (e.g. no blank line in Obsidian)
+    const remainingImgs = Array.from(
+      root.querySelectorAll<HTMLImageElement>("img:not(.ink-embed)")
+    ).filter((im) => !im.closest("figure"));
+    for (const im of remainingImgs) {
+      const parentP = im.closest("p");
+      const fig = makeFigure(im);
+      if (parentP && parentP.parentNode) {
+        parentP.parentNode.insertBefore(fig, parentP);
+      }
     }
 
     // Wire click-to-zoom lightbox on all non-ink images inside the note
