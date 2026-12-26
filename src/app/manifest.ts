@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "xnocode — digital notes",
+    name: "xnocode~",
     short_name: "xnocode",
     description:
       "Notes, essays, and ideas grown in Obsidian and published with a single command.",

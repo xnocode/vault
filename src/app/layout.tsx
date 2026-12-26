@@ -23,7 +23,7 @@ const mono2Font = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xnocode.vercel.app"),
-  title: "xnocode — digital notes",
+  title: "xnocode~",
   description:
     "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   keywords: [
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "xnocode — digital notes",
+    title: "xnocode~",
     description: "Notes grown in Obsidian, published with a single command.",
     siteName: "xnocode",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "xnocode — digital notes",
+    title: "xnocode~",
     description: "Notes grown in Obsidian, published with a single command.",
   },
   verification: {
