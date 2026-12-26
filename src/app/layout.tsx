@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     description: "Notes grown in Obsidian, published with a single command.",
   },
   verification: {
-    google: "lqmsnOldQ009_3Y3_afQx7No9_MqhQ5SXXbfDpsJBlI",
+    google: "DGFnNHgwU1P5kvjfZqOX-Ac8UnDXpHewT6wDAUgm4Ns",
   },
 };
 
