@@ -57,20 +57,19 @@ function getYear(iso: string | null): string {
   return String(d.getFullYear());
 }
 
-const HOME_STATE_KEY = "vault:home-state";
+const HOME_STATE_KEY = "vault:home-filters";
 
-interface SavedHomeState {
+interface SavedHomeFilters {
   filterMode: FilterMode;
   query: string;
   visibleLimit: number;
-  scrollY: number;
 }
 
-function readHomeState(): SavedHomeState | null {
+function readHomeFilters(): SavedHomeFilters | null {
   try {
     const raw = sessionStorage.getItem(HOME_STATE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<SavedHomeState>;
+    const parsed = JSON.parse(raw) as Partial<SavedHomeFilters>;
     const filterMode: FilterMode =
       parsed.filterMode === "posts" || parsed.filterMode === "notes"
         ? parsed.filterMode
@@ -82,10 +81,6 @@ function readHomeState(): SavedHomeState | null {
         typeof parsed.visibleLimit === "number" && parsed.visibleLimit >= 20
           ? parsed.visibleLimit
           : 20,
-      scrollY:
-        typeof parsed.scrollY === "number" && parsed.scrollY >= 0
-          ? parsed.scrollY
-          : 0,
     };
   } catch {
     return null;
@@ -97,54 +92,34 @@ export function VaultHome({ data }: { data: HomeData }) {
   const { allNotes, recent, featured, tags, graph, stats } = data;
   const [views, setViews] = useState<number>(stats.totalVisitors);
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
-  const [query, setQuery] = useState("");
-  const [visibleLimit, setVisibleLimit] = useState(20);
+  const [query, setQuery] = useState<string>("");
+  const [visibleLimit, setVisibleLimit] = useState<number>(20);
+  const hydratedFilters = useRef(false);
   const [graphOpen, setGraphOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const graphDialogRef = useRef<HTMLDialogElement>(null);
-  const pendingScrollY = useRef<number | null>(null);
-  const [restoreTick, setRestoreTick] = useState(0);
 
-  // Restore saved filter, query, visible limit, and scroll position on return
+  // Hydrate saved homepage filters after mount (hydration-safe)
   useEffect(() => {
-    const saved = readHomeState();
-    if (!saved) return;
-    setFilterMode(saved.filterMode);
-    setQuery(saved.query);
-    setVisibleLimit(saved.visibleLimit);
-    pendingScrollY.current = saved.scrollY;
-    setRestoreTick((t) => t + 1);
-    try {
-      sessionStorage.removeItem(HOME_STATE_KEY);
-    } catch {
-      /* ignore */
+    const saved = readHomeFilters();
+    if (saved) {
+      setFilterMode(saved.filterMode);
+      setQuery(saved.query);
+      setVisibleLimit(saved.visibleLimit);
     }
+    hydratedFilters.current = true;
   }, []);
 
+  // Continuously persist homepage filters & expanded list count in sessionStorage
   useEffect(() => {
-    if (pendingScrollY.current === null) return;
-    const targetY = pendingScrollY.current;
-    pendingScrollY.current = null;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
-      });
-    });
-  }, [restoreTick, filterMode, query, visibleLimit]);
-
-  const saveHomeState = () => {
+    if (!hydratedFilters.current) return;
     try {
-      const payload: SavedHomeState = {
-        filterMode,
-        query,
-        visibleLimit,
-        scrollY: window.scrollY,
-      };
+      const payload: SavedHomeFilters = { filterMode, query, visibleLimit };
       sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
     } catch {
       /* ignore */
     }
-  };
+  }, [filterMode, query, visibleLimit]);
 
   useEffect(() => {
     const dlg = graphDialogRef.current;
@@ -392,10 +367,7 @@ export function VaultHome({ data }: { data: HomeData }) {
                           )}
                         </time>
                         <div className="min-w-0">
-                          <VaultLink
-                            href={pathToNoteHref(n.path)}
-                            onClick={saveHomeState}
-                          >
+                          <VaultLink href={pathToNoteHref(n.path)}>
                             {n.title}
                           </VaultLink>
                         </div>

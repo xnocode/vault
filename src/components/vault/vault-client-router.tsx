@@ -14,7 +14,13 @@ import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
 import { VaultHome } from "@/components/vault/vault-home";
 import { PhotosView } from "@/components/vault/photos-view";
 import { GraphViewWrapper } from "@/components/vault/graph-view-wrapper";
-import { VaultLink } from "@/components/vault/vault-link";
+import {
+  VaultLink,
+  consumeNavigationType,
+  getSavedScroll,
+  markPopStateNavigation,
+  saveScrollForCurrentRoute,
+} from "@/components/vault/vault-link";
 import {
   SearchView,
 } from "@/components/vault/views";
@@ -83,6 +89,49 @@ export function VaultClientRouter({ data }: Props) {
     );
     return matched?.slug ?? raw.split("/").pop() ?? undefined;
   }, [querySlug, pathname, data.notes, isPhotosPath, isGraphPath, isTagsPath, tagFromPath]);
+
+  // Disable browser's competing scroll restoration and manage it precisely
+  // across pushState navigation and Back/Forward (popstate).
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const onPopState = () => {
+      markPopStateNavigation();
+    };
+    const onScroll = () => {
+      saveScrollForCurrentRoute(window.scrollY);
+    };
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Restore exact scroll position when returning via Back/Forward.
+  const routeKey = `${pathname ?? "/"}${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
+  useEffect(() => {
+    const navType = consumeNavigationType();
+    if (navType !== "pop") return;
+    const targetY = getSavedScroll(routeKey);
+    if (targetY <= 0) return;
+
+    // Retry across a couple frames so dynamically expanded lists/images settle
+    let cancelled = false;
+    const tryRestore = (attemptsLeft: number) => {
+      if (cancelled) return;
+      window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+      if (attemptsLeft > 0 && Math.abs(window.scrollY - targetY) > 4) {
+        requestAnimationFrame(() => tryRestore(attemptsLeft - 1));
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => tryRestore(10)));
+    return () => {
+      cancelled = true;
+    };
+  }, [routeKey]);
 
   // The #vault-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.

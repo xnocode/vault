@@ -17,7 +17,7 @@
  * periodically (or rely on the stale-while-revalidate pass below) to
  * refresh cached note bodies after a deploy.
  */
-const CACHE_VERSION = "vault-v18";
+const CACHE_VERSION = "vault-v19";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const SHELL_URL = "/";
