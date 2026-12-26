@@ -1572,25 +1572,25 @@ select option {
    Mermaid diagram styling (Obsidian parity & contrast support)
    ============================================================ */
 .mermaid {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  text-align: center;
   margin: 1.75rem 0;
   padding: 1rem 0.5rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: transparent;
   border-radius: var(--radius-md, 0.375rem);
 }
 
 .mermaid svg {
+  display: inline-block;
   max-width: 100%;
-  min-width: min(100%, 320px);
   height: auto;
   overflow: visible;
 }
 
 .mermaid svg text {
-  font-family: var(--font-mono), monospace !important;
+  font-family: inherit;
 }
 
 /* Obsidian dark-theme parity: prevent dark strokes or text from disappearing against dark backgrounds */

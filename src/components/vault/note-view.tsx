@@ -244,16 +244,30 @@ export function NoteView({
     // hangs on dynamic package import without fetching chunks.
     const mermaidDivs = root.querySelectorAll(".mermaid");
     if (mermaidDivs.length > 0) {
-      loadMermaidFromCDN()
-        .then((mermaid) => {
+      Promise.all([
+        loadMermaidFromCDN(),
+        document.fonts?.ready ?? Promise.resolve(),
+      ])
+        .then(([mermaid]) => {
           const isDark =
             document.documentElement.classList.contains("dark") ||
             !document.documentElement.classList.contains("light");
+
+          const resolvedMono =
+            getComputedStyle(document.body).fontFamily ||
+            "monospace";
 
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "loose",
             theme: isDark ? "dark" : "default",
+            fontFamily: resolvedMono,
+            flowchart: {
+              htmlLabels: false,
+              padding: 18,
+              useMaxWidth: true,
+              curve: "basis",
+            },
             themeVariables: isDark
               ? {
                 background: "#0d0d0d",
@@ -263,7 +277,8 @@ export function NoteView({
                 lineColor: "#a1a1aa",
                 secondaryColor: "#171717",
                 tertiaryColor: "#0d0d0d",
-                fontFamily: "var(--font-mono)",
+                fontFamily: resolvedMono,
+                fontSize: "14px",
               }
               : {
                 background: "#ffffff",
@@ -273,7 +288,8 @@ export function NoteView({
                 lineColor: "#4a7c6f",
                 secondaryColor: "#f4f4f6",
                 tertiaryColor: "#eaebee",
-                fontFamily: "var(--font-mono)",
+                fontFamily: resolvedMono,
+                fontSize: "14px",
               },
           });
 
