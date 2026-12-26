@@ -57,6 +57,41 @@ function getYear(iso: string | null): string {
   return String(d.getFullYear());
 }
 
+const HOME_STATE_KEY = "vault:home-state";
+
+interface SavedHomeState {
+  filterMode: FilterMode;
+  query: string;
+  visibleLimit: number;
+  scrollY: number;
+}
+
+function readHomeState(): SavedHomeState | null {
+  try {
+    const raw = sessionStorage.getItem(HOME_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedHomeState>;
+    const filterMode: FilterMode =
+      parsed.filterMode === "posts" || parsed.filterMode === "notes"
+        ? parsed.filterMode
+        : "all";
+    return {
+      filterMode,
+      query: typeof parsed.query === "string" ? parsed.query : "",
+      visibleLimit:
+        typeof parsed.visibleLimit === "number" && parsed.visibleLimit >= 20
+          ? parsed.visibleLimit
+          : 20,
+      scrollY:
+        typeof parsed.scrollY === "number" && parsed.scrollY >= 0
+          ? parsed.scrollY
+          : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /** Black Notes inspired homepage: monochrome, blinking cursor, two-column editorial index. */
 export function VaultHome({ data }: { data: HomeData }) {
   const { allNotes, recent, featured, tags, graph, stats } = data;
@@ -67,6 +102,49 @@ export function VaultHome({ data }: { data: HomeData }) {
   const [graphOpen, setGraphOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const graphDialogRef = useRef<HTMLDialogElement>(null);
+  const pendingScrollY = useRef<number | null>(null);
+  const [restoreTick, setRestoreTick] = useState(0);
+
+  // Restore saved filter, query, visible limit, and scroll position on return
+  useEffect(() => {
+    const saved = readHomeState();
+    if (!saved) return;
+    setFilterMode(saved.filterMode);
+    setQuery(saved.query);
+    setVisibleLimit(saved.visibleLimit);
+    pendingScrollY.current = saved.scrollY;
+    setRestoreTick((t) => t + 1);
+    try {
+      sessionStorage.removeItem(HOME_STATE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (pendingScrollY.current === null) return;
+    const targetY = pendingScrollY.current;
+    pendingScrollY.current = null;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+      });
+    });
+  }, [restoreTick, filterMode, query, visibleLimit]);
+
+  const saveHomeState = () => {
+    try {
+      const payload: SavedHomeState = {
+        filterMode,
+        query,
+        visibleLimit,
+        scrollY: window.scrollY,
+      };
+      sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
+    } catch {
+      /* ignore */
+    }
+  };
 
   useEffect(() => {
     const dlg = graphDialogRef.current;
@@ -314,7 +392,10 @@ export function VaultHome({ data }: { data: HomeData }) {
                           )}
                         </time>
                         <div className="min-w-0">
-                          <VaultLink href={pathToNoteHref(n.path)}>
+                          <VaultLink
+                            href={pathToNoteHref(n.path)}
+                            onClick={saveHomeState}
+                          >
                             {n.title}
                           </VaultLink>
                         </div>
