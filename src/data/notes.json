@@ -19,7 +19,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.750Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-match-case.md",
     "folder": null,
     "order": null
@@ -74,7 +74,7 @@
     "coverImage": null,
     "publishDate": "2025-08-18T00:00:00.000Z",
     "createdAt": "2025-08-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "the-map-is-not-the-territory.md",
     "folder": null,
     "order": null
@@ -129,7 +129,7 @@
     "coverImage": null,
     "publishDate": "2025-08-21T00:00:00.000Z",
     "createdAt": "2025-08-21T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "zettelkasten-method.md",
     "folder": null,
     "order": null
@@ -196,7 +196,7 @@
     "coverImage": null,
     "publishDate": "2025-08-15T00:00:00.000Z",
     "createdAt": "2025-08-15T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "about.md",
     "folder": null,
     "order": null
@@ -221,7 +221,7 @@
     "coverImage": null,
     "publishDate": "2026-07-17T00:00:00.000Z",
     "createdAt": "2026-07-17T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-elif-statements.md",
     "folder": null,
     "order": null
@@ -261,7 +261,7 @@
     "coverImage": null,
     "publishDate": "2024-08-25T00:00:00.000Z",
     "createdAt": "2024-08-25T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "embeds-and-transclusions.md",
     "folder": null,
     "order": null
@@ -315,7 +315,7 @@
     "coverImage": null,
     "publishDate": "2025-08-16T00:00:00.000Z",
     "createdAt": "2025-08-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "welcome-to-the-vault.md",
     "folder": null,
     "order": null
@@ -355,7 +355,7 @@
     "coverImage": null,
     "publishDate": "2025-08-26T00:00:00.000Z",
     "createdAt": "2025-08-26T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "on-thinking.md",
     "folder": null,
     "order": null
@@ -380,7 +380,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-nesting.md",
     "folder": null,
     "order": null
@@ -405,7 +405,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-type-function.md",
     "folder": null,
     "order": null
@@ -430,7 +430,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-variables.md",
     "folder": null,
     "order": null
@@ -457,7 +457,7 @@
     "coverImage": null,
     "publishDate": "2025-12-18T00:00:00.000Z",
     "createdAt": "2025-12-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "drawing-with-math.md",
     "folder": null,
     "order": null
@@ -550,7 +550,7 @@
     "coverImage": null,
     "publishDate": "2025-08-03T00:00:00.000Z",
     "createdAt": "2025-08-03T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "composing-with-transclusions.md",
     "folder": null,
     "order": null
@@ -575,7 +575,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-user-input.md",
     "folder": null,
     "order": null
@@ -608,7 +608,7 @@
     "coverImage": null,
     "publishDate": "2025-08-24T00:00:00.000Z",
     "createdAt": "2025-08-24T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "tags-and-organization.md",
     "folder": null,
     "order": null
@@ -633,7 +633,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-first-program.md",
     "folder": null,
     "order": null
@@ -658,7 +658,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-keywords.md",
     "folder": null,
     "order": null
@@ -728,7 +728,7 @@
     "coverImage": null,
     "publishDate": "2025-08-05T00:00:00.000Z",
     "createdAt": "2025-08-05T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "links-are-thoughts.md",
     "folder": null,
     "order": null
@@ -753,7 +753,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-type-conversion.md",
     "folder": null,
     "order": null
@@ -778,7 +778,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-relational-or-comparison.md",
     "folder": null,
     "order": null
@@ -803,7 +803,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-continue.md",
     "folder": null,
     "order": null
@@ -828,7 +828,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-logical-operators.md",
     "folder": null,
     "order": null
@@ -853,7 +853,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-character-set.md",
     "folder": null,
     "order": null
@@ -878,7 +878,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-while-loop.md",
     "folder": null,
     "order": null
@@ -911,7 +911,7 @@
     "coverImage": null,
     "publishDate": "2025-08-18T00:00:00.000Z",
     "createdAt": "2025-08-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "callouts-reference.md",
     "folder": null,
     "order": null
@@ -966,7 +966,7 @@
     "coverImage": null,
     "publishDate": "2025-08-10T00:00:00.000Z",
     "createdAt": "2025-08-10T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "on-reading-slowly.md",
     "folder": null,
     "order": null
@@ -991,7 +991,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-arithmetic-operators.md",
     "folder": null,
     "order": null
@@ -1039,7 +1039,7 @@
     "coverImage": null,
     "publishDate": "2025-08-28T00:00:00.000Z",
     "createdAt": "2025-08-28T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "on-wandering.md",
     "folder": null,
     "order": null
@@ -1064,7 +1064,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-comments.md",
     "folder": null,
     "order": null
@@ -1089,7 +1089,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-data-types.md",
     "folder": null,
     "order": null
@@ -1129,7 +1129,7 @@
     "coverImage": null,
     "publishDate": "2025-08-27T00:00:00.000Z",
     "createdAt": "2025-08-27T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "on-writing.md",
     "folder": null,
     "order": null
@@ -1170,7 +1170,7 @@
     "coverImage": null,
     "publishDate": "2025-08-23T00:00:00.000Z",
     "createdAt": "2025-08-23T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "the-art-of-note-taking.md",
     "folder": null,
     "order": null
@@ -1218,7 +1218,7 @@
     "coverImage": null,
     "publishDate": "2024-09-02T00:00:00.000Z",
     "createdAt": "2024-09-02T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "media-embeds-reference.md",
     "folder": null,
     "order": null
@@ -1260,7 +1260,7 @@
     "coverImage": null,
     "publishDate": "2025-09-04T00:00:00.000Z",
     "createdAt": "2025-09-04T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "setup-guide.md",
     "folder": null,
     "order": null
@@ -1285,7 +1285,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-loops.md",
     "folder": null,
     "order": null
@@ -1339,7 +1339,7 @@
     "coverImage": null,
     "publishDate": "2025-08-17T00:00:00.000Z",
     "createdAt": "2025-08-17T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "wikilinks-and-backlinks.md",
     "folder": null,
     "order": null
@@ -1364,7 +1364,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-style-guide.md",
     "folder": null,
     "order": null
@@ -1389,7 +1389,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-assignment-operators.md",
     "folder": null,
     "order": null
@@ -1398,22 +1398,22 @@
     "slug": "death",
     "title": "Death",
     "author": "Ridoy",
-    "content": "![A quiet reflection on death and impermanence.|700x394](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png)\n\nWhen my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.\n\nSometimes, I wish I could forget the pain...the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.\n\nThis world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.\n\n> [!Important] Important\n> Life is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?\n\n",
-    "html": "<p><img src=\"https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png\" alt=\"A quiet reflection on death and impermanence.|700x394\"></p>\n<p>When my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.</p>\n<p>Sometimes, I wish I could forget the pain…the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.</p>\n<p>This world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.</p>\n<div class=\"callout\" data-callout=\"important\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Important</span></div><div class=\"callout-content\">\n<p>\nLife is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?</p>\n</div></div>",
-    "raw": "---\ntitle: Death\nauthor: Ridoy\nvisibility: public\ntype: post\ndate: 2026-07-09\ntags:\n  - death\n---\n![A quiet reflection on death and impermanence.|700x394](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png)\n\nWhen my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.\n\nSometimes, I wish I could forget the pain...the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.\n\nThis world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.\n\n> [!Important] Important\n> Life is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?\n\n",
+    "content": "![A quiet reflection on death and impermanence.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png)\n\nWhen my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.\n\nSometimes, I wish I could forget the pain...the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.\n\nThis world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.\n\n> [!Important] Important\n> Life is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?\n\n",
+    "html": "<p><img src=\"https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png\" alt=\"A quiet reflection on death and impermanence.\"></p>\n<p>When my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.</p>\n<p>Sometimes, I wish I could forget the pain…the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.</p>\n<p>This world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.</p>\n<div class=\"callout\" data-callout=\"important\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Important</span></div><div class=\"callout-content\">\n<p>\nLife is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?</p>\n</div></div>",
+    "raw": "---\ntitle: Death\nauthor: Ridoy\nvisibility: public\ntype: post\ndate: 2026-07-09\ntags:\n  - death\n---\n![A quiet reflection on death and impermanence.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798223495/obsidian/dcdaxxtr8xc9c29s5lvm.png)\n\nWhen my time comes, remember me in your prayers. And if I lose my memory before I leave this world, pray for me again. Because I may not even remember to ask.\n\nSometimes, I wish I could forget the pain...the memories of losing people I loved so deeply. But nothing fades. Every moment stays with me, and I miss them all. Still, I hold on to hope that one day, we will meet again in a place where nothing can hurt us anymore.\n\nThis world is temporary. We leave everything behind wealth, status, possessions. But there is one thing that can follow us beyond it, the prayers of others. So live in a way that people remember you not for what you had, but for what you gave. Do something meaningful. Leave kindness behind. Because in the end, good deeds are the only way to “hack” this life and keep receiving prayers even after you’re gone.\n\n> [!Important] Important\n> Life is not a race to survive the longest; it is a chance to live without regret. I want to embrace every moment, take risks, and never let routine steal my spirit. Whether my path leads to paradise or hell will depend on the choices I make. Until the end, I will keep asking myself one question: Am I becoming a better man or a monster?\n\n",
     "tags": [
       "death"
     ],
     "aliases": [],
     "links": [],
-    "wordCount": 233,
+    "wordCount": 232,
     "visibility": "public",
     "type": "post",
     "pdfUrl": null,
     "coverImage": null,
     "publishDate": "2026-07-09T00:00:00.000Z",
     "createdAt": "2026-07-09T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "death.md",
     "folder": null,
     "order": null
@@ -1438,7 +1438,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-operator-precedence.md",
     "folder": null,
     "order": null
@@ -1501,7 +1501,7 @@
     "coverImage": null,
     "publishDate": "2025-07-30T00:00:00.000Z",
     "createdAt": "2025-07-30T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "on-forgetting.md",
     "folder": null,
     "order": null
@@ -1526,7 +1526,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-operators.md",
     "folder": null,
     "order": null
@@ -1567,7 +1567,7 @@
     "coverImage": null,
     "publishDate": "2025-08-22T00:00:00.000Z",
     "createdAt": "2025-08-22T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "building-a-second-brain.md",
     "folder": null,
     "order": null
@@ -1629,7 +1629,7 @@
     "coverImage": null,
     "publishDate": "2025-08-20T00:00:00.000Z",
     "createdAt": "2025-08-20T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "compounding-knowledge.md",
     "folder": null,
     "order": null
@@ -1654,7 +1654,7 @@
     "coverImage": null,
     "publishDate": "2026-07-18T00:00:00.000Z",
     "createdAt": "2026-07-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-break.md",
     "folder": null,
     "order": null
@@ -1679,7 +1679,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-case-sensitive.md",
     "folder": null,
     "order": null
@@ -1704,7 +1704,7 @@
     "coverImage": null,
     "publishDate": "2026-07-17T00:00:00.000Z",
     "createdAt": "2026-07-17T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-if-else-statements.md",
     "folder": null,
     "order": null
@@ -1729,7 +1729,7 @@
     "coverImage": null,
     "publishDate": "2026-07-16T00:00:00.000Z",
     "createdAt": "2026-07-16T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-indentation.md",
     "folder": null,
     "order": null
@@ -1754,7 +1754,7 @@
     "coverImage": null,
     "publishDate": "2026-07-17T00:00:00.000Z",
     "createdAt": "2026-07-17T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-if-statements.md",
     "folder": null,
     "order": null
@@ -1794,7 +1794,7 @@
     "coverImage": null,
     "publishDate": "2025-08-20T00:00:00.000Z",
     "createdAt": "2025-08-20T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "mermaid-diagrams.md",
     "folder": null,
     "order": null
@@ -1850,7 +1850,7 @@
     "coverImage": null,
     "publishDate": "2025-09-05T00:00:00.000Z",
     "createdAt": "2025-09-05T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "how-posting-works.md",
     "folder": null,
     "order": null
@@ -1874,7 +1874,7 @@
     "coverImage": null,
     "publishDate": "2026-04-18T00:00:00.000Z",
     "createdAt": "2026-04-18T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "things-want-to-experience.md",
     "folder": null,
     "order": null
@@ -1914,7 +1914,7 @@
     "coverImage": null,
     "publishDate": "2025-08-01T00:00:00.000Z",
     "createdAt": "2025-08-01T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "index.md",
     "folder": null,
     "order": null
@@ -1947,7 +1947,7 @@
     "coverImage": null,
     "publishDate": "2025-08-19T00:00:00.000Z",
     "createdAt": "2025-08-19T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "math-and-latex.md",
     "folder": null,
     "order": null
@@ -1995,7 +1995,7 @@
     "coverImage": null,
     "publishDate": "2025-09-01T00:00:00.000Z",
     "createdAt": "2025-09-01T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "code-execution-playground.md",
     "folder": null,
     "order": null
@@ -2020,7 +2020,7 @@
     "coverImage": null,
     "publishDate": "2026-07-17T00:00:00.000Z",
     "createdAt": "2026-07-17T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "python-conditional-statements.md",
     "folder": null,
     "order": null
@@ -2044,7 +2044,7 @@
     "coverImage": null,
     "publishDate": "2026-04-08T00:00:00.000Z",
     "createdAt": "2026-04-08T00:00:00.000Z",
-    "updatedAt": "2026-12-26T04:22:03.751Z",
+    "updatedAt": "2026-12-26T04:42:39.251Z",
     "path": "about-me.md",
     "folder": null,
     "order": null
