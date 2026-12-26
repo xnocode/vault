@@ -537,9 +537,9 @@
 .vault-prose pre {
   margin: 1.5rem 0;
   padding: 0.9rem 1.15rem;
-  background: var(--bg-1) !important;
+  background: #1c1c1c !important;
   color: #ebdbb2;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: 0.5rem;
   overflow-x: auto;
   font-size: 0.9rem;
@@ -908,15 +908,34 @@
    ============================================ */
 .callout {
   --callout-color: var(--callout-note);
-  border: none;
-  border-left: 3px solid var(--callout-color);
-  background: var(--bg-1);
-  border-radius: 0 0.25rem 0.25rem 0;
+  --callout-border: color-mix(in srgb, var(--callout-color) 38%, transparent);
+  --callout-bg: color-mix(in srgb, var(--callout-color) 8%, transparent);
+  --callout-glow: color-mix(in srgb, var(--callout-color) 12%, transparent);
+  border: 1px solid var(--callout-border);
+  background: linear-gradient(135deg, var(--callout-bg), color-mix(in srgb, var(--callout-color) 4%, transparent));
+  border-radius: 10px;
   margin: 1.5em 0;
-  padding: 0.1rem 1rem;
+  padding: 0 1.1rem;
   overflow: hidden;
   position: relative;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.callout:hover {
+  border-color: color-mix(in srgb, var(--callout-color) 55%, transparent);
+  box-shadow: 0 3px 12px -2px color-mix(in srgb, var(--callout-color) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--callout-color), color-mix(in srgb, var(--callout-color) 60%, transparent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--callout-color) 50%, transparent);
 }
 
 .callout[data-callout="note"] {
@@ -985,15 +1004,14 @@
 .callout-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0 0.35rem;
-  font-family: var(--font-mono);
+  gap: 0.6rem;
+  padding: 0.95rem 0 0.55rem;
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
   color: var(--callout-color);
   cursor: default;
-  filter: none;
+  filter: brightness(1.05);
 }
 
 .callout.collapsible .callout-title {
@@ -1002,14 +1020,22 @@
 }
 
 .callout-title-icon {
-  display: none;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--callout-color) 18%, transparent);
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .callout-title-text {
   text-transform: uppercase;
-  font-family: var(--font-mono);
-  letter-spacing: 0.05em;
-  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  font-size: 0.82rem;
 }
 
 .callout-fold-icon {
@@ -1028,7 +1054,7 @@
 }
 
 .callout-content {
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.95rem;
 }
 
 .callout-content> :first-child {
