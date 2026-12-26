@@ -242,6 +242,8 @@ export function NoteView({
     // 3. Mermaid rendering (isolated per diagram with fallback handling)
     // NOTE: loaded via CDN <script> instead of `import("mermaid")` — Turbopack
     // hangs on dynamic package import without fetching chunks.
+    let mermaidObserver: IntersectionObserver | null = null;
+    let mermaidCancelled = false;
     const mermaidDivs = root.querySelectorAll(".mermaid");
     if (mermaidDivs.length > 0) {
       Promise.all([
@@ -249,6 +251,7 @@ export function NoteView({
         document.fonts?.ready ?? Promise.resolve(),
       ])
         .then(([mermaid]) => {
+          if (mermaidCancelled) return;
           const isDark =
             document.documentElement.classList.contains("dark") ||
             !document.documentElement.classList.contains("light");
@@ -309,17 +312,36 @@ export function NoteView({
             }
           });
 
-          // Render each diagram individually so one broken diagram never breaks others
-          Promise.allSettled(
-            liveDivs.map((div) =>
-              mermaid.run({
+          const renderOne = (div: HTMLElement) => {
+            if (mermaidCancelled || div.hasAttribute("data-processed")) return;
+            mermaid
+              .run({
                 nodes: [div],
                 suppressErrors: true,
               })
-            )
-          ).catch((err: unknown) =>
-            console.error("mermaid rendering error:", err)
-          );
+              .catch((err: unknown) =>
+                console.error("mermaid rendering error:", err)
+              );
+          };
+
+          // Lazy-render diagrams as they approach the viewport so notes with
+          // dozens/hundreds of diagrams stay fast on mobile and desktop.
+          if ("IntersectionObserver" in window) {
+            mermaidObserver = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (!entry.isIntersecting) continue;
+                  const target = entry.target as HTMLElement;
+                  mermaidObserver?.unobserve(target);
+                  renderOne(target);
+                }
+              },
+              { rootMargin: "300px 0px" }
+            );
+            liveDivs.forEach((div) => mermaidObserver?.observe(div));
+          } else {
+            liveDivs.forEach(renderOne);
+          }
         })
         .catch((err: unknown) => console.error("mermaid load failed:", err));
     }
@@ -626,6 +648,8 @@ export function NoteView({
     });
 
     return () => {
+      mermaidCancelled = true;
+      mermaidObserver?.disconnect();
       calloutHandlers.forEach((fn) => fn());
       copyHandlers.forEach((fn) => fn());
       clearTimeout(hashTimer);

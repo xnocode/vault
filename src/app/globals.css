@@ -1582,6 +1582,15 @@ select option {
   border-radius: var(--radius-md, 0.375rem);
 }
 
+.mermaid:not([data-processed]) {
+  min-height: 4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--fg-faint);
+  opacity: 0.5;
+  white-space: pre-wrap;
+}
+
 .mermaid svg {
   display: inline-block;
   max-width: 100%;
