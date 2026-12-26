@@ -7,9 +7,7 @@ author: Ridoy
 visibility: public
 type: note
 ---
-
-![A quiet moment behind the notes.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)
-
+![A quiet moment behind the notes.](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1798258775/obsidian/lgpfrb0xue2ls17fvmia.png)
 The more I learn, the more I realize how much I don't know. You've just stumbled into my public second brain a living, evolving collection of everything. I'm learning, building, breaking, and figuring out.
 
 I'm **Ridoy**, a free-style learner. This vault is where my deep dives and experiments live together—connected, searchable, and always evolving. If a concept clicked for me, it's probably here. If I'm still figuring something out, that's here too.
