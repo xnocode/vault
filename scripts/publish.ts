@@ -64,6 +64,7 @@ const IGNORE_DIRS = new Set([
   "Templates",
   "Attachments/Templates",
   "private",
+  "python-archive",
   "node_modules",
   ".git",
 ]);
