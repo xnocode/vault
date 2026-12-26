@@ -100,6 +100,34 @@ export function NoteView({
   // Record this visit in the reading history (localStorage).
   useRecordVisit(note.slug, note.title);
 
+  // Inject Article / BlogPosting JSON-LD structured data for search engines.
+  useEffect(() => {
+    const id = "vault-note-jsonld";
+    const existing = document.getElementById(id);
+    if (existing) existing.remove();
+    const script = document.createElement("script");
+    script.id = id;
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": note.type === "post" ? "BlogPosting" : "Article",
+      headline: note.title,
+      author: {
+        "@type": "Person",
+        name: note.author || "Ridoy",
+      },
+      ...(note.publishDate ? { datePublished: note.publishDate } : {}),
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `https://xnocode.vercel.app${pathToNoteHref(note.path)}`,
+      },
+    });
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, [note.slug, note.title, note.author, note.publishDate, note.path, note.type]);
+
   // --- Note action bar handlers ---
   const copyLink = useCallback(async () => {
     const url = `${window.location.origin}/?p=${encodeURIComponent(note.slug)}`;

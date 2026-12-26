@@ -84,6 +84,24 @@ export default function RootLayout({
             __html: `(function(){try{if(location.pathname!=='/'||/[?&](p|view|tag|q)=[^&]/.test(location.search)){var c=document.documentElement.classList;c.add('vault-boot');setTimeout(function(){c.remove('vault-boot');},800);}}catch(e){}})();`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "xnocode~",
+              url: "https://xnocode.vercel.app",
+              description:
+                "A quiet corner of the internet for notes, essays, photos, and ideas.",
+              author: {
+                "@type": "Person",
+                name: "Ridoy",
+                url: "https://github.com/xnocode",
+              },
+            }),
+          }}
+        />
       </head>
       <body
         className={`${monoFont.variable} ${mono2Font.variable} antialiased bg-background text-foreground font-sans`}

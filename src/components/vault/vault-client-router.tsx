@@ -281,6 +281,24 @@ export function VaultClientRouter({ data }: Props) {
     mainWidthClass = "max-w-[56rem]";
   }
 
+  // Dynamic browser tab title follows whatever the reader is viewing.
+  useEffect(() => {
+    const base = "xnocode~";
+    if (p) {
+      const note =
+        data.noteDetails?.[p] ?? data.notes.find((n) => n.slug === p);
+      document.title = note ? `${note.title} · ${base}` : base;
+    } else if (isPhotosView) {
+      document.title = `Photos · ${base}`;
+    } else if (isGraphView) {
+      document.title = `Graph · ${base}`;
+    } else if (q) {
+      document.title = `Search: ${q} · ${base}`;
+    } else {
+      document.title = base;
+    }
+  }, [p, isPhotosView, isGraphView, q, data.noteDetails, data.notes]);
+
   const showRightGraphSidebar = false;
   const [loadedToc, setLoadedToc] = useState<{ slug: string; items: TocItem[] } | null>(null);
 
