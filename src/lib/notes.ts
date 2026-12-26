@@ -443,6 +443,41 @@ export async function getStats(): Promise<{
   return PRECOMPUTED_STATS;
 }
 
+function stripMarkdownToText(md: string): string {
+  return md
+    // Remove fenced code block markers (keep inner code text)
+    .replace(/```[^\n]*\n?/g, " ")
+    .replace(/~~~[^\n]*\n?/g, " ")
+    // Remove Obsidian comments %%...%% and HTML comments
+    .replace(/%%[\s\S]*?%%/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    // Remove callout type markers like [!note], [!question]+, [!info]-
+    .replace(/^\s*>\s*\[![a-zA-Z0-9_-]+\][+-]?\s*/gm, " ")
+    // Convert Obsidian image embeds ![[img.png|caption]] -> caption
+    .replace(/!\[\[[^\]|]+(?:\|([^\]]*))?\]\]/g, (_, alt: string | undefined) =>
+      alt ? ` ${alt.replace(/\s*\|\s*\d+(?:x\d+)?\s*$/i, "").trim()} ` : " "
+    )
+    // Convert markdown images ![alt](url) -> alt (strip trailing |WxH or , WxH)
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, (_, alt: string) =>
+      alt ? ` ${alt.replace(/(?:\s*\||\s*,\s*)\d+(?:x\d+)?\s*$/i, "").trim()} ` : " "
+    )
+    // Convert wikilinks [[target|alias]] -> alias, [[target]] -> target
+    .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (_, target: string, alias: string | undefined) =>
+      alias ? alias.trim() : target.trim()
+    )
+    // Convert markdown links [label](url) -> label
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    // Strip HTML tags
+    .replace(/<[^>]+>/g, " ")
+    // Strip markdown headings, blockquotes, list markers, horizontal rules
+    .replace(/^\s{0,3}(?:#{1,6}\s+|>\s*|[-*+]\s+|\d+\.\s+|---+\s*|\*\*\*+\s*)/gm, " ")
+    // Strip inline formatting markers
+    .replace(/(\*\*|__|\*|_|~~|==|`)/g, "")
+    // Collapse whitespace
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function searchNotes(
   query: string
 ): Promise<(NoteSummary & { snippet: string })[]> {
@@ -450,9 +485,10 @@ export async function searchNotes(
   if (!q) return [];
   const results: (NoteSummary & { snippet: string })[] = [];
   for (const n of NOTES) {
+    const plainContent = stripMarkdownToText(n.content);
     const titleLower = n.title.toLowerCase();
     const descLower = (n.description ?? "").toLowerCase();
-    const contentLower = n.content.toLowerCase();
+    const contentLower = plainContent.toLowerCase();
     const inTitle = titleLower.includes(q);
     const inDesc = descLower.includes(q);
     const inContent = contentLower.includes(q);
@@ -462,11 +498,11 @@ export async function searchNotes(
     const idx = contentLower.indexOf(q);
     if (idx !== -1) {
       const start = Math.max(0, idx - 40);
-      const end = Math.min(n.content.length, idx + q.length + 80);
+      const end = Math.min(plainContent.length, idx + q.length + 80);
       snippet =
         (start > 0 ? "…" : "") +
-        n.content.slice(start, end).replace(/\s+/g, " ").trim() +
-        (end < n.content.length ? "…" : "");
+        plainContent.slice(start, end).trim() +
+        (end < plainContent.length ? "…" : "");
     } else if (n.description) {
       snippet = n.description;
     }

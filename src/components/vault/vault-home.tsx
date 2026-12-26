@@ -428,56 +428,30 @@ export function VaultHome({ data }: { data: HomeData }) {
             <span className="bn-prompt" aria-hidden="true">
               $ grep -i
             </span>
-            <div className="relative min-w-[8rem] max-w-[24rem] flex-1">
-              <input
-                ref={inputRef}
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setCmdMenuDismissed(false);
-                }}
-                onKeyDown={(e) => {
-                  if (!showCmdMenu) return;
-                  if (e.key === "Escape") {
-                    e.preventDefault();
-                    setCmdMenuDismissed(true);
-                  } else if (e.key === "Enter" || e.key === "Tab") {
-                    e.preventDefault();
-                    selectCommand(matchingCommands[0].command);
-                  }
-                }}
-                placeholder="type to filter"
-                aria-label="Filter notes"
-                aria-expanded={showCmdMenu}
-                aria-autocomplete="list"
-                autoComplete="off"
-                className="w-full"
-              />
-              {showCmdMenu && (
-                <ul
-                  role="listbox"
-                  aria-label="Commands"
-                  className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-20 m-0 list-none overflow-hidden rounded-[0.375rem] border border-[var(--line)] bg-[var(--bg-1)] p-1 shadow-lg"
-                >
-                  {matchingCommands.map((cmd) => (
-                    <li key={cmd.command} role="option" aria-selected="true">
-                      <button
-                        type="button"
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => selectCommand(cmd.command)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[0.25rem] px-2.5 py-1.5 text-left font-mono text-[0.82rem] transition-colors hover:bg-white/10"
-                      >
-                        <span className="text-[var(--fg-strong)]">{cmd.command}</span>
-                        <span className="text-[0.75rem] text-[var(--fg-faint)]">
-                          {cmd.description}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            <input
+              ref={inputRef}
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setCmdMenuDismissed(false);
+              }}
+              onKeyDown={(e) => {
+                if (!showCmdMenu) return;
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  setCmdMenuDismissed(true);
+                } else if (e.key === "Enter" || e.key === "Tab") {
+                  e.preventDefault();
+                  selectCommand(matchingCommands[0].command);
+                }
+              }}
+              placeholder="type to filter"
+              aria-label="Filter notes"
+              aria-expanded={showCmdMenu}
+              aria-autocomplete="list"
+              autoComplete="off"
+            />
             <span className="bn-count">
               {isContentSearchCmd ? (
                 !contentSearchTerm ? (
@@ -499,7 +473,31 @@ export function VaultHome({ data }: { data: HomeData }) {
             </span>
           </div>
 
-          {isContentSearchCmd && !contentSearchTerm ? (
+          {showCmdMenu && (
+            <ul
+              role="listbox"
+              aria-label="Commands"
+              className="mt-2 m-0 list-none p-0"
+            >
+              {matchingCommands.map((cmd) => (
+                <li key={cmd.command} role="option" aria-selected="true">
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => selectCommand(cmd.command)}
+                    className="inline-flex cursor-pointer items-center gap-3 border-none bg-transparent p-0 py-0.5 text-left font-mono text-[0.82rem] text-[var(--fg-mid)] transition-colors hover:text-[var(--fg-strong)]"
+                  >
+                    <span className="text-[var(--fg-strong)]">{cmd.command}</span>
+                    <span className="text-[0.75rem] text-[var(--fg-faint)]">
+                      {cmd.description}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {showCmdMenu ? null : isContentSearchCmd && !contentSearchTerm ? (
             <p className="mt-8 text-sm text-[var(--fg-dim)]">
               Type a word after /search to search inside notes.
             </p>
