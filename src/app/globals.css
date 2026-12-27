@@ -1687,16 +1687,16 @@ select option {
   accent-color: var(--vault);
 }
 
-/* Custom minimal waveform audio player */
+/* Custom minimal waveform audio player — Black Notes monochrome */
 .vault-prose .audio-player {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.25rem 0;
-  padding: 0.65rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  margin: 1.4em 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
 }
 
 .vault-prose .audio-player-btn {
@@ -1706,17 +1706,18 @@ select option {
   width: 2rem;
   height: 2rem;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--vault) 15%, transparent);
-  color: var(--vault);
-  border: 1px solid color-mix(in srgb, var(--vault) 35%, transparent);
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .vault-prose .audio-player-btn:hover {
-  background: var(--vault);
-  color: var(--vault-foreground);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--fg-mid);
+  color: #ffffff;
 }
 
 .vault-prose .audio-player-bars {
@@ -1734,18 +1735,18 @@ select option {
   min-width: 2px;
   max-width: 4px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+  background: #2e2e32;
   transition: background 0.15s ease;
 }
 
 .vault-prose .audio-player-bar.is-played {
-  background: var(--vault);
+  background: #e4e4e7;
 }
 
 .vault-prose .audio-player-time {
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
-  color: var(--muted-foreground);
+  color: var(--fg-dim);
   flex-shrink: 0;
   min-width: 4.8rem;
   text-align: right;
