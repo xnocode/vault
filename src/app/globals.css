@@ -694,41 +694,44 @@
 .vault-prose video.media-embed,
 .vault-prose video.video-embed {
   max-width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  margin: 1.2em 0;
-  box-shadow: var(--shadow-md);
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  margin: 1.4em 0;
+  box-shadow: none;
   background: #000;
 }
 
 .vault-prose audio.media-embed,
 .vault-prose audio.audio-embed {
   width: 100%;
-  margin: 1.2em 0;
-  border-radius: 8px;
+  margin: 1.4em 0;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
+  color-scheme: dark;
 }
 
-/* PDF embed — dark themed container */
+/* PDF embed — flat monochrome Black Notes container */
 .vault-prose iframe.media-embed,
 .vault-prose iframe.pdf-embed {
   width: 100%;
   height: 600px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin: 1.2em 0;
-  box-shadow: var(--shadow-md);
-  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  margin: 1.4em 0;
+  box-shadow: none;
+  background: var(--bg-1);
 }
 
 /* Wrapper — keeps header + iframe together */
 .vault-prose .pdf-embed-wrapper {
   position: relative;
-  margin: 1.2em 0;
-  border-radius: 12px;
+  margin: 1.4em 0;
+  border-radius: 0.375rem;
   overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
-  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  background: var(--bg-1);
 }
 
 /* PDF header bar — icon, filename, open link */
@@ -736,18 +739,18 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.6rem 1rem;
-  background: linear-gradient(135deg, var(--surface-2), color-mix(in srgb, var(--vault) 5%, var(--surface-2)));
-  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.9rem;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
   font-size: 0.8rem;
   font-family: var(--font-mono);
-  color: var(--muted-foreground);
+  color: var(--fg-dim);
 }
 
 .vault-prose .pdf-embed-icon {
   display: inline-flex;
   align-items: center;
-  color: var(--vault);
+  color: var(--fg-faint);
   flex-shrink: 0;
 }
 
@@ -761,24 +764,24 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--foreground);
+  color: var(--fg);
   font-weight: 500;
 }
 
-/* "Open" pill button in the header bar */
+/* "Open" button in the header bar */
 .vault-prose .pdf-embed-open {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   font-size: 0.72rem;
-  color: var(--vault) !important;
+  color: var(--fg-dim) !important;
   border-bottom: none !important;
   text-decoration: none !important;
-  padding: 0.2rem 0.6rem;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--vault) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--vault) 28%, transparent);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.25rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-weight: 500;
@@ -786,10 +789,10 @@
 }
 
 .vault-prose .pdf-embed-open:hover {
-  background: color-mix(in srgb, var(--vault) 24%, transparent);
-  border-color: color-mix(in srgb, var(--vault) 50%, transparent);
-  color: var(--vault-hover) !important;
-  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--vault) 30%, transparent);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--fg-mid);
+  color: var(--fg-strong) !important;
+  box-shadow: none;
 }
 
 /* The iframe itself */
@@ -811,30 +814,28 @@
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--vault) 18%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--vault) 40%, transparent);
-  color: var(--vault) !important;
+  padding: 0.38rem 0.7rem;
+  border-radius: 0.375rem;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--fg) !important;
   font-size: 0.72rem;
   font-family: var(--font-mono);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none !important;
   border-bottom: none !important;
-  letter-spacing: 0.03em;
-  box-shadow: 0 2px 12px -2px rgba(0, 0, 0, 0.5), 0 0 0 0 color-mix(in srgb, var(--vault) 0%, transparent);
+  letter-spacing: 0.02em;
+  box-shadow: none;
   backdrop-filter: blur(8px);
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    box-shadow 0.2s ease, transform 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   pointer-events: auto;
 }
 
 .vault-prose .pdf-embed-wrapper .pdf-float-open:hover {
-  background: color-mix(in srgb, var(--vault) 28%, var(--surface));
-  border-color: color-mix(in srgb, var(--vault) 65%, transparent);
-  color: var(--vault-hover) !important;
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.6), 0 0 14px -4px color-mix(in srgb, var(--vault) 40%, transparent);
-  transform: translateY(-1px);
+  background: rgba(0, 0, 0, 0.92);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff !important;
+  box-shadow: none;
 }
 
 .vault-prose .pdf-embed-wrapper .pdf-float-open svg {
@@ -907,35 +908,53 @@
    CALLOUTS  (Obsidian-flavored)
    ============================================ */
 .callout {
-  --callout-color: var(--callout-note);
-  --callout-border: color-mix(in srgb, var(--callout-color) 38%, transparent);
-  --callout-bg: color-mix(in srgb, var(--callout-color) 8%, transparent);
-  --callout-glow: color-mix(in srgb, var(--callout-color) 12%, transparent);
-  border: 1px solid var(--callout-border);
-  background: linear-gradient(135deg, var(--callout-bg), color-mix(in srgb, var(--callout-color) 4%, transparent));
-  border-radius: 10px;
-  margin: 1.5em 0;
-  padding: 0 1.1rem;
-  overflow: hidden;
+  --callout-color: var(--fg-dim, #a1a1aa);
+  border: none;
+  border-left: 2px solid #71717a;
+  background: rgba(255, 255, 255, 0.028);
+  border-radius: 0 0.375rem 0.375rem 0;
+  margin: 1.65em 0;
+  padding: 0.9rem 1.2rem 0.95rem;
   position: relative;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.02);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .callout:hover {
-  border-color: color-mix(in srgb, var(--callout-color) 55%, transparent);
-  box-shadow: 0 3px 12px -2px color-mix(in srgb, var(--callout-color) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.042);
 }
 
-.callout::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--callout-color), color-mix(in srgb, var(--callout-color) 60%, transparent));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--callout-color) 50%, transparent);
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  border-left-color: #d4d4d8;
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="attention"],
+.callout[data-callout="caution"],
+.callout[data-callout="failure"],
+.callout[data-callout="missing"],
+.callout[data-callout="fail"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  border-left: 2px dashed #a1a1aa;
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  border-left: 2px dotted #71717a;
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  border-left: 1px solid #3f3f46;
+  font-style: italic;
 }
 
 .callout[data-callout="note"] {
@@ -1004,14 +1023,23 @@
 .callout-title {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 0 0.55rem;
+  gap: 0.4rem;
+  padding: 0 0 0.4rem;
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  color: var(--callout-color);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--fg-dim, #a1a1aa);
   cursor: default;
-  filter: brightness(1.05);
+}
+
+.callout[data-callout="tip"] .callout-title,
+.callout[data-callout="hint"] .callout-title,
+.callout[data-callout="important"] .callout-title,
+.callout[data-callout="success"] .callout-title,
+.callout[data-callout="check"] .callout-title,
+.callout[data-callout="done"] .callout-title {
+  color: #f4f4f5;
 }
 
 .callout.collapsible .callout-title {
@@ -1020,28 +1048,50 @@
 }
 
 .callout-title-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--callout-color) 18%, transparent);
-  font-size: 0.95rem;
-  line-height: 1;
+  display: none;
 }
 
 .callout-title-text {
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.callout-title-text::before {
+  content: "";
+}
+
+.callout-title-text::after {
+  content: "";
+}
+
+.callout[data-callout="warning"] .callout-title-text::before,
+.callout[data-callout="caution"] .callout-title-text::before,
+.callout[data-callout="attention"] .callout-title-text::before {
+  content: "! ";
+  color: #e4e4e7;
+}
+
+.callout[data-callout="danger"] .callout-title-text::before,
+.callout[data-callout="error"] .callout-title-text::before,
+.callout[data-callout="failure"] .callout-title-text::before,
+.callout[data-callout="bug"] .callout-title-text::before {
+  content: "× ";
+  color: #e4e4e7;
+}
+
+.callout[data-callout="question"] .callout-title-text::before,
+.callout[data-callout="help"] .callout-title-text::before,
+.callout[data-callout="faq"] .callout-title-text::before {
+  content: "? ";
+  color: #a1a1aa;
 }
 
 .callout-fold-icon {
   margin-left: auto;
   transition: transform 0.2s ease;
-  opacity: 0.6;
+  opacity: 0.55;
   font-size: 0.7rem;
 }
 
@@ -1054,7 +1104,10 @@
 }
 
 .callout-content {
-  padding-bottom: 0.95rem;
+  padding-bottom: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #e4e4e7;
 }
 
 .callout-content> :first-child {
@@ -1453,15 +1506,6 @@ html.vault-boot::after {
 .vault-prose .transclusion .transclusion {
   margin: 0.75em 0;
   font-size: 0.95em;
-}
-
-/* Callout micro-interaction */
-.callout {
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.callout.collapsible:hover {
-  border-color: var(--callout-border);
 }
 
 /* Smooth content fade on view transitions */
@@ -2142,13 +2186,6 @@ select option {
 
 .backlink-item a.internal-link:hover {
   color: var(--fg-strong);
-}
-
-/* Subtle clean callout styling */
-.callout {
-  border-radius: 0 0.25rem 0.25rem 0;
-  background: var(--bg-1);
-  box-shadow: none;
 }
 
 /* ============================================================
