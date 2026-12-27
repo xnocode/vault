@@ -28,6 +28,19 @@ function getYear(iso: string | null | undefined): string {
  * Extracts unique images from published note HTML payloads at runtime,
  * rendered in an ellie.wtf / Black Notes justified gallery with lightbox.
  */
+function isCloudinaryUrl(src: string): boolean {
+  try {
+    const parsed = new URL(src);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return false;
+    }
+    const host = parsed.hostname.toLowerCase();
+    return host === "cloudinary.com" || host.endsWith(".cloudinary.com");
+  } catch {
+    return false;
+  }
+}
+
 export function PhotosView({ notes }: { notes: NoteSummary[] }) {
   const [photos, setPhotos] = useState<PhotoItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -75,7 +88,7 @@ export function PhotosView({ notes }: { notes: NoteSummary[] }) {
                     .replace(/,\s*\d+\s*x\s*\d+\s*$/i, "")
                     .trim();
                   if (
-                    src.includes("cloudinary.com") ||
+                    isCloudinaryUrl(src) ||
                     src.startsWith("/content-assets/") ||
                     IMAGE_EXT_RE.test(src)
                   ) {
