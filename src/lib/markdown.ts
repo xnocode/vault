@@ -385,7 +385,8 @@ export function remarkObsidianTypography() {
       (node as Text).value = text
         // Arrows — longer tokens first to avoid partial matches
         .replace(/<->/g, "↔")
-        .replace(/-->/g, "→")
+        .split("-->")
+        .join("→")
         .replace(/->/g, "→")
         .replace(/<-/g, "←")
         // Em dash before en dash (three before two)

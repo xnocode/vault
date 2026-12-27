@@ -8,13 +8,20 @@ export interface TocItem {
   level: number;
 }
 
+const HTML_ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&#x27;": "'",
+};
+
 function decodeHtmlEntities(str: string): string {
-  return str
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
+  return str.replace(
+    /&(?:amp|lt|gt|quot|#39|#x27);/g,
+    (entity) => HTML_ENTITIES[entity] ?? entity
+  );
 }
 
 /** Extract a table-of-contents from rendered HTML (h1-h4 with ids). */
