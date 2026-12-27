@@ -14,15 +14,19 @@ function escapeXml(s: string): string {
 export async function GET() {
   const notes = await listNotes({ sort: "newest", limit: 20 });
 
-  // Use the request origin or fallback to env var
-  const siteUrl =
+  // Use configured site URL, normalizing VERCEL_URL with https:// when needed
+  const rawSiteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.VERCEL_URL ||
-    "http://localhost:3000";
+    (process.env.VERCEL_URL
+      ? process.env.VERCEL_URL.startsWith("http")
+        ? process.env.VERCEL_URL
+        : `https://${process.env.VERCEL_URL}`
+      : "https://xnocode.vercel.app");
+  const siteUrl = rawSiteUrl.replace(/\/+$/, "");
 
   const items = notes
     .map((n) => {
-      const url = `${siteUrl}/?p=${encodeURIComponent(n.slug)}`;
+      const url = `${siteUrl}/${encodeURIComponent(n.slug)}`;
       const pubDate = n.publishDate
         ? new Date(n.publishDate).toUTCString()
         : new Date(n.createdAt).toUTCString();
