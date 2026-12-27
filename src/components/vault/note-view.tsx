@@ -263,7 +263,7 @@ export function NoteView({
 
           mermaid.initialize({
             startOnLoad: false,
-            securityLevel: "loose",
+            securityLevel: "strict",
             theme: isDark ? "dark" : "default",
             fontFamily: resolvedMono,
             flowchart: {

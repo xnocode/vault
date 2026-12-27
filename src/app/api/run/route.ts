@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -301,6 +302,9 @@ async function runWithJudge0(
 }
 
 export async function POST(req: NextRequest) {
+  const rl = rateLimit(`run:${getClientIp(req)}`, 20, 60 * 1000);
+  if (!rl.ok) return tooManyRequests(rl.retryAfter);
+
   try {
     const body = (await req.json()) as RunRequest;
     const { code, language, input } = body;

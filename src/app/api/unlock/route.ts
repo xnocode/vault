@@ -5,8 +5,12 @@ import {
   createUnlockToken,
   verifySiteLockPassword,
 } from "@/lib/site-lock";
+import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const rl = rateLimit(`unlock:${getClientIp(request)}`, 10, 15 * 60 * 1000);
+  if (!rl.ok) return tooManyRequests(rl.retryAfter);
+
   try {
     const body = (await request.json().catch(() => null)) as
       | { password?: string }
