@@ -45,6 +45,11 @@ export const metadata: Metadata = {
     title: "xnocode",
   },
   manifest: "/manifest.webmanifest",
+  alternates: {
+    types: {
+      "application/rss+xml": "/api/rss",
+    },
+  },
   openGraph: {
     title: "xnocode~",
     description: "Notes grown in Obsidian, published with a single command.",
