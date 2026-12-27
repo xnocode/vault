@@ -109,8 +109,7 @@ Configure these in **Vercel Dashboard → `vault` → Settings → Environment V
 - `NEXTAUTH_SECRET` — session signing secret
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — admin sign-in credentials
 - `DATABASE_URL` — PostgreSQL connection string (if using comments / drafts / Taskwarrior APIs)
-- `GEMINI_API_KEY` — AI search & Telegram OCR (optional)
-- `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` — Telegram bot webhook (optional)
+- `GEMINI_API_KEY` — AI search (optional)
 
 ## Part 3: Quick Reference
 
