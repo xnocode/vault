@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { navigate } from "./vault-link";
 import { ArrowUp } from "lucide-react";
 
@@ -28,7 +28,8 @@ import { ArrowUp } from "lucide-react";
  */
 export function ReadingProgress() {
   const sp = useSearchParams();
-  const currentSlug = sp.get("p");
+  const pathname = usePathname();
+  const currentSlug = sp.get("p") || (pathname && pathname !== "/" ? pathname : null);
   const isNote = !!currentSlug;
 
   const barRef = useRef<HTMLDivElement>(null);
@@ -38,11 +39,6 @@ export function ReadingProgress() {
   // Scroll handler — updates the progress bar via DOM and toggles the
   // scroll-to-top button visibility (throttled via rAF).
   useEffect(() => {
-    if (!isNote) {
-      if (barRef.current) barRef.current.style.width = "0%";
-      if (topBtnRef.current) topBtnRef.current.style.display = "none";
-      return;
-    }
     let ticking = false;
     let lastShow = false;
     const update = () => {
@@ -52,11 +48,12 @@ export function ReadingProgress() {
       const scrollHeight = el.scrollHeight - el.clientHeight;
       const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
       const clamped = Math.min(100, Math.max(0, pct));
+      const hasNote = isNote || !!document.getElementById("note-content");
       if (barRef.current) {
-        barRef.current.style.width = clamped + "%";
-        barRef.current.style.opacity = "1";
+        barRef.current.style.width = hasNote ? clamped + "%" : "0%";
+        barRef.current.style.opacity = hasNote ? "1" : "0";
       }
-      const shouldShow = scrollTop > 600;
+      const shouldShow = hasNote && scrollTop > 300;
       if (shouldShow !== lastShow) {
         lastShow = shouldShow;
         setShowTop(shouldShow);
@@ -160,11 +157,10 @@ export function ReadingProgress() {
       {/* Reading progress bar */}
       <div
         ref={barRef}
-        className="fixed left-0 top-0 z-50 h-[2px] bg-vault transition-[width] duration-150 ease-out"
+        className="fixed left-0 top-0 z-50 h-[2px] bg-[var(--fg-strong)] transition-[width] duration-150 ease-out"
         style={{
           width: "0%",
-          opacity: isNote ? 1 : 0,
-          boxShadow: "0 0 8px rgba(132,165,157,0.5)",
+          opacity: 0,
         }}
         aria-hidden="true"
       />
@@ -175,9 +171,9 @@ export function ReadingProgress() {
           ref={topBtnRef}
           type="button"
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/90 text-muted-foreground shadow-lg backdrop-blur-md transition-all hover:border-vault/50 hover:text-vault vault-fade-in"
+          className="fixed bottom-6 right-6 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/80 text-[var(--fg-dim)] backdrop-blur-xl transition-colors hover:border-white/25 hover:text-[var(--fg-strong)] vault-fade-in"
           aria-label="Scroll to top"
-          title="Scroll to top"
+          title="Back to top"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

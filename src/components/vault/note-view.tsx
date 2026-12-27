@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { NoteDetail, NoteSummary, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
+import { NoteIndex } from "./note-index";
 import { LocalGraph } from "./local-graph";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
@@ -812,6 +813,9 @@ export function NoteView({
           </div>
         )}
       </header>
+
+      {/* Floating bottom-right section menu (portaled to body) */}
+      <NoteIndex items={tocItems} />
 
       {/* Content */}
       <>
