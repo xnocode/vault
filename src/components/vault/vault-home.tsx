@@ -583,7 +583,7 @@ export function VaultHome({ data }: { data: HomeData }) {
 
         {/* ---------- Side column (interactive 3D particle orb → click to open graph) ---------- */}
         <aside className="bn-side-col hidden lg:block">
-          <VaultOrb onOpenGraph={() => setGraphOpen(true)} />
+          <VaultOrb graph={data.graph} onOpenGraph={() => setGraphOpen(true)} />
         </aside>
       </div>
 
