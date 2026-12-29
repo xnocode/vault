@@ -375,7 +375,7 @@ export function VaultHome({ data }: { data: HomeData }) {
         <div className="bn-main-col">
           {/* Bio at top of main column (with compact 3D orb beside it on mobile) */}
           <div className="flex items-start gap-4 mb-3">
-            <div className="h-20 w-20 flex-shrink-0 lg:hidden">
+            <div className="h-24 w-24 flex-shrink-0 lg:hidden">
               {isDesktop === false && (
                 <VaultOrb graph={data.graph} onOpenGraph={() => setGraphOpen(true)} />
               )}

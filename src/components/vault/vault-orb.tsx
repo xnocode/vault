@@ -353,6 +353,9 @@ export function VaultOrb({
               trailGeometry.dispose();
               trailMaterial.dispose();
             },
+            setDensity(value: number) {
+              trailMaterial.uniforms.density.value = value;
+            },
           };
         });
 
@@ -418,6 +421,11 @@ export function VaultOrb({
           camera.bottom = -camera.top;
           camera.updateProjectionMatrix();
           renderer.setSize(width, height);
+          const scale = clamp(Math.min(width, height) / 320, 0.32, 1.25);
+          const scaledDensity = renderer.getPixelRatio() * scale;
+          material.uniforms.density.value = scaledDensity;
+          dotsMaterial.uniforms.density.value = scaledDensity;
+          orbiters.forEach((orbiter) => orbiter.setDensity(scaledDensity));
           draw();
         };
         const resizeObserver = new ResizeObserver(resize);
