@@ -59,8 +59,8 @@ export function VaultOrbModal({
 
   const rotation = useRef({ x: 0.16, y: 0 });
   const targetRotation = useRef({ x: 0.16, y: 0 });
-  const zoomRef = useRef(1.0);
-  const targetZoomRef = useRef(1.0);
+  const zoomRef = useRef(1.65);
+  const targetZoomRef = useRef(1.65);
   const pointer = useRef({ x: 0, y: 0, active: false });
   const resetRef = useRef<() => void>(() => {});
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
@@ -128,6 +128,83 @@ export function VaultOrbModal({
 
         const constellation = new T.Group();
         scene.add(constellation);
+
+        // --- 0. Deep-space parallax starfield (2 depth layers, rotates & drifts slower than orb) ---
+        const starLayers = [
+          { count: 650, minR: 3.4, maxR: 5.8, size: 1.3, opacity: 0.34, rotScale: 0.14, drift: 0.05 },
+          { count: 280, minR: 2.3, maxR: 3.9, size: 2.1, opacity: 0.52, rotScale: 0.32, drift: 0.12 },
+        ].map(({ count, minR, maxR, size, opacity, rotScale, drift }, layerIdx) => {
+          const pos = new Float32Array(count * 3);
+          const seedArr = new Float32Array(count);
+          let s = 9187 + layerIdx * 4099;
+          const rand = () => {
+            s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+          for (let i = 0; i < count; i++) {
+            const z = 2 * rand() - 1;
+            const r = Math.sqrt(Math.max(0, 1 - z * z));
+            const theta = rand() * Math.PI * 2;
+            const radius = minR + rand() * (maxR - minR);
+            pos[i * 3] = Math.cos(theta) * r * radius;
+            pos[i * 3 + 1] = Math.sin(theta) * r * radius;
+            pos[i * 3 + 2] = z * radius;
+            seedArr[i] = rand();
+          }
+          const geo = new T.BufferGeometry();
+          geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+          geo.setAttribute("aSeed", new T.BufferAttribute(seedArr, 1));
+          const mat = new T.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: T.AdditiveBlending,
+            uniforms: {
+              density: { value: renderer.getPixelRatio() },
+              time: { value: 0 },
+              baseSize: { value: size },
+              baseOpacity: { value: opacity },
+            },
+            vertexShader: `
+              attribute float aSeed;
+              uniform float density;
+              uniform float time;
+              uniform float baseSize;
+              uniform float baseOpacity;
+              varying float vAlpha;
+              varying float vTint;
+              void main() {
+                float twinkle = 0.62 + 0.38 * sin(aSeed * 120.0 + time * (0.45 + aSeed * 1.1));
+                vAlpha = baseOpacity * (0.35 + 0.65 * aSeed) * twinkle;
+                vTint = aSeed;
+                gl_PointSize = density * baseSize * (0.55 + aSeed * 0.9);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              varying float vAlpha;
+              varying float vTint;
+              void main() {
+                float d = length(gl_PointCoord - 0.5) * 2.0;
+                float edge = 1.0 - smoothstep(0.0, 1.0, d);
+                float core = pow(edge, 2.2);
+                vec3 color = mix(vec3(0.68, 0.76, 0.92), vec3(0.98, 0.98, 1.0), vTint);
+                gl_FragColor = vec4(color, core * vAlpha);
+              }
+            `,
+          });
+          const points = new T.Points(geo, mat);
+          scene.add(points);
+          return {
+            points,
+            mat,
+            rotScale,
+            drift,
+            dispose() {
+              geo.dispose();
+              mat.dispose();
+            },
+          };
+        });
 
         // --- 1. Subtle meridian/latitude sphere wireframe (gives 3D depth without fake dots) ---
         const ringDisposables: Array<{ dispose: () => void }> = [];
@@ -638,8 +715,8 @@ export function VaultOrbModal({
             setHoveredInfo(null);
           }
 
-          // Labels naturally fade in as you zoom in (like the original 2D graph)
-          const zoomAlpha = clamp((zoomRef.current - 1.15) / 0.55, 0, 1);
+          // Labels naturally visible on open (zoom 1.65) and fade out when zoomed out
+          const zoomAlpha = clamp((zoomRef.current - 1.05) / 0.45, 0, 1);
           if (zoomAlpha <= 0.01 && !activeId) {
             setLabelItems((prev) => (prev.length === 0 ? prev : []));
             return;
@@ -698,6 +775,10 @@ export function VaultOrbModal({
           dustMat.uniforms.density.value = scaledDensity;
           nodeMat.uniforms.density.value = scaledDensity;
           orbiters.forEach((o) => o.setDensity(scaledDensity));
+          const starDensity = dpr * clamp(minSide / 720, 0.75, 1.25);
+          starLayers.forEach((l) => {
+            l.mat.uniforms.density.value = starDensity;
+          });
         };
 
         let frame = 0;
@@ -731,6 +812,16 @@ export function VaultOrbModal({
           constellation.rotation.y = rotation.current.y;
           constellation.updateMatrixWorld();
 
+          const parallaxDriftX = pointer.current.active ? pointer.current.x : 0;
+          const parallaxDriftY = pointer.current.active ? pointer.current.y : 0;
+          const starZoomScale = Math.pow(zoomRef.current, -0.18);
+          starLayers.forEach((l) => {
+            l.mat.uniforms.time.value = elapsed;
+            l.points.rotation.x = rotation.current.x * l.rotScale - parallaxDriftY * l.drift * 0.45;
+            l.points.rotation.y = rotation.current.y * l.rotScale + parallaxDriftX * l.drift * 0.45;
+            l.points.scale.setScalar(starZoomScale);
+          });
+
           dustMat.uniforms.time.value = elapsed;
           edgeMat.uniforms.time.value = elapsed;
           orbiters.forEach((o) => o.update(elapsed));
@@ -755,7 +846,7 @@ export function VaultOrbModal({
 
         resetRef.current = () => {
           targetRotation.current = { x: 0.16, y: 0 };
-          targetZoomRef.current = 1.0;
+          targetZoomRef.current = 1.65;
           for (let i = 0; i < totalNodes; i++) {
             nodePositions[i].copy(defaultPositions[i]);
             nodePosArr[i * 3] = defaultPositions[i].x;
@@ -993,6 +1084,7 @@ export function VaultOrbModal({
           edgeGeo.dispose();
           edgeMat.dispose();
           orbiters.forEach((o) => o.dispose());
+          starLayers.forEach((l) => l.dispose());
           renderer.dispose();
           renderer.domElement.remove();
           resetRef.current = () => {};
