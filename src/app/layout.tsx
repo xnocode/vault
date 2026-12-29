@@ -1,25 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { PwaRegister } from "@/components/vault/pwa";
 import { OfflineIndicator } from "@/components/vault/offline-indicator";
-
-/* Black Notes typography: Atkinson Hyperlegible Mono + JetBrains Mono. */
-const monoFont = Atkinson_Hyperlegible_Mono({
-  variable: "--font-mono-base",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const mono2Font = JetBrains_Mono({
-  variable: "--font-mono-2",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xnocode.vercel.app"),
@@ -79,6 +63,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="dark">
       <head>
+        {/* Black Notes typography loaded via Google Fonts stylesheet (avoids Next 16 Turbopack next/font/google bug) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        />
         {/* Deep-link boot veil — the page is static and always ships the home
             view; when a note/view link is opened directly (?p=, ?view=, ?tag=,
             ?q=), hide the app until the client router renders the right view,
@@ -108,9 +103,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${monoFont.variable} ${mono2Font.variable} antialiased bg-background text-foreground font-sans`}
-      >
+      <body className="antialiased bg-background text-foreground font-sans">
         {children}
         <Toaster />
         <PwaRegister />

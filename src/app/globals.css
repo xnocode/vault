@@ -153,6 +153,8 @@
   --callout-quote: #60a5fa;
 
   /* Font variables globally available (including portals & Mermaid) */
+  --font-mono-base: "Atkinson Hyperlegible Mono";
+  --font-mono-2: "JetBrains Mono";
   --font-sans: var(--font-mono-base), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-serif: var(--font-mono-base), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-mono: var(--font-mono-2), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -163,6 +165,8 @@
 /* The app always ships the dark class; keep the variant hook alive. */
 .dark {
   /* Font variables globally available (including portals & Mermaid) */
+  --font-mono-base: "Atkinson Hyperlegible Mono";
+  --font-mono-2: "JetBrains Mono";
   --font-sans: var(--font-mono-base), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-serif: var(--font-mono-base), ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-mono: var(--font-mono-2), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
