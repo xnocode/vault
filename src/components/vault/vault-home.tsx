@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VaultLink } from "./vault-link";
 import { GraphViewWrapper } from "./graph-view-wrapper";
+import { VaultOrb } from "./vault-orb";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 
@@ -580,15 +581,9 @@ export function VaultHome({ data }: { data: HomeData }) {
           )}
         </div>
 
-        {/* ---------- Side column (portrait → click to open interactive graph) ---------- */}
+        {/* ---------- Side column (interactive 3D particle orb → click to open graph) ---------- */}
         <aside className="bn-side-col hidden lg:block">
-          <img
-            src="/portrait.jpg"
-            alt="Knowledge graph preview — click to open."
-            title="Open knowledge graph"
-            onClick={() => setGraphOpen(true)}
-            className="h-auto w-full rounded-[0.25rem] cursor-pointer transition-opacity hover:opacity-85"
-          />
+          <VaultOrb onOpenGraph={() => setGraphOpen(true)} />
         </aside>
       </div>
 
