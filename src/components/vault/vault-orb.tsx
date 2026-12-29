@@ -7,7 +7,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { GraphData } from "@/lib/notes";
 
-const FALLBACK_SRC = "/portrait.jpg";
 const clamp = (n: number, min: number, max: number) =>
   Math.max(min, Math.min(max, n));
 const arrows: Record<string, [number, number]> = {
@@ -46,7 +45,6 @@ export function VaultOrb({
   } | null>(null);
 
   const [ready, setReady] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -498,25 +496,6 @@ export function VaultOrb({
         aria-hidden="true"
         className="pointer-events-none absolute inset-[3%] rounded-full border border-[#9098ab13]"
       />
-
-      {!imageFailed ? (
-        <img
-          src={FALLBACK_SRC}
-          alt="Vault constellation preview"
-          onClick={() => onOpenGraph?.()}
-          onError={() => setImageFailed(true)}
-          className={`absolute inset-0 size-full cursor-pointer object-contain mix-blend-screen ${
-            ready ? "invisible" : ""
-          }`}
-        />
-      ) : (
-        !ready && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-[16%] rounded-full border border-[var(--line)] bg-[radial-gradient(circle_at_30%_28%,#b0b0ba,#2b2b30_38%,#09090a_68%,#000_77%)]"
-          />
-        )
-      )}
 
       <div
         ref={hostRef}
