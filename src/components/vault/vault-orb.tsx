@@ -489,23 +489,6 @@ export function VaultOrb({
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[320px]">
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_51%,#222632_0%,#111318_26%,transparent_66%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#666a783d_0.7px,transparent_0.9px)] bg-[length:13px_13px] [mask-image:radial-gradient(ellipse,#000_19%,transparent_82%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-[#9098ab22]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[3%] rounded-full border border-[#9098ab13]"
-      />
-
-      <div
         ref={hostRef}
         role={ready ? "group" : undefined}
         aria-label={

@@ -6,8 +6,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VaultLink } from "./vault-link";
-import { GraphViewWrapper } from "./graph-view-wrapper";
 import { VaultOrb } from "./vault-orb";
+import { VaultOrbModal } from "./vault-orb-modal";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 
@@ -601,7 +601,7 @@ export function VaultHome({ data }: { data: HomeData }) {
         © 2026 xnocode
       </footer>
 
-      {/* ---------- Interactive Graph Modal (borderless transparent glass) ---------- */}
+      {/* ---------- Interactive 3D Three.js Constellation Graph Modal ---------- */}
       <dialog
         ref={graphDialogRef}
         aria-label="Knowledge graph"
@@ -612,27 +612,10 @@ export function VaultHome({ data }: { data: HomeData }) {
           e.preventDefault();
           setGraphOpen(false);
         }}
-        className="m-0 h-screen w-screen max-h-none max-w-none border-none bg-black/85 p-0 text-[var(--fg)] backdrop-blur-md backdrop:bg-black/40"
+        className="m-0 h-screen w-screen max-h-none max-w-none border-none bg-black p-0 text-[var(--fg)] backdrop:bg-black/80"
       >
         {graphOpen && (
-          <div className="relative flex h-full w-full items-center justify-center">
-            <button
-              type="button"
-              onClick={() => setGraphOpen(false)}
-              aria-label="Close graph"
-              className="fixed top-4 right-5 z-20 cursor-pointer border-none bg-transparent p-2 font-mono text-3xl leading-none text-white/70 transition-colors hover:text-white"
-            >
-              ×
-            </button>
-            <div className="h-full w-full">
-              <GraphViewWrapper
-                nodes={graph.nodes}
-                edges={graph.edges}
-                height={typeof window !== "undefined" ? window.innerHeight : 720}
-                className="!border-0 !bg-transparent !rounded-none"
-              />
-            </div>
-          </div>
+          <VaultOrbModal graph={graph} onClose={() => setGraphOpen(false)} />
         )}
       </dialog>
     </div>
