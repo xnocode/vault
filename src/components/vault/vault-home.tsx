@@ -137,8 +137,17 @@ export function VaultHome({ data }: { data: HomeData }) {
   const [cmdMenuDismissed, setCmdMenuDismissed] = useState(false);
   const hydratedFilters = useRef(false);
   const [graphOpen, setGraphOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const graphDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Hydrate saved homepage filters after mount (hydration-safe)
   useEffect(() => {
@@ -364,15 +373,13 @@ export function VaultHome({ data }: { data: HomeData }) {
       {/* ---------- Two-column editorial layout (exact black-notes.html#/) ---------- */}
       <div className="bn-homepage">
         <div className="bn-main-col">
-          {/* Bio at top of main column (with compact portrait beside it on mobile) */}
+          {/* Bio at top of main column (with compact 3D orb beside it on mobile) */}
           <div className="flex items-start gap-4 mb-3">
-            <img
-              src="/portrait.jpg"
-              alt="Knowledge graph preview — click to open."
-              title="Open knowledge graph"
-              onClick={() => setGraphOpen(true)}
-              className="h-20 w-20 flex-shrink-0 rounded-[0.25rem] object-cover cursor-pointer transition-opacity hover:opacity-85 lg:hidden"
-            />
+            <div className="h-20 w-20 flex-shrink-0 lg:hidden">
+              {isDesktop === false && (
+                <VaultOrb graph={data.graph} onOpenGraph={() => setGraphOpen(true)} />
+              )}
+            </div>
             <p className="bn-bio !mb-0">
               Death takes the traveler, never the road. So I keep my journeys,
               my quiet notes, and my unfinished answers on this black page,
@@ -583,7 +590,9 @@ export function VaultHome({ data }: { data: HomeData }) {
 
         {/* ---------- Side column (interactive 3D particle orb → click to open graph) ---------- */}
         <aside className="bn-side-col hidden lg:block">
-          <VaultOrb graph={data.graph} onOpenGraph={() => setGraphOpen(true)} />
+          {isDesktop !== false && (
+            <VaultOrb graph={data.graph} onOpenGraph={() => setGraphOpen(true)} />
+          )}
         </aside>
       </div>
 
