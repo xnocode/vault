@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "xnocode~",
+    name: "xnocode",
     short_name: "xnocode",
     description:
       "Notes, essays, and ideas grown in Obsidian and published with a single command.",
@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#151515",
-    theme_color: "#151515",
+    background_color: "#000000",
+    theme_color: "#000000",
     categories: ["education", "productivity", "reading"],
     icons: [
       {

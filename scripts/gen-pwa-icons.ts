@@ -29,6 +29,8 @@ async function main() {
   const svg = readFileSync(LOGO, "utf8");
   console.log("Generating PWA icons from public/logo.svg …");
 
+  await render(svg, 48, "public/favicon-48x48.png");
+  await render(svg, 96, "public/favicon-96x96.png");
   await render(svg, 192, "public/icon-192.png");
   await render(svg, 512, "public/icon-512.png");
   await render(svg, 180, "public/apple-touch-icon.png");
@@ -45,7 +47,7 @@ async function main() {
       width: 512,
       height: 512,
       channels: 4,
-      background: { r: 0x15, g: 0x15, b: 0x15, alpha: 1 },
+      background: { r: 0x00, g: 0x00, b: 0x00, alpha: 1 },
     },
   })
     .png()

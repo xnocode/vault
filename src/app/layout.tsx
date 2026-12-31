@@ -7,7 +7,7 @@ import { OfflineIndicator } from "@/components/vault/offline-indicator";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xnocode.vercel.app"),
-  title: "xnocode~",
+  title: "xnocode",
   description:
     "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   keywords: [
@@ -20,7 +20,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "xnocode" }],
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon-48x48.png",
     apple: "/apple-touch-icon.png",
   },
   appleWebApp: {
@@ -35,14 +42,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "xnocode~",
+    title: "xnocode",
     description: "Notes grown in Obsidian, published with a single command.",
     siteName: "xnocode",
+    url: "https://xnocode.vercel.app/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "xnocode~",
+    title: "xnocode",
     description: "Notes grown in Obsidian, published with a single command.",
   },
   verification: {
@@ -90,8 +98,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "xnocode~",
-              url: "https://xnocode.vercel.app",
+              name: "xnocode",
+              alternateName: ["xnocode~", "xnocode.vercel.app"],
+              url: "https://xnocode.vercel.app/",
               description:
                 "A quiet corner of the internet for notes, essays, photos, and ideas.",
               author: {

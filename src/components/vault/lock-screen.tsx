@@ -120,15 +120,6 @@ function FrostedSiteBackground() {
               ))}
             </div>
           </div>
-
-          <div className="hidden flex-1 lg:block">
-            <img
-              src="/portrait.jpg"
-              alt=""
-              draggable={false}
-              className="h-auto w-full rounded opacity-90"
-            />
-          </div>
         </div>
       </div>
 
