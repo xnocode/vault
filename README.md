@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" alt="xnocode" width="76" height="76" />
+  <img src="public/logo.svg" alt="xnocode" width="72" height="72" />
 </p>
 
 <h1 align="center">xnocode</h1>
@@ -14,11 +14,35 @@
 
 ## What's Inside
 
-- **Posts & Notes** — longer reflections alongside shorter everyday notes, organized cleanly by year.
-- **Photos** — moments and visuals collected from around the site, easy to browse and swipe through on desktop or mobile.
-- **Search** — quickly find any thought or essay across the page.
-- **Connections** — explore how different ideas link together through the interactive map on the homepage and related reading at the bottom of each note.
-- **Offline Reading** — notes you've already opened stay available even without a connection.
+- **Posts & Notes** — longer reflections alongside shorter everyday notes written in Obsidian, organized cleanly by year.
+- **Photos** — moments and visuals collected across the vault, browsable on desktop and mobile.
+- **Search & Command Palette** — fast client-side search (`⌘K`) across all notes, tags, and views.
+- **Connections** — interactive knowledge graph, wikilinks, backlinks, and related reading at the bottom of each note.
+- **Interactive Code Blocks** — run snippets directly inside notes via `/api/run` (Codapi, Wandbox, and Judge0 fallback).
+- **Offline Reading & PWA** — installable app with service worker caching so opened notes remain available offline.
+- **RSS & Sitemap** — live feeds at `/api/rss` and `/sitemap.xml`.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript · Bun · Vercel
+
+## Local Development
+
+```bash
+bun install
+bun run publish   # build static note data from content/
+bun run dev       # start dev server on http://localhost:3000
+```
+
+### Common Commands
+
+| Command | Description |
+| --- | --- |
+| `bun run publish` | Compile Obsidian markdown from `content/` into static JSON under `src/data/` |
+| `bun run scripts/gen-pwa-icons.ts` | Regenerate all PNG favicons and PWA icons from `public/logo.svg` |
+| `bun run build` | Generate Prisma client and build the production Next.js app |
+| `bun run lint` | Run ESLint |
+| `bun run deploy` | Publish notes, commit, and push (triggers Vercel deploy) |
 
 ## A Quick Note
 
