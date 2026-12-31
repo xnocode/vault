@@ -13,7 +13,7 @@ export const runtime = "edge";
  */
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const rawTitle = (searchParams.get("title") ?? "xnocode~").trim();
+  const rawTitle = (searchParams.get("title") ?? "xnocode").trim();
   const title = rawTitle.slice(0, 90);
   const slug = (searchParams.get("slug") ?? "").trim().slice(0, 60);
   const date = (searchParams.get("date") ?? "").trim().slice(0, 32);

@@ -283,7 +283,7 @@ export function VaultClientRouter({ data }: Props) {
 
   // Dynamic browser tab title follows whatever the reader is viewing.
   useEffect(() => {
-    const base = "xnocode~";
+    const base = "xnocode";
     if (p) {
       const note =
         data.noteDetails?.[p] ?? data.notes.find((n) => n.slug === p);

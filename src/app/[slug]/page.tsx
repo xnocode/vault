@@ -25,14 +25,14 @@ export async function generateMetadata({
 
   if (!note) {
     return {
-      title: "Not Found · xnocode~",
+      title: "Not Found · xnocode",
     };
   }
 
-  const title = `${note.title} · xnocode~`;
+  const title = `${note.title} · xnocode`;
   const description =
     note.description?.trim() ||
-    `${note.title} on xnocode~`;
+    `${note.title} on xnocode`;
   const dateLabel = note.publishDate
     ? new Date(note.publishDate).toLocaleDateString("en-US", {
         year: "numeric",
