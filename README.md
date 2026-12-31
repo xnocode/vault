@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" alt="xnocode" width="72" height="72" />
+  <img src="public/icon-192.png" alt="xnocode" width="72" height="72" />
 </p>
 
 <h1 align="center">xnocode</h1>
