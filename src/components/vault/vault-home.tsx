@@ -9,6 +9,7 @@ import { VaultLink } from "./vault-link";
 import { VaultOrb } from "./vault-orb";
 import { VaultOrbModal } from "./vault-orb-modal";
 import { pathToNoteHref } from "@/lib/note-href";
+import { PRIVATE_SESSION_KEY, clearPrivateNoteCache } from "./note-loader";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 
 interface HomeData {
@@ -135,6 +136,10 @@ export function VaultHome({ data }: { data: HomeData }) {
   const [contentSearching, setContentSearching] = useState(false);
   const [contentError, setContentError] = useState<string | null>(null);
   const [cmdMenuDismissed, setCmdMenuDismissed] = useState(false);
+  const [passMode, setPassMode] = useState(false);
+  const [passValue, setPassValue] = useState("");
+  const [passStatus, setPassStatus] = useState<"idle" | "checking" | "error">("idle");
+  const [privateNotes, setPrivateNotes] = useState<NoteSummary[]>([]);
   const hydratedFilters = useRef(false);
   const [graphOpen, setGraphOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
@@ -164,12 +169,66 @@ export function VaultHome({ data }: { data: HomeData }) {
   useEffect(() => {
     if (!hydratedFilters.current) return;
     try {
-      const payload: SavedHomeFilters = { filterMode, query, visibleLimit };
+      const safeQuery = /^\/(password|lock)$/i.test(query.trim()) ? "" : query;
+      const payload: SavedHomeFilters = { filterMode, query: safeQuery, visibleLimit };
       sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify(payload));
     } catch {
       /* ignore */
     }
   }, [filterMode, query, visibleLimit]);
+
+  const loadPrivateNotes = async (): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/private/notes", { cache: "no-store" });
+      if (!res.ok) {
+        if (res.status === 401) {
+          try {
+            sessionStorage.removeItem(PRIVATE_SESSION_KEY);
+          } catch {
+            /* ignore */
+          }
+          clearPrivateNoteCache();
+          setPrivateNotes([]);
+        }
+        return false;
+      }
+      const payload = (await res.json()) as { notes?: NoteSummary[] };
+      setPrivateNotes(Array.isArray(payload?.notes) ? payload.notes : []);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const lockPrivateSession = async () => {
+    try {
+      await fetch("/api/unlock", { method: "DELETE" });
+    } catch {
+      /* ignore */
+    }
+    try {
+      sessionStorage.removeItem(PRIVATE_SESSION_KEY);
+    } catch {
+      /* ignore */
+    }
+    clearPrivateNoteCache();
+    setPrivateNotes([]);
+    setPassMode(false);
+    setPassValue("");
+    setPassStatus("idle");
+    setQuery("");
+  };
+
+  // Only re-fetch if this tab already unlocked (zero requests for normal visitors)
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(PRIVATE_SESSION_KEY) === "1") {
+        void loadPrivateNotes();
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   useEffect(() => {
     const dlg = graphDialogRef.current;
@@ -288,7 +347,12 @@ export function VaultHome({ data }: { data: HomeData }) {
   );
 
   const sourceList = useMemo(() => {
-    const list = allNotes && allNotes.length > 0 ? allNotes : recent;
+    const base = allNotes && allNotes.length > 0 ? allNotes : recent;
+    let list = base;
+    if (privateNotes.length > 0) {
+      const seen = new Set(base.map((n) => n.slug));
+      list = [...base, ...privateNotes.filter((n) => !seen.has(n.slug))];
+    }
     if (filterMode === "posts") {
       return list.filter(isPostNote);
     }
@@ -296,7 +360,7 @@ export function VaultHome({ data }: { data: HomeData }) {
       return list.filter((n) => !isPostNote(n));
     }
     return list;
-  }, [filterMode, allNotes, recent]);
+  }, [filterMode, allNotes, recent, privateNotes]);
 
   const filteredNotes = useMemo<SearchResultNote[]>(() => {
     if (isContentSearchCmd) {
@@ -438,13 +502,76 @@ export function VaultHome({ data }: { data: HomeData }) {
             </span>
             <input
               ref={inputRef}
-              type="search"
-              value={query}
+              type={passMode ? "password" : "search"}
+              value={passMode ? passValue : query}
               onChange={(e) => {
+                if (passMode) {
+                  setPassValue(e.target.value);
+                  if (passStatus === "error") setPassStatus("idle");
+                  return;
+                }
                 setQuery(e.target.value);
                 setCmdMenuDismissed(false);
               }}
-              onKeyDown={(e) => {
+              onKeyDown={async (e) => {
+                if (passMode) {
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    setPassMode(false);
+                    setPassValue("");
+                    setPassStatus("idle");
+                  } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    if (!passValue || passStatus === "checking") return;
+                    setPassStatus("checking");
+                    try {
+                      const res = await fetch("/api/unlock", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ password: passValue, session: true }),
+                      });
+                      if (!res.ok) {
+                        setPassValue("");
+                        setPassStatus("error");
+                        return;
+                      }
+                      try {
+                        sessionStorage.setItem(PRIVATE_SESSION_KEY, "1");
+                      } catch {
+                        /* ignore */
+                      }
+                      await loadPrivateNotes();
+                      setPassMode(false);
+                      setPassValue("");
+                      setPassStatus("idle");
+                      setQuery("");
+                    } catch {
+                      setPassValue("");
+                      setPassStatus("error");
+                    }
+                  }
+                  return;
+                }
+
+                if (e.key === "Enter" && /^\/password$/i.test(trimmedQuery)) {
+                  e.preventDefault();
+                  if (privateNotes.length > 0) {
+                    void lockPrivateSession();
+                  } else {
+                    setQuery("");
+                    setPassValue("");
+                    setPassStatus("idle");
+                    setPassMode(true);
+                  }
+                  return;
+                }
+
+                if (e.key === "Enter" && /^\/lock$/i.test(trimmedQuery)) {
+                  e.preventDefault();
+                  void lockPrivateSession();
+                  return;
+                }
+
                 if (!showCmdMenu) return;
                 if (e.key === "Escape") {
                   e.preventDefault();
@@ -454,14 +581,22 @@ export function VaultHome({ data }: { data: HomeData }) {
                   selectCommand(matchingCommands[0].command);
                 }
               }}
-              placeholder="type to filter"
+              placeholder={passMode ? "enter password" : "type to filter"}
               aria-label="Filter notes"
-              aria-expanded={showCmdMenu}
-              aria-autocomplete="list"
+              aria-expanded={!passMode && showCmdMenu}
+              aria-autocomplete={passMode ? undefined : "list"}
               autoComplete="off"
             />
             <span className="bn-count">
-              {isContentSearchCmd ? (
+              {passMode ? (
+                passStatus === "checking" ? (
+                  "…"
+                ) : passStatus === "error" ? (
+                  "invalid"
+                ) : (
+                  "enter"
+                )
+              ) : isContentSearchCmd ? (
                 !contentSearchTerm ? (
                   "command"
                 ) : contentSearching ? (

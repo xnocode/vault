@@ -6,9 +6,27 @@ import { NoteView } from "@/components/vault/note-view";
 import { NotFoundView } from "@/components/vault/views";
 import type { NoteDetail, NoteSummary, GraphData } from "@/lib/notes";
 
+export const PRIVATE_SESSION_KEY = "vault:session";
+
 // Shared in-memory cache so revisited notes and hovered links render in 0ms.
 const noteCache = new Map<string, NoteDetail>();
 const inflight = new Map<string, Promise<NoteDetail | null>>();
+
+export function clearPrivateNoteCache() {
+  for (const [slug, note] of noteCache.entries()) {
+    if (note.visibility === "private") {
+      noteCache.delete(slug);
+    }
+  }
+}
+
+function hasUnlockedSession(): boolean {
+  try {
+    return typeof window !== "undefined" && sessionStorage.getItem(PRIVATE_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 export async function fetchNoteDetail(slug: string): Promise<NoteDetail | null> {
   const cached = noteCache.get(slug);
@@ -25,6 +43,18 @@ export async function fetchNoteDetail(slug: string): Promise<NoteDetail | null> 
         if (note && note.slug) {
           noteCache.set(slug, note);
           return note;
+        }
+      }
+      if (hasUnlockedSession()) {
+        const privRes = await fetch(`/api/private/notes/${encodeURIComponent(slug)}`, {
+          cache: "no-store",
+        });
+        if (privRes.ok) {
+          const note = (await privRes.json()) as NoteDetail;
+          if (note && note.slug) {
+            noteCache.set(slug, note);
+            return note;
+          }
         }
       }
       return null;

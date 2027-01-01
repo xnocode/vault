@@ -13,9 +13,10 @@ export async function POST(request: Request) {
 
   try {
     const body = (await request.json().catch(() => null)) as
-      | { password?: string }
+      | { password?: string; session?: boolean }
       | null;
     const password = typeof body?.password === "string" ? body.password : "";
+    const sessionOnly = body?.session === true;
 
     if (!password) {
       return NextResponse.json(
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: SITE_LOCK_MAX_AGE,
+      ...(sessionOnly ? {} : { maxAge: SITE_LOCK_MAX_AGE }),
     });
     return res;
   } catch {
