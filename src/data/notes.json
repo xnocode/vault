@@ -49,7 +49,7 @@
     "coverImage": null,
     "publishDate": "2025-08-18T00:00:00.000Z",
     "createdAt": "2025-08-18T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.711Z",
     "path": "the-map-is-not-the-territory.md",
     "folder": null,
     "order": null
@@ -104,7 +104,7 @@
     "coverImage": null,
     "publishDate": "2025-08-21T00:00:00.000Z",
     "createdAt": "2025-08-21T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "zettelkasten-method.md",
     "folder": null,
     "order": null
@@ -171,7 +171,7 @@
     "coverImage": null,
     "publishDate": "2025-08-15T00:00:00.000Z",
     "createdAt": "2025-08-15T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "about.md",
     "folder": null,
     "order": null
@@ -211,7 +211,7 @@
     "coverImage": null,
     "publishDate": "2024-08-25T00:00:00.000Z",
     "createdAt": "2024-08-25T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "embeds-and-transclusions.md",
     "folder": null,
     "order": null
@@ -265,7 +265,7 @@
     "coverImage": null,
     "publishDate": "2025-08-16T00:00:00.000Z",
     "createdAt": "2025-08-16T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "welcome-to-the-vault.md",
     "folder": null,
     "order": null
@@ -305,7 +305,7 @@
     "coverImage": null,
     "publishDate": "2025-08-26T00:00:00.000Z",
     "createdAt": "2025-08-26T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "on-thinking.md",
     "folder": null,
     "order": null
@@ -332,7 +332,7 @@
     "coverImage": null,
     "publishDate": "2025-12-18T00:00:00.000Z",
     "createdAt": "2025-12-18T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "drawing-with-math.md",
     "folder": null,
     "order": null
@@ -425,7 +425,7 @@
     "coverImage": null,
     "publishDate": "2025-08-03T00:00:00.000Z",
     "createdAt": "2025-08-03T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "composing-with-transclusions.md",
     "folder": null,
     "order": null
@@ -458,7 +458,7 @@
     "coverImage": null,
     "publishDate": "2025-08-24T00:00:00.000Z",
     "createdAt": "2025-08-24T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "tags-and-organization.md",
     "folder": null,
     "order": null
@@ -528,32 +528,8 @@
     "coverImage": null,
     "publishDate": "2025-08-05T00:00:00.000Z",
     "createdAt": "2025-08-05T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "links-are-thoughts.md",
-    "folder": null,
-    "order": null
-  },
-  {
-    "slug": "python",
-    "title": "Python",
-    "author": "Ridoy",
-    "content": "\nNow we are going to write our first Python program. With it, we can print something on the screen.\n\n## First Program\n\n```python\nprint(\"Hello World\")\n```\n\nJust click the **Run** button to see the output. Using `print()`, we can easily display anything on the screen. Whatever we write inside double quotes (`\"...\"`) or single quotes (`'...'`) gets printed.\n\n```mermaid\nflowchart LR\n    A[\"Input: 'Hello World'\"] --> B[\"print()\"]\n    B --> C[\"Output: Hello World\"]\n```\n\n## Printing Multiple Values\n\nIf you want to print multiple strings on the same line, separate them with a comma:\n\n```python\nprint(\"Hello World\", \"with Python\")\n```\n\n```text\nHello World with Python\n```\n\nBecause `print()` adds a space between comma-separated values automatically, you do not need to add an extra space yourself.\n\nIf you want them on different lines, write two separate `print()` statements:\n\n```python\nprint(\"Hello World\")\nprint(\"With Python\")\n```\n\n```text\nHello World\nWith Python\n```\n\n### Newline (`\\n`)\n\nThere is another way to print on a new line inside a single `print()` call: use `\\n` (backslash `n`).\n\n```python\nprint(\"Hello World\\nwith Python\")\n```\n\n```text\nHello World\nwith Python\n```\n\n> Use a single backslash (`\\n`), not `\\\\n`. Writing `\\\\n` prints the literal characters `\\n` instead of breaking the line.\n\n## Character Set\n\nPython programs are written using a **character set**, which defines the valid characters Python recognizes:\n\n- **Letters:** A–Z, a–z\n- **Digits:** 0–9\n- **Punctuation & Quotes:** `.` `,` `;` `:` `!` `?` `'` `\"`\n- **Operators:** `+` `-` `*` `/` `=` `<` `>` `%`\n- **Brackets:** `()` `[]` `{}`\n- **Whitespace:** space, tab (`\\t`), newline (`\\n`)\n- **Other:** all **ASCII** & **Unicode** characters in data and literals\n\n## Variables\n\nVariables are like containers. We can give them a name and store values inside them.\n\n```python\nname = \"xnocode\"\nage = 25\npi = 3.1416\n\nprint(name, age, pi)\nprint(\"My age is:\", age)\nprint(\"Your age is:\", age - 5)\n```\n\n```text\nxnocode 25 3.1416\nMy age is: 25\nYour age is: 20\n```\n\nHere is how those variables look in memory:\n\n```mermaid\nflowchart LR\n    V1[\"name\"] --> D1[\"'xnocode'\"]\n    V2[\"age\"] --> D2[\"25\"]\n    V3[\"pi\"] --> D3[\"3.1416\"]\n```\n\nYou can also change a variable's value later:\n\n```python\nscore = 10\nscore = 20\nprint(\"Score:\", score)\n```\n\n```text\nScore: 20\n```\n\n### Naming Rules\n\n- Start with a **letter** (`a–z`, `A–Z`) or an **underscore** (`_`).\n- Use only letters, digits (`0–9`), and underscores (`_`) — no spaces or hyphens (`-`).\n- Do not start with a digit (`2name` is invalid).\n- Do not use Python keywords (`if`, `for`, `class`, `True`).\n\n```python\n_name = \"xnocode\"\nprint(\"My name is:\", _name)\n```\n\n```text\nMy name is: xnocode\n```\n\n```mermaid\nflowchart TD\n    Start[\"Variable name\"] --> Q1{\"Starts with letter or '_'?\"}\n    Q1 -->|No| Bad[\"Invalid (SyntaxError)\"]\n    Q1 -->|Yes| Q2{\"Only letters, digits, '_'?\"}\n    Q2 -->|No| Bad\n    Q2 -->|Yes| Q3{\"Python keyword?\"}\n    Q3 -->|Yes| Bad\n    Q3 -->|No| Good[\"Valid name\"]\n```\n\n## Indentation\n\nIn Python, indentation (the spaces at the start of a line) is very important. Instead of curly braces `{}`, Python uses **4 spaces** to group lines inside a block.\n\n```python\nage = 20\n\nif age >= 18:\n    print(\"You are an adult.\")\n    print(\"Inside the if block.\")\n\nprint(\"Outside the if block.\")\n```\n\n```text\nYou are an adult.\nInside the if block.\nOutside the if block.\n```\n\nIf you skip indentation inside a block, Python stops with an `IndentationError`:\n\n```python\nif age >= 18:\nprint(\"IndentationError!\")\n```\n\n## Case Sensitivity\n\nPython is **case-sensitive**, so `name`, `Name`, and `NAME` are three completely different variables.\n\n```python\nname = \"xnocode\"\nName = \"Ridoy\"\nNAME = \"Python\"\n\nprint(name, Name, NAME)\n```\n\n```text\nxnocode Ridoy Python\n```\n\nThe same rule applies to built-in functions: `print()` works, while `Print()` or `PRINT()` raises a `NameError`.\n",
-    "html": "<p>Now we are going to write our first Python program. With it, we can print something on the screen.</p>\n<h2 id=\"first-program\">First Program</h2>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Hello World\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<p>Just click the <strong>Run</strong> button to see the output. Using <code>print()</code>, we can easily display anything on the screen. Whatever we write inside double quotes (<code>\"...\"</code>) or single quotes (<code>'...'</code>) gets printed.</p>\n<div class=\"mermaid\">flowchart LR\n    A[\"Input: 'Hello World'\"] --> B[\"print()\"]\n    B --> C[\"Output: Hello World\"]\n</div>\n<h2 id=\"printing-multiple-values\">Printing Multiple Values</h2>\n<p>If you want to print multiple strings on the same line, separate them with a comma:</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Hello World\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">, </span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"with Python\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">Hello World with Python\n</code></pre>\n<p>Because <code>print()</code> adds a space between comma-separated values automatically, you do not need to add an extra space yourself.</p>\n<p>If you want them on different lines, write two separate <code>print()</code> statements:</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Hello World\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"With Python\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">Hello World\nWith Python\n</code></pre>\n<h3 id=\"newline-n\">Newline (<code>\\n</code>)</h3>\n<p>There is another way to print on a new line inside a single <code>print()</code> call: use <code>\\n</code> (backslash <code>n</code>).</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Hello World</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#EE0000\">\\n</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">with Python\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">Hello World\nwith Python\n</code></pre>\n<blockquote>\n<p>Use a single backslash (<code>\\n</code>), not <code>\\\\n</code>. Writing <code>\\\\n</code> prints the literal characters <code>\\n</code> instead of breaking the line.</p>\n</blockquote>\n<h2 id=\"character-set\">Character Set</h2>\n<p>Python programs are written using a <strong>character set</strong>, which defines the valid characters Python recognizes:</p>\n<ul>\n<li><strong>Letters:</strong> A–Z, a–z</li>\n<li><strong>Digits:</strong> 0–9</li>\n<li><strong>Punctuation &#x26; Quotes:</strong> <code>.</code> <code>,</code> <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>'</code> <code>\"</code></li>\n<li><strong>Operators:</strong> <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>=</code> <code>&#x3C;</code> <code>></code> <code>%</code></li>\n<li><strong>Brackets:</strong> <code>()</code> <code>[]</code> <code>{}</code></li>\n<li><strong>Whitespace:</strong> space, tab (<code>\\t</code>), newline (<code>\\n</code>)</li>\n<li><strong>Other:</strong> all <strong>ASCII</strong> &#x26; <strong>Unicode</strong> characters in data and literals</li>\n</ul>\n<h2 id=\"variables\">Variables</h2>\n<p>Variables are like containers. We can give them a name and store values inside them.</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">name </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\"> \"xnocode\"</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">age </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 25</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">pi </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 3.1416</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(name, age, pi)</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"My age is:\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">, age)</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Your age is:\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">, age </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">-</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 5</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">xnocode 25 3.1416\nMy age is: 25\nYour age is: 20\n</code></pre>\n<p>Here is how those variables look in memory:</p>\n<div class=\"mermaid\">flowchart LR\n    V1[\"name\"] --> D1[\"'xnocode'\"]\n    V2[\"age\"] --> D2[\"25\"]\n    V3[\"pi\"] --> D3[\"3.1416\"]\n</div>\n<p>You can also change a variable's value later:</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">score </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 10</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">score </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 20</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Score:\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">, score)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">Score: 20\n</code></pre>\n<h3 id=\"naming-rules\">Naming Rules</h3>\n<ul>\n<li>Start with a <strong>letter</strong> (<code>a–z</code>, <code>A–Z</code>) or an <strong>underscore</strong> (<code>_</code>).</li>\n<li>Use only letters, digits (<code>0–9</code>), and underscores (<code>_</code>) — no spaces or hyphens (<code>-</code>).</li>\n<li>Do not start with a digit (<code>2name</code> is invalid).</li>\n<li>Do not use Python keywords (<code>if</code>, <code>for</code>, <code>class</code>, <code>True</code>).</li>\n</ul>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">_name </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\"> \"xnocode\"</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"My name is:\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">, _name)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">My name is: xnocode\n</code></pre>\n<div class=\"mermaid\">flowchart TD\n    Start[\"Variable name\"] --> Q1{\"Starts with letter or '_'?\"}\n    Q1 -->|No| Bad[\"Invalid (SyntaxError)\"]\n    Q1 -->|Yes| Q2{\"Only letters, digits, '_'?\"}\n    Q2 -->|No| Bad\n    Q2 -->|Yes| Q3{\"Python keyword?\"}\n    Q3 -->|Yes| Bad\n    Q3 -->|No| Good[\"Valid name\"]\n</div>\n<h2 id=\"indentation\">Indentation</h2>\n<p>In Python, indentation (the spaces at the start of a line) is very important. Instead of curly braces <code>{}</code>, Python uses <strong>4 spaces</strong> to group lines inside a block.</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">age </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 20</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-dark:#F92672;--shiki-light:#AF00DB\">if</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\"> age </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">>=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 18</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">:</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">    print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"You are an adult.\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">    print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Inside the if block.\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"Outside the if block.\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">You are an adult.\nInside the if block.\nOutside the if block.\n</code></pre>\n<p>If you skip indentation inside a block, Python stops with an <code>IndentationError</code>:</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F92672;--shiki-light:#AF00DB\">if</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\"> age </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">>=</span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#098658\"> 18</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">:</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\">\"IndentationError!\"</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<h2 id=\"case-sensitivity\">Case Sensitivity</h2>\n<p>Python is <strong>case-sensitive</strong>, so <code>name</code>, <code>Name</code>, and <code>NAME</code> are three completely different variables.</p>\n<pre class=\"shiki shiki-themes monokai light-plus\" style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000;--shiki-dark-bg:#272822;--shiki-light-bg:#FFFFFF\" tabindex=\"0\"><code class=\"language-python\"><span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">name </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\"> \"xnocode\"</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">Name </span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\">=</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\"> \"Ridoy\"</span></span>\n<span class=\"line\"><span style=\"--shiki-dark:#AE81FF;--shiki-light:#000000\">NAME</span><span style=\"--shiki-dark:#F92672;--shiki-light:#000000\"> =</span><span style=\"--shiki-dark:#E6DB74;--shiki-light:#A31515\"> \"Python\"</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-dark:#66D9EF;--shiki-light:#795E26\">print</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">(name, Name, </span><span style=\"--shiki-dark:#AE81FF;--shiki-light:#000000\">NAME</span><span style=\"--shiki-dark:#F8F8F2;--shiki-light:#000000\">)</span></span>\n<span class=\"line\"></span></code></pre>\n<pre class=\"shiki no-lang plaintext language-plaintext\"><code class=\"language-plaintext\">xnocode Ridoy Python\n</code></pre>\n<p>The same rule applies to built-in functions: <code>print()</code> works, while <code>Print()</code> or <code>PRINT()</code> raises a <code>NameError</code>.</p>",
-    "raw": "---\ntitle: Python\nauthor: Ridoy\nvisibility: public\ntype: note\ndate: 2026-08-01\ntags:\n  - python\n---\n\nNow we are going to write our first Python program. With it, we can print something on the screen.\n\n## First Program\n\n```python\nprint(\"Hello World\")\n```\n\nJust click the **Run** button to see the output. Using `print()`, we can easily display anything on the screen. Whatever we write inside double quotes (`\"...\"`) or single quotes (`'...'`) gets printed.\n\n```mermaid\nflowchart LR\n    A[\"Input: 'Hello World'\"] --> B[\"print()\"]\n    B --> C[\"Output: Hello World\"]\n```\n\n## Printing Multiple Values\n\nIf you want to print multiple strings on the same line, separate them with a comma:\n\n```python\nprint(\"Hello World\", \"with Python\")\n```\n\n```text\nHello World with Python\n```\n\nBecause `print()` adds a space between comma-separated values automatically, you do not need to add an extra space yourself.\n\nIf you want them on different lines, write two separate `print()` statements:\n\n```python\nprint(\"Hello World\")\nprint(\"With Python\")\n```\n\n```text\nHello World\nWith Python\n```\n\n### Newline (`\\n`)\n\nThere is another way to print on a new line inside a single `print()` call: use `\\n` (backslash `n`).\n\n```python\nprint(\"Hello World\\nwith Python\")\n```\n\n```text\nHello World\nwith Python\n```\n\n> Use a single backslash (`\\n`), not `\\\\n`. Writing `\\\\n` prints the literal characters `\\n` instead of breaking the line.\n\n## Character Set\n\nPython programs are written using a **character set**, which defines the valid characters Python recognizes:\n\n- **Letters:** A–Z, a–z\n- **Digits:** 0–9\n- **Punctuation & Quotes:** `.` `,` `;` `:` `!` `?` `'` `\"`\n- **Operators:** `+` `-` `*` `/` `=` `<` `>` `%`\n- **Brackets:** `()` `[]` `{}`\n- **Whitespace:** space, tab (`\\t`), newline (`\\n`)\n- **Other:** all **ASCII** & **Unicode** characters in data and literals\n\n## Variables\n\nVariables are like containers. We can give them a name and store values inside them.\n\n```python\nname = \"xnocode\"\nage = 25\npi = 3.1416\n\nprint(name, age, pi)\nprint(\"My age is:\", age)\nprint(\"Your age is:\", age - 5)\n```\n\n```text\nxnocode 25 3.1416\nMy age is: 25\nYour age is: 20\n```\n\nHere is how those variables look in memory:\n\n```mermaid\nflowchart LR\n    V1[\"name\"] --> D1[\"'xnocode'\"]\n    V2[\"age\"] --> D2[\"25\"]\n    V3[\"pi\"] --> D3[\"3.1416\"]\n```\n\nYou can also change a variable's value later:\n\n```python\nscore = 10\nscore = 20\nprint(\"Score:\", score)\n```\n\n```text\nScore: 20\n```\n\n### Naming Rules\n\n- Start with a **letter** (`a–z`, `A–Z`) or an **underscore** (`_`).\n- Use only letters, digits (`0–9`), and underscores (`_`) — no spaces or hyphens (`-`).\n- Do not start with a digit (`2name` is invalid).\n- Do not use Python keywords (`if`, `for`, `class`, `True`).\n\n```python\n_name = \"xnocode\"\nprint(\"My name is:\", _name)\n```\n\n```text\nMy name is: xnocode\n```\n\n```mermaid\nflowchart TD\n    Start[\"Variable name\"] --> Q1{\"Starts with letter or '_'?\"}\n    Q1 -->|No| Bad[\"Invalid (SyntaxError)\"]\n    Q1 -->|Yes| Q2{\"Only letters, digits, '_'?\"}\n    Q2 -->|No| Bad\n    Q2 -->|Yes| Q3{\"Python keyword?\"}\n    Q3 -->|Yes| Bad\n    Q3 -->|No| Good[\"Valid name\"]\n```\n\n## Indentation\n\nIn Python, indentation (the spaces at the start of a line) is very important. Instead of curly braces `{}`, Python uses **4 spaces** to group lines inside a block.\n\n```python\nage = 20\n\nif age >= 18:\n    print(\"You are an adult.\")\n    print(\"Inside the if block.\")\n\nprint(\"Outside the if block.\")\n```\n\n```text\nYou are an adult.\nInside the if block.\nOutside the if block.\n```\n\nIf you skip indentation inside a block, Python stops with an `IndentationError`:\n\n```python\nif age >= 18:\nprint(\"IndentationError!\")\n```\n\n## Case Sensitivity\n\nPython is **case-sensitive**, so `name`, `Name`, and `NAME` are three completely different variables.\n\n```python\nname = \"xnocode\"\nName = \"Ridoy\"\nNAME = \"Python\"\n\nprint(name, Name, NAME)\n```\n\n```text\nxnocode Ridoy Python\n```\n\nThe same rule applies to built-in functions: `print()` works, while `Print()` or `PRINT()` raises a `NameError`.\n",
-    "tags": [
-      "python"
-    ],
-    "aliases": [],
-    "links": [],
-    "wordCount": 388,
-    "visibility": "public",
-    "type": "note",
-    "pdfUrl": null,
-    "coverImage": null,
-    "publishDate": "2026-08-01T00:00:00.000Z",
-    "createdAt": "2026-08-01T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
-    "path": "python.md",
     "folder": null,
     "order": null
   },
@@ -585,7 +561,7 @@
     "coverImage": null,
     "publishDate": "2025-08-18T00:00:00.000Z",
     "createdAt": "2025-08-18T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "callouts-reference.md",
     "folder": null,
     "order": null
@@ -640,7 +616,7 @@
     "coverImage": null,
     "publishDate": "2025-08-10T00:00:00.000Z",
     "createdAt": "2025-08-10T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "on-reading-slowly.md",
     "folder": null,
     "order": null
@@ -688,7 +664,7 @@
     "coverImage": null,
     "publishDate": "2025-08-28T00:00:00.000Z",
     "createdAt": "2025-08-28T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "on-wandering.md",
     "folder": null,
     "order": null
@@ -728,7 +704,7 @@
     "coverImage": null,
     "publishDate": "2025-08-27T00:00:00.000Z",
     "createdAt": "2025-08-27T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "on-writing.md",
     "folder": null,
     "order": null
@@ -769,7 +745,7 @@
     "coverImage": null,
     "publishDate": "2025-08-23T00:00:00.000Z",
     "createdAt": "2025-08-23T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "the-art-of-note-taking.md",
     "folder": null,
     "order": null
@@ -817,7 +793,7 @@
     "coverImage": null,
     "publishDate": "2024-09-02T00:00:00.000Z",
     "createdAt": "2024-09-02T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "media-embeds-reference.md",
     "folder": null,
     "order": null
@@ -859,7 +835,7 @@
     "coverImage": null,
     "publishDate": "2025-09-04T00:00:00.000Z",
     "createdAt": "2025-09-04T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "setup-guide.md",
     "folder": null,
     "order": null
@@ -913,7 +889,7 @@
     "coverImage": null,
     "publishDate": "2025-08-17T00:00:00.000Z",
     "createdAt": "2025-08-17T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "wikilinks-and-backlinks.md",
     "folder": null,
     "order": null
@@ -937,7 +913,7 @@
     "coverImage": null,
     "publishDate": "2026-07-09T00:00:00.000Z",
     "createdAt": "2026-07-09T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "death.md",
     "folder": null,
     "order": null
@@ -1000,7 +976,7 @@
     "coverImage": null,
     "publishDate": "2025-07-30T00:00:00.000Z",
     "createdAt": "2025-07-30T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "on-forgetting.md",
     "folder": null,
     "order": null
@@ -1041,7 +1017,7 @@
     "coverImage": null,
     "publishDate": "2025-08-22T00:00:00.000Z",
     "createdAt": "2025-08-22T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "building-a-second-brain.md",
     "folder": null,
     "order": null
@@ -1103,7 +1079,7 @@
     "coverImage": null,
     "publishDate": "2025-08-20T00:00:00.000Z",
     "createdAt": "2025-08-20T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "compounding-knowledge.md",
     "folder": null,
     "order": null
@@ -1143,7 +1119,7 @@
     "coverImage": null,
     "publishDate": "2025-08-20T00:00:00.000Z",
     "createdAt": "2025-08-20T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "mermaid-diagrams.md",
     "folder": null,
     "order": null
@@ -1199,7 +1175,7 @@
     "coverImage": null,
     "publishDate": "2025-09-05T00:00:00.000Z",
     "createdAt": "2025-09-05T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "how-posting-works.md",
     "folder": null,
     "order": null
@@ -1223,7 +1199,7 @@
     "coverImage": null,
     "publishDate": "2026-04-18T00:00:00.000Z",
     "createdAt": "2026-04-18T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "things-want-to-experience.md",
     "folder": null,
     "order": null
@@ -1263,7 +1239,7 @@
     "coverImage": null,
     "publishDate": "2025-08-01T00:00:00.000Z",
     "createdAt": "2025-08-01T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "index.md",
     "folder": null,
     "order": null
@@ -1296,7 +1272,7 @@
     "coverImage": null,
     "publishDate": "2025-08-19T00:00:00.000Z",
     "createdAt": "2025-08-19T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "math-and-latex.md",
     "folder": null,
     "order": null
@@ -1344,7 +1320,7 @@
     "coverImage": null,
     "publishDate": "2025-09-01T00:00:00.000Z",
     "createdAt": "2025-09-01T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "code-execution-playground.md",
     "folder": null,
     "order": null
@@ -1368,7 +1344,7 @@
     "coverImage": null,
     "publishDate": "2026-04-08T00:00:00.000Z",
     "createdAt": "2026-04-08T00:00:00.000Z",
-    "updatedAt": "2026-12-29T07:06:22.450Z",
+    "updatedAt": "2027-01-01T12:29:49.712Z",
     "path": "about-me.md",
     "folder": null,
     "order": null

@@ -1,7 +1,7 @@
 ---
 title: Python
 author: Ridoy
-visibility: public
+visibility: private
 type: note
 date: 2026-08-01
 tags:
