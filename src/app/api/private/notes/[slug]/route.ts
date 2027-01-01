@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { SITE_LOCK_COOKIE, verifyUnlockToken } from "@/lib/site-lock";
 import type { NoteDetail } from "@/lib/notes";
-import type { WikiLinkTarget } from "@/lib/markdown";
+import { renderMarkdown, type WikiLinkTarget } from "@/lib/markdown";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +53,20 @@ export async function GET(
       );
     }
 
+    let html = row.html;
+    let links = parseJsonArray<WikiLinkTarget[]>(row.links, []);
+
+    // scripts/publish.ts backs up private notes with raw markdown in `content` and html: ""
+    if ((!html || !html.trim()) && row.content) {
+      const rendered = await renderMarkdown(row.content, {
+        slugs: new Set<string>(),
+        aliasToSlug: new Map<string, string>(),
+        noteMeta: new Map(),
+      });
+      html = rendered.html;
+      if (rendered.links.length > 0) links = rendered.links;
+    }
+
     const note: NoteDetail = {
       slug: row.slug,
       title: row.title,
@@ -67,8 +81,8 @@ export async function GET(
       updatedAt: row.updatedAt.toISOString(),
       path: row.path,
       folder: row.folder,
-      html: row.html,
-      links: parseJsonArray<WikiLinkTarget[]>(row.links, []),
+      html,
+      links,
       backlinks: [],
       related: [],
     };
