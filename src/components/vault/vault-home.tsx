@@ -677,6 +677,11 @@ export function VaultHome({ data }: { data: HomeData }) {
                           <VaultLink href={pathToNoteHref(n.path)}>
                             {n.title}
                           </VaultLink>
+                          {n.visibility === "private" && (
+                            <span className="ml-2 inline-block align-middle rounded-[3px] border border-[var(--line)] bg-[var(--bg-1)] px-1.5 py-[1px] font-mono text-[0.65rem] leading-tight text-[var(--fg-dim)]">
+                              private
+                            </span>
+                          )}
                           {isContentSearchCmd && n.snippet && (
                             <p className="mt-1 font-mono text-[0.76rem] leading-relaxed text-[var(--fg-dim)] break-words">
                               {renderHighlightedSnippet(n.snippet, contentSearchTerm)}
